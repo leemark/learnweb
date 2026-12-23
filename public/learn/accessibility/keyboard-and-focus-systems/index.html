@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Design logical order, visible focus, unobscured targets, skip paths, and robust modal behavior. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="Open a confirmation dialog with your keyboard. Follow the focus indicator in and back out. A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/keyboard-and-focus-systems/">
     <meta property="og:title" content="Keyboard and focus systems — learn.web">
-    <meta property="og:description" content="Design logical order, visible focus, unobscured targets, skip paths, and robust modal behavior. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="Open a confirmation dialog with your keyboard. Follow the focus indicator in and back out. A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Keyboard and focus systems — learn.web">
-    <meta name="twitter:description" content="Design logical order, visible focus, unobscured targets, skip paths, and robust modal behavior. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="Open a confirmation dialog with your keyboard. Follow the focus indicator in and back out. A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/keyboard-and-focus-systems/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>Keyboard and focus systems — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Keyboard and focus systems","description":"Design logical order, visible focus, unobscured targets, skip paths, and robust modal behavior.","url":"https://learnweb.cc/learn/accessibility/keyboard-and-focus-systems/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Complete an interface by keyboard","Manage focus during dynamic changes","Keep focused controls visible"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Keyboard and focus systems","description":"Open a confirmation dialog with your keyboard. Follow the focus indicator in and back out.","url":"https://learnweb.cc/learn/accessibility/keyboard-and-focus-systems/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Follow focus with Tab and Shift+Tab","Identify a safe starting control","Close a dialog and find your place again"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 03</p>
     <h1>Keyboard and focus systems</h1>
-    <p class="lesson-dek">Design logical order, visible focus, unobscured targets, skip paths, and robust modal behavior.</p>
+    <p class="lesson-dek">Open a confirmation dialog with your keyboard. Follow the focus indicator in and back out.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>80 min</dd></div>
@@ -61,37 +61,46 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-3">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-3">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Complete an interface by keyboard</li><li>Manage focus during dynamic changes</li><li>Keep focused controls visible</li></ul>
+      <ul class="static-objectives"><li>Follow focus with Tab and Shift+Tab</li><li>Identify a safe starting control</li><li>Close a dialog and find your place again</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-3">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-3">Keyboard access is interaction architecture</h2>
-      <p>Tab should move through interactive elements in a logical order. Arrow keys often move within composite widgets such as tabs or menus. Enter and Space activate according to native conventions. Avoid positive tabindex values, which create a second fragile reading order.</p><p>Visible focus is location information. It must remain distinguishable and not be hidden under sticky headers, cookie banners, or dialogs. WCAG 2.2 adds explicit focus-not-obscured requirements.</p>
+      <h2 id="understand-accessibility-3">Where did the keyboard go?</h2>
+      <p>Keyboard focus marks the control that will receive the next key. Tab usually moves forward and Shift+Tab moves back. Enter or Space activates a button. A visible outline helps you follow the route, especially near a pinned header.</p><p>When a modal dialog opens, the page underneath becomes unavailable until you finish or cancel. Focus should move inside, the dialog needs a name, and there must be a keyboard route out. A control you can enter but can’t leave is a keyboard trap.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Focus should follow the user’s task, not the order in which elements happened to be coded.</strong>
+      <strong>When a dialog interrupts a task, make it easy to return to the place where you left off.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-3">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-3">Move focus only for a reason</h2>
-      <p>When a modal opens, focus moves inside; when it closes, focus returns to the trigger. After deleting an item, focus moves to a sensible neighbor or status. Routine content updates should not steal focus.</p><p>Test forward and backward, at zoom, and after every dynamic action. A keyboard trap is any state a person cannot leave using the same input method.</p>
+      <h2 id="apply-accessibility-3">Why start on Cancel?</h2>
+      <p>In an archive confirmation, pressing Enter twice by mistake shouldn’t remove anything. Starting on Cancel gives someone a chance to read the question. A native dialog opened with showModal() handles much of the modal behavior for you.</p><p>Try Tab and Shift+Tab between the controls. Escape should dismiss this confirmation. Look for focus on the button that opened it. If the button itself disappears after a real action, choose a logical next destination.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-3">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-3">Try it yourself</h2>
-      <p class="static-make">Complete the page’s primary task with only Tab, Shift+Tab, arrows, Enter, Space, and Escape.</p>
-      <ol class="static-steps"><li>Put the mouse away and complete the primary task.</li><li>Record missing, hidden, illogical, or trapped focus.</li><li>Repair with native controls and deliberate focus movement.</li><li>Repeat backward and at 200% zoom.</li></ol>
+      <p class="static-make">Trace the focus through a confirmation dialog and back to the page.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Archive workshop notes</h3>
+        <p>Try the button with Enter, then Tab and Escape. You can also tap Cancel. Only the sample notes are affected.</p>
+        <ul><li>The button reads “Archive workshop notes”.</li><li>The confirmation is called “Archive notes?” and offers Cancel and Archive.</li></ul>
+        <details><summary>Open the dialog</summary><p>The dialog opens with Cancel focused. The title tells you what the decision is about.</p></details><details><summary>Try Tab</summary><p>Focus can move to Archive. Controls in the lesson underneath are unavailable while the confirmation is open.</p></details><details><summary>Press Escape</summary><p>The dialog closes without archiving. Focus returns to Archive workshop notes.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Keyboard trace</strong> What opened the dialog, what received focus first, and where did you finish? Describe the input you used.</li><li><strong>Failure log</strong> Was any step hidden, surprising, or hard to leave? If the route worked, say what you verified or couldn’t test.</li><li><strong>Repair and retest</strong> What behavior would you keep or repair? Give the exact steps for checking it again.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Focus Archive workshop notes and press Enter. On a touch screen, tap it.</li><li>Note which control is focused first. Try Tab and Shift+Tab with a keyboard.</li><li>Close with Escape or Cancel and check the return point.</li><li>Try Archive and restore the sample. If you used touch, identify which keyboard checks still need testing.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Focus never disappears, becomes trapped, or lands beneath sticky content.</p>
+        <p>Record the first focused control, how you moved between actions, and where focus went when you dismissed the dialog.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-3">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Complete an important task in your own project without a pointer. Try the skip link, dialogs, menus and sticky headers. Record and fix one broken sequence, then repeat the same keys.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-3">
@@ -102,9 +111,9 @@
   <ol type="A"><li>The top of the page</li><li>Back to the element that opened it</li><li>The browser address bar</li></ol>
   <details><summary>Reveal answer</summary><p>The correct answer is B: Back to the element that opened it. Returning to the trigger preserves context and lets the user continue from where they started.</p></details>
 </fieldset><fieldset>
-  <legend>A keyboard trap is…</legend>
+  <legend>A keyboard trap is</legend>
   <ol type="A"><li>A state a person cannot leave using the keyboard</li><li>An element with tabindex</li><li>A page without links</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: A state a person cannot leave using the keyboard. A trap blocks keyboard escape; every state must be leaveable with the same input method.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: A state a person cannot leave using the keyboard. A trap blocks keyboard escape. Every state must be leaveable with the same input method.</p></details>
 </fieldset></div>
     </section>
 

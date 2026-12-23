@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Map crawling, indexing, retrieval, ranking, grounding, citation, and the user intents behind them. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="description" content="A crawler visited the library’s hours page. Does that mean someone searching on Sunday can find it? A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/search/how-discovery-systems-work/">
     <meta property="og:title" content="How discovery systems work — learn.web">
-    <meta property="og:description" content="Map crawling, indexing, retrieval, ranking, grounding, citation, and the user intents behind them. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta property="og:description" content="A crawler visited the library’s hours page. Does that mean someone searching on Sunday can find it? A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:image" content="https://learnweb.cc/og-search.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How discovery systems work — learn.web">
-    <meta name="twitter:description" content="Map crawling, indexing, retrieval, ranking, grounding, citation, and the user intents behind them. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="twitter:description" content="A crawler visited the library’s hours page. Does that mean someone searching on Sunday can find it? A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-search.png">
     <link rel="canonical" href="https://learnweb.cc/learn/search/how-discovery-systems-work/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #a88bff; }</style>
     <title>How discovery systems work — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How discovery systems work","description":"Map crawling, indexing, retrieval, ranking, grounding, citation, and the user intents behind them.","url":"https://learnweb.cc/learn/search/how-discovery-systems-work/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT60M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Explain crawl, index, retrieve, and rank","Map search intent to content purpose","Separate controllable signals from myths"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How discovery systems work","description":"A crawler visited the library’s hours page. Does that mean someone searching on Sunday can find it?","url":"https://learnweb.cc/learn/search/how-discovery-systems-work/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT60M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Distinguish a crawl from indexing","Connect a search question to a page","Identify what a search result can prove"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">SEO / GEO / Information Quality / 01</p>
     <h1>How discovery systems work</h1>
-    <p class="lesson-dek">Map crawling, indexing, retrieval, ranking, grounding, citation, and the user intents behind them.</p>
+    <p class="lesson-dek">A crawler visited the library’s hours page. Does that mean someone searching on Sunday can find it?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>60 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-search-1">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-search-1">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Explain crawl, index, retrieve, and rank</li><li>Map search intent to content purpose</li><li>Separate controllable signals from myths</li></ul>
+      <ul class="static-objectives"><li>Distinguish a crawl from indexing</li><li>Connect a search question to a page</li><li>Identify what a search result can prove</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-search-1">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-search-1">Discovery is a sequence of gates</h2>
-      <p>A system must discover a URL, fetch it, understand and index its content, retrieve it for a relevant query, then decide how to present it. A failure at an early gate cannot be repaired by polishing a later one.</p><p>Generative search still relies on retrieval and quality systems. Answers may combine multiple passages and queries, but crawlability, clear content, reputation, and original value remain foundational.</p>
+      <h2 id="understand-search-1">What happened after the visit?</h2>
+      <p>A crawler is software that requests pages. A link from the library homepage can help a crawler discover the hours page. A 200 response in the server log tells you the server successfully handled that request.</p><p>Indexing is a separate step. A search engine analyzes the content and may store information about it in an index. When someone searches, the engine retrieves possible matches and ranks them for that question. A successful crawl alone tells you nothing about where the page ranks.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Make useful information accessible to people and machines before trying to influence how it ranks.</strong>
+      <strong>Match every claim about discovery to something you actually observed.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-search-1">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-search-1">Intent is the job behind the query</h2>
-      <p>Queries may seek an explanation, comparison, action, location, product, or reassurance. Analyze the result landscape and the decisions a reader must make, then choose a format that serves them.</p><p>Do not confuse correlation with control. Document what the platform states, what your data shows, and what remains a hypothesis.</p>
+      <h2 id="apply-search-1">Which library is open on Sunday?</h2>
+      <p>The question “Is the North Branch open on Sunday?” needs the branch, the hours, and any exceptions. If the page says only “Open 1–5”, a reader may still need another source to identify the day or location.</p><p>An AI answer may use retrieved sources to support its wording, a process called grounding. A citation gives you somewhere to check the claim. Follow it and see whether the branch and date match.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-search-1">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-search-1">Try it yourself</h2>
-      <p class="static-make">Diagram how one important question moves from crawl to retrieval to answer or result.</p>
-      <ol class="static-steps"><li>Choose one important audience question.</li><li>Map discovery, crawl, index, retrieval, presentation, and conversion.</li><li>Identify the likely task and required evidence.</li><li>Mark every assumption as documented, observed, or unknown.</li></ol>
+      <p class="static-make">Trace a question from the library website to a search result.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Trace the Sunday hours</h3>
+        <p>Open each piece of evidence. Can you establish that the page was fetched, indexed, and used for this answer?</p>
+        <ul><li>Question · Is North Branch open this Sunday?</li><li>The library homepage links to /north/hours.</li></ul>
+        <details><summary>Server log</summary><p>14 June · GET /north/hours · 200 OK. The crawler received a successful response.</p></details><details><summary>Page text</summary><p>“North Branch · Sundays 1–5 p.m. Closed on holidays.” The page gives no date for the next holiday.</p></details><details><summary>Answer draft</summary><p>“Open every Sunday from 1 to 5.” The answer gives no source and omits the exception. No indexing report is available.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Question and journey</strong> What is the reader trying to find? Describe the route from discovery and crawling to indexing, retrieval, ranking, and an answer.</li><li><strong>Control and evidence</strong> Which parts of the page can its author improve? Which steps have evidence in the log or the result?</li><li><strong>Unknowns</strong> What can’t you conclude from the evidence? Which report or test would help you check?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Write the question and the information a reader needs.</li><li>Follow the link and check the response in the sample log.</li><li>Compare the draft answer with the page. Identify a missing detail.</li><li>State what you still can’t tell and where you’d look for more evidence.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The diagram separates what you control, what you can measure, and what remains opaque.</p>
+        <p>Explain which steps you can verify, which you control, and which are still unknown.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-search-1">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Map one question on your own site. Compare a server log, Search Console URL Inspection, the visible content and a dated search result. Record which claims you can verify.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-search-1">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-search-1">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>If a useful page is blocked from crawling, what should you fix first?</legend>
-  <ol type="A"><li>Add more keywords</li><li>Restore crawler access</li><li>Increase the word count</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Restore crawler access. The content cannot enter later discovery stages until the system can fetch it.</p></details>
+  <legend>What does a crawler’s 200 response establish?</legend>
+  <ol type="A"><li>The page ranked first</li><li>The server successfully handled that request</li><li>The content was cited in an answer</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The server successfully handled that request. A response code describes the request. Indexing and ranking need other evidence.</p></details>
 </fieldset><fieldset>
-  <legend>Which discovery gate comes first?</legend>
-  <ol type="A"><li>Crawling</li><li>Ranking</li><li>Citation</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Crawling. A system must first find and fetch the URL before any later gate matters.</p></details>
+  <legend>How would you check a generated answer about North Branch?</legend>
+  <ol type="A"><li>Compare the branch, day and exceptions with the original source</li><li>Count the words in the answer</li><li>Assume the hours are current if there’s a link</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Compare the branch, day and exceptions with the original source. A citation helps you check the source. You still need to compare the actual claim.</p></details>
 </fieldset></div>
     </section>
 

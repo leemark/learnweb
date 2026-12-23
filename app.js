@@ -1,4 +1,5 @@
 import { pathData, studioMissions, workspaceBlueprints, codeStarters, lessonGuides, hints, featureSearchData, placementQuiz, changelog, pathOrder, lessonUrl, pathUrl, totalLessonCount, siteUrl, releaseLabel } from "./curriculum.js";
+import { renderPractice } from "./practice.js";
 
 document.querySelectorAll("[data-release-label]").forEach((node) => { node.textContent = releaseLabel; });
 
@@ -468,9 +469,21 @@ function applyInputLimit(input, limit, message) {
   input.setAttribute("aria-describedby", [...describedBy].join(" "));
 }
 
+function matchesStarter(state, starter) {
+  return starter && ["html", "css", "js"].every((key) => state[key] === starter[key]);
+}
+
 function getWorkspaceState(lessonId, pathId, index) {
-  if (lessonWorkspaces[lessonId]) return lessonWorkspaces[lessonId];
   const starter = codeStarters[pathId]?.[index];
+  const saved = lessonWorkspaces[lessonId];
+  // Opening a lesson saves a starter even when the learner makes no edits.
+  // Show the refreshed version only for an exact match. Save it on the first edit.
+  if (saved) {
+    if (!saved.submitted && !progress.has(lessonId) && matchesStarter(saved, starter?.previous)) {
+      return { ...saved, html: starter.html, css: starter.css, js: starter.js };
+    }
+    return saved;
+  }
   if (starter) {
     lessonWorkspaces[lessonId] = {
       type: "code",
@@ -506,23 +519,28 @@ function persistWorkspace(lessonId, state, immediate = false) {
   return true;
 }
 
+function changedEnough(state, starter) {
+  let changes = 0;
+  for (const key of ["html", "css", "js"]) {
+    const before = starter[key];
+    const after = state[key];
+    changes += Math.abs(before.length - after.length);
+    for (let i = 0; changes < 20 && i < Math.min(before.length, after.length); i++) {
+      if (before[i] !== after[i]) changes++;
+    }
+    if (changes >= 20) return true;
+  }
+  return false;
+}
+
 function workspaceChecks(state, pathId, index) {
   if (state.type === "code") {
     const starter = codeStarters[pathId][index];
     const total = state.html.trim().length + state.css.trim().length + state.js.trim().length;
-    const changedCharacters = ["html", "css", "js"].reduce((sum, key) => {
-      const before = starter[key];
-      const after = state[key];
-      const sharedLength = Math.min(before.length, after.length);
-      let differences = Math.abs(before.length - after.length);
-      for (let character = 0; character < sharedLength; character += 1) {
-        if (before[character] !== after[character]) differences += 1;
-      }
-      return sum + differences;
-    }, 0);
+    const edited = changedEnough(state, starter) && (!starter.previous || changedEnough(state, starter.previous));
     return [
       ["HTML contains an element", /<([a-z][\w-]*)\b/i.test(state.html)],
-      ["At least 20 characters differ from the starter", changedCharacters >= 20],
+      ["At least 20 characters differ from the starter", edited],
       ["At least 220 characters across all three tabs", total >= 220]
     ];
   }
@@ -575,6 +593,9 @@ function buildWorkspaceChrome(pathId, index, state) {
     makeElement("p", "workspace-eyebrow", workspaceLabel),
     makeElement("h3", "", workspaceTitle)
   );
+  if (lessonGuides[pathId][index].practice) {
+    titleBlock.append(makeElement("p", "workspace-instruction", "Use the example or your own project. Submit your three answers below."));
+  }
   const stateLabel = makeElement("span", "workspace-state", "");
   stateLabel.dataset.workspaceStatus = "";
   stateLabel.setAttribute("role", "status");
@@ -694,7 +715,9 @@ function renderCodeWorkspace(mount, lessonId, pathId, index, state) {
   const labBar = makeElement("div", "lesson-code-bar");
   const tabs = makeElement("div", "lesson-code-tabs");
   tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Code language");
   const run = makeElement("button", "workspace-mini-action", "Run preview");
+  run.dataset.runPreview = "";
   run.type = "button";
   const stop = makeElement("button", "workspace-mini-action", "Stop");
   stop.type = "button";
@@ -708,10 +731,13 @@ function renderCodeWorkspace(mount, lessonId, pathId, index, state) {
   auto.setAttribute("aria-pressed", "false");
   auto.title = "When on, the preview re-runs as you type; when off, press Run preview.";
   const sizes = makeElement("div", "workspace-preview-sizes");
+  sizes.setAttribute("role", "group");
+  sizes.setAttribute("aria-label", "Preview width");
   ["Compact", "Wide"].forEach((label, sizeIndex) => {
     const button = makeElement("button", sizeIndex ? "" : "is-active", label);
     button.type = "button";
     button.dataset.workspaceSize = sizeIndex ? "wide" : "compact";
+    button.setAttribute("aria-pressed", String(sizeIndex === 0));
     sizes.append(button);
   });
   labBar.append(tabs, auto, sizes, run, stop, retry);
@@ -803,7 +829,7 @@ function renderCodeWorkspace(mount, lessonId, pathId, index, state) {
     editorWrap.append(panel);
   });
 
-  bindTablist(tabs, (tab) => {
+  const selectTab = bindTablist(tabs, (tab) => {
     const selected = tab.dataset.workspaceTab;
     tabs.querySelectorAll("button").forEach((button) => {
       button.classList.toggle("is-active", button === tab);
@@ -813,12 +839,50 @@ function renderCodeWorkspace(mount, lessonId, pathId, index, state) {
       editor.classList.toggle("is-active", active);
       editor.closest(".workspace-code-panel").hidden = !active;
     });
-    editorWrap.querySelector(`[data-workspace-editor="${selected}"]`).focus();
   });
+  const edit = lessonGuides[pathId][index].edit;
+  if (edit) {
+    const [language, instruction, result] = edit;
+    const start = makeElement("div", "workspace-first-edit");
+    const jump = makeElement("button", "", `Edit ${language.toUpperCase()}`);
+    jump.type = "button";
+    jump.addEventListener("click", () => {
+      selectTab(tabs.querySelector(`[data-workspace-tab="${language}"]`));
+      editorWrap.querySelector(`[data-workspace-editor="${language}"]`).focus();
+    });
+    const copy = makeElement("div");
+    copy.append(makeElement("p", "", instruction), makeElement("p", "", result));
+    const snippet = lessonGuides[pathId][index].example;
+    if (snippet) {
+      const example = makeElement("details", "workspace-example");
+      const bar = makeElement("div", "lesson-example-bar");
+      const copyButton = makeElement("button", "", "Copy");
+      copyButton.type = "button";
+      copyButton.title = "Copy example code";
+      copyButton.setAttribute("aria-live", "polite");
+      copyButton.addEventListener("click", () => copyExample(copyButton, snippet));
+      bar.append(makeElement("span", "", language.toUpperCase()), copyButton);
+      const pre = makeElement("pre");
+      pre.append(makeElement("code", "", snippet));
+      example.append(makeElement("summary", "", "Show example code"), bar, pre);
+      copy.append(example);
+    }
+    start.append(jump, copy);
+    if (matchesStarter(state, codeStarters[pathId][index])) {
+      lab.append(start);
+    } else {
+      const review = makeElement("details", "workspace-starter");
+      review.append(makeElement("summary", "", "Review the starter instructions"), start);
+      lab.append(review);
+    }
+  }
   sizes.addEventListener("click", (event) => {
     const button = event.target.closest("[data-workspace-size]");
     if (!button) return;
-    sizes.querySelectorAll("button").forEach((item) => item.classList.toggle("is-active", item === button));
+    sizes.querySelectorAll("button").forEach((item) => {
+      item.classList.toggle("is-active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
     previewWrap.dataset.previewSize = button.dataset.workspaceSize;
   });
   const runPreview = () => {
@@ -1041,18 +1105,16 @@ function openLesson(pathId, index, fromHistory = false) {
   lessonDialog.querySelector(".practice-mission").textContent = mission;
   lessonDialog.querySelector(".practice-proof").textContent = proof;
   const steps = lessonDialog.querySelector(".practice-steps");
-  // A cached page can still have the previous lesson layout during an update.
-  if (requestDemo) {
-    requestDemo.hidden = !guide.requestDemo;
-    if (guide.requestDemo) requestDemo.querySelector("details").append(steps);
-    else requestDemo.after(steps);
-  }
+  if (requestDemo) requestDemo.hidden = !guide.requestDemo;
   steps.replaceChildren();
   guide.steps.forEach((text) => {
     const item = document.createElement("li");
     item.textContent = text;
     steps.append(item);
   });
+  const saved = lessonWorkspaces[lessonId];
+  const returning = saved?.submitted || workspaceHasDraft(lessonId, saved);
+  renderPractice(lessonDialog.querySelector(".lesson-practice"), guide, steps, lessonId, returning);
 
   renderStudioWorkspace(pathId, index);
 
@@ -1217,9 +1279,8 @@ function checkLessonAnswer() {
     }
     const correct = Number(selected.value) === question[2];
     feedback.className = `quiz-feedback ${correct ? "is-correct" : "is-incorrect"}`;
-    feedback.textContent = correct
-      ? `Correct — ${question[3]}`
-      : "Not quite. Revisit the principle above, then try again.";
+    const hint = guide.requestDemo ? "Revisit the principle above, then try again." : `${question[3]} Try again.`;
+    feedback.textContent = correct ? `Correct — ${question[3]}` : `Not quite. ${hint}`;
     return correct;
   });
   updateLessonGate();
@@ -1337,6 +1398,10 @@ function lessonSearchText(pathId, index) {
     guide.understand,
     guide.principle,
     guide.apply,
+    guide.practice?.title,
+    guide.practice?.facts,
+    guide.edit,
+    guide.extend,
     guide.steps,
     guide.quiz?.map(([question]) => question),
     mission
@@ -1709,10 +1774,7 @@ document.querySelector("#lesson-note").addEventListener("input", (event) => {
     renderStudio();
   }, 350);
 });
-document.querySelector(".copy-example").addEventListener("click", async (event) => {
-  // Capture the button now: event.currentTarget is null once the await yields.
-  const button = event.currentTarget;
-  const code = lessonDialog.querySelector(".lesson-example code").textContent;
+async function copyExample(button, code) {
   try {
     await navigator.clipboard.writeText(code);
     button.textContent = "Copied";
@@ -1720,6 +1782,9 @@ document.querySelector(".copy-example").addEventListener("click", async (event) 
   } catch {
     button.textContent = "Select code to copy";
   }
+}
+document.querySelector(".copy-example").addEventListener("click", (event) => {
+  copyExample(event.currentTarget, lessonDialog.querySelector(".lesson-example code").textContent);
 });
 
 document.querySelectorAll(".search-trigger").forEach((button) => button.addEventListener("click", openSearch));
@@ -2007,7 +2072,7 @@ function workspaceHasDraft(lessonId, state) {
   if (!parts) return false;
   if (state.type === "code") {
     const starter = codeStarters[parts.pathId]?.[parts.index];
-    return Boolean(starter && (state.html !== starter.html || state.css !== starter.css || state.js !== starter.js));
+    return Boolean(starter && !matchesStarter(state, starter) && !matchesStarter(state, starter.previous));
   }
   return state.responses.some((response) => response.trim().length > 0);
 }

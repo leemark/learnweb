@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Model content, vocabulary, navigation, and search around how people think—not your org chart. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="description" content="Where would you look for a receipt? Sort help topics and see which navigation labels are hard to choose. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ux/make-information-findable/">
     <meta property="og:title" content="Make information findable — learn.web">
-    <meta property="og:description" content="Model content, vocabulary, navigation, and search around how people think—not your org chart. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta property="og:description" content="Where would you look for a receipt? Sort help topics and see which navigation labels are hard to choose. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:image" content="https://learnweb.cc/og-ux.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Make information findable — learn.web">
-    <meta name="twitter:description" content="Model content, vocabulary, navigation, and search around how people think—not your org chart. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="twitter:description" content="Where would you look for a receipt? Sort help topics and see which navigation labels are hard to choose. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ux.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ux/make-information-findable/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff5c39; }</style>
     <title>Make information findable — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Make information findable","description":"Model content, vocabulary, navigation, and search around how people think—not your org chart.","url":"https://learnweb.cc/learn/ux/make-information-findable/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Model content before drawing navigation","Use audience language for labels","Evaluate findability with representative tasks"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Make information findable","description":"Where would you look for a receipt? Sort help topics and see which navigation labels are hard to choose.","url":"https://learnweb.cc/learn/ux/make-information-findable/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Group items by the task they support","Choose labels readers will recognize","Find a route that needs testing"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Research / Structure / Validation / 03</p>
     <h1>Make information findable</h1>
-    <p class="lesson-dek">Model content, vocabulary, navigation, and search around how people think—not your org chart.</p>
+    <p class="lesson-dek">Where would you look for a receipt? Sort help topics and see which navigation labels are hard to choose.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>70 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ux-3">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ux-3">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Model content before drawing navigation</li><li>Use audience language for labels</li><li>Evaluate findability with representative tasks</li></ul>
+      <ul class="static-objectives"><li>Group items by the task they support</li><li>Choose labels readers will recognize</li><li>Find a route that needs testing</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ux-3">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ux-3">Information architecture is a prediction</h2>
-      <p>Every category and navigation label predicts where a person will look. Start by inventorying the content and identifying entities, tasks, relationships, and lifecycle. An org chart is rarely a useful model for people outside the organization.</p><p>Labels carry more weight than icons. Use familiar, specific language and avoid forcing one item into several ambiguous categories. Search and navigation complement each other; neither repairs unclear content.</p>
+      <h2 id="understand-ux-3">Where would you click first?</h2>
+      <p>Information architecture is how you organize and name content. Start with the tasks people need to finish. A customer might say “I need my receipt” while your team calls the same thing a payment record.</p><p>Card sorting lets people group topics that seem to belong together. In an open sort they name their own groups. In a closed sort they choose from groups you provide. The exercise here is a closed sort.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Good information architecture makes the next place feel obvious before a person clicks.</strong>
+      <strong>A useful navigation label gives someone a good reason to choose it before they click.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ux-3">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ux-3">Test the structure without visual design</h2>
-      <p>Open card sorting reveals how participants group information. Closed sorting tests an existing structure. Tree testing asks where people would look for specific items without interface decoration.</p><p>Measure first-click confidence, success, directness, and the language participants use. A wrong but popular location may signal that the model—not the user—needs to change.</p>
+      <h2 id="apply-ux-3">Try the route without the page</h2>
+      <p>You put receipts under Billing. A customer tries Account first. A tree test gives people the list of labels without the rest of the interface and asks where they’d go to finish a task.</p><p>Try “You need proof of last month’s payment for your expense report.” Watch where they start. If several people try Account, test a clearer label such as Billing and receipts or a link from Account.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ux-3">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ux-3">Try it yourself</h2>
-      <p class="static-make">Card-sort a messy collection of at least 25 items and propose a navigation model.</p>
-      <ol class="static-steps"><li>Inventory at least 25 content items.</li><li>Identify the top tasks and vocabulary used by your audience.</li><li>Run a small card sort or tree test.</li><li>Revise labels and structure based on failed paths and hesitation.</li></ol>
+      <p class="static-make">Group six help topics and improve one label that could send people the wrong way.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Organize a help center</h3>
+        <p>Choose where you’d look for each item. If two groups seem equally likely, make a note of that choice.</p>
+        <ul><li>Sort six cards into Account, Billing, or Team.</li><li>The cards are Reset password, Download receipt, Invite teammate, Change plan, Update payment card, and Remove teammate.</li></ul>
+        <details><summary>Compare one grouping</summary><p>Account holds Reset password. Billing holds Download receipt, Change plan, and Update payment card. Team holds Invite teammate and Remove teammate.</p></details><details><summary>Check a missed path</summary><p>A customer looked for Download receipt under Account. Try renaming Billing to Billing and receipts, then test that route again.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Content inventory</strong> Which items matter most to someone visiting this help center or your own site? What words would they use?</li><li><strong>Proposed model</strong> List the groups you chose. What task does each group help someone finish?</li><li><strong>Stress test</strong> Where could someone look in two places? Suggest a clearer route and a task to test it.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Read the six topics and choose a group for each.</li><li>Check your grouped list. Which decision took the longest?</li><li>Write a revised label or a second route for that item.</li><li>Write a task that tests your change without naming the destination.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Labels use the audience’s vocabulary and every high-priority item has an obvious home.</p>
+        <p>Give each topic a home, describe one uncertain choice, and propose a label or link to test.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ux-3">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Sort at least 25 items from your own project. Invite someone to try the resulting navigation, record their first choices and revise the labels for paths they missed.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ux-3">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ux-3">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What should primarily determine a navigation label?</legend>
-  <ol type="A"><li>Internal department names</li><li>Words the intended audience expects for the task or content</li><li>The shortest possible abbreviation</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Words the intended audience expects for the task or content. Labels work when they match the audience’s information scent and vocabulary.</p></details>
+  <legend>What should guide the wording of a navigation label?</legend>
+  <ol type="A"><li>The department that owns the page</li><li>The words readers use for the task</li><li>The shortest possible abbreviation</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The words readers use for the task. Familiar task language helps readers predict what they’ll find. Try the label with people who use the site.</p></details>
 </fieldset><fieldset>
-  <legend>A “wrong but popular” location in a tree test most likely means…</legend>
-  <ol type="A"><li>The participant is wrong</li><li>The information model, not the user, needs to change</li><li>The test is broken</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: The information model, not the user, needs to change. Repeated expected-looking placement is a signal about the model, and the model is the thing to revise.</p></details>
+  <legend>Several people look under Account for a receipt filed under Billing. What would you try next?</legend>
+  <ol type="A"><li>Give them the route before they try</li><li>Test a clearer label or a link from Account</li><li>Remove receipts from the site</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Test a clearer label or a link from Account. A repeated wrong turn is evidence about the structure. Try a revision and observe whether people find the receipt more easily.</p></details>
 </fieldset></div>
     </section>
 

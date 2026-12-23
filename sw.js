@@ -1,10 +1,11 @@
-const CACHE = "learnweb-2026-10-v1";
+const CACHE = "learnweb-2026-12-lessons";
 const CORE = [
   "/",
   "/offline.html",
   "/styles.css",
   "/static.css",
   "/app.js",
+  "/practice.js",
   "/curriculum.js",
   "/manifest.webmanifest",
   "/icon.svg",

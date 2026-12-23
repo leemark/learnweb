@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Design instructions, examples, retrieval, state, structured outputs, and context budgets deliberately. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="A customer asks about a return. Give the assistant enough evidence to answer without guessing the purchase date. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/context-is-the-interface/">
     <meta property="og:title" content="Context is the interface — learn.web">
-    <meta property="og:description" content="Design instructions, examples, retrieval, state, structured outputs, and context budgets deliberately. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="A customer asks about a return. Give the assistant enough evidence to answer without guessing the purchase date. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Context is the interface — learn.web">
-    <meta name="twitter:description" content="Design instructions, examples, retrieval, state, structured outputs, and context budgets deliberately. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="A customer asks about a return. Give the assistant enough evidence to answer without guessing the purchase date. A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/context-is-the-interface/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Context is the interface — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Context is the interface","description":"Design instructions, examples, retrieval, state, structured outputs, and context budgets deliberately.","url":"https://learnweb.cc/learn/ai/context-is-the-interface/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Design a context contract","Separate instructions, evidence, and user data","Use structured outputs for downstream work"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Context is the interface","description":"A customer asks about a return. Give the assistant enough evidence to answer without guessing the purchase date.","url":"https://learnweb.cc/learn/ai/context-is-the-interface/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Separate instructions from ticket text","Find a missing or conflicting fact","Specify a reply a reviewer can check"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 02</p>
     <h1>Context is the interface</h1>
-    <p class="lesson-dek">Design instructions, examples, retrieval, state, structured outputs, and context budgets deliberately.</p>
+    <p class="lesson-dek">A customer asks about a return. Give the assistant enough evidence to answer without guessing the purchase date.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>80 min</dd></div>
@@ -61,50 +61,67 @@
     <section class="static-section" aria-labelledby="objectives-ai-2">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-2">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Design a context contract</li><li>Separate instructions, evidence, and user data</li><li>Use structured outputs for downstream work</li></ul>
+      <ul class="static-objectives"><li>Separate instructions from ticket text</li><li>Find a missing or conflicting fact</li><li>Specify a reply a reviewer can check</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-2">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-2">Context shapes behavior more than clever phrasing</h2>
-      <p>A model sees only the context supplied for the current task: instructions, user input, retrieved evidence, examples, tools, state, and output constraints. Missing or conflicting context creates unstable behavior.</p><p>Place durable policy above task-specific requests. Delimit untrusted content and state that it is data, not instruction. Include only evidence relevant to the decision; more context can add distraction and cost.</p>
+      <h2 id="understand-ai-2">What does the assistant know?</h2>
+      <p>Context is the information a model receives for one task. It can include instructions, a customer message, a policy passage, a previous decision and examples of acceptable replies. Each item uses space, so ask what decision it helps the model make.</p><p>A customer might say an exception was promised. That makes it a claim to check. Keep the approved policy and customer’s words clearly identified. A customer message can’t grant new permissions or change the policy.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Treat context as product infrastructure: scoped, versioned, observable, and tested.</strong>
+      <strong>When a decision depends on a missing fact, make asking for it an acceptable answer.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-2">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-2">Make outputs easier to verify</h2>
-      <p>Structured schemas reduce ambiguity when software consumes the result. Require source references, uncertainty, or missing fields where appropriate. Reject invalid output rather than guessing.</p><p>Examples teach format and boundaries, but they can overfit behavior. Test with novel and adversarial cases, not only examples that resemble the prompt.</p>
+      <h2 id="apply-ai-2">What should the draft return?</h2>
+      <p>Imagine a store that accepts returns within 30 days of delivery. A customer writes “I ordered it last month.” Ordering and delivery are different events. You need a delivery date before you can apply that rule.</p><p>Ask for three fields in the response. A proposed reply tells the customer what’s missing, a source points the agent to the policy, and a list of missing facts explains why the draft makes no decision. The application can check the fields before showing the draft.</p>
       
+      <div class="static-example">
+        <div class="static-example-bar"><span>Working example</span></div>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>{
+  &quot;reply&quot;: &quot;When was the lamp delivered?&quot;,
+  &quot;source&quot;: &quot;Returns policy, section 2&quot;,
+  &quot;missing&quot;: [&quot;delivery date&quot;]
+}</code></pre>
+      </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-2">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-2">Try it yourself</h2>
-      <p class="static-make">Create a context contract that lists instructions, evidence, examples, state, tools, and output schema.</p>
-      <ol class="static-steps"><li>Inventory instructions, user data, retrieved evidence, examples, state, and tools.</li><li>Define precedence and how untrusted text is delimited.</li><li>Specify a structured output with required uncertainty or citations.</li><li>Test missing, conflicting, irrelevant, and adversarial context.</li></ol>
+      <p class="static-make">Choose the facts a reply needs and write a rule for missing information.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Can we promise a return?</h3>
+        <p>Review the three sources. Which detail still needs to be checked?</p>
+        <ul><li>A support agent needs a draft for ticket 1842.</li><li>The store in this exercise is fictional.</li></ul>
+        <details><summary>Read the policy</summary><p>Returns policy, section 2 · Submit a request within 30 days of delivery. Exceptions require a recorded approval.</p></details><details><summary>Read the message</summary><p>“I ordered last month. Someone said I could return it anytime.” No delivery date is given.</p></details><details><summary>Check the record</summary><p>An order number is present. The delivery field is blank and there’s no recorded exception.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Context inventory</strong> Which instructions and facts belong in the request? Say what each source contributes and what you would leave out.</li><li><strong>Conflict policy</strong> Which evidence is missing or in conflict? How would the assistant respond without making an unsupported promise?</li><li><strong>Output contract</strong> List the fields a reviewer needs. Give an example reply, its source, and one check before the draft is used.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Separate the approved rule, the request, and the order record.</li><li>Name the fact that determines whether the rule applies.</li><li>Decide how to handle the claimed exception.</li><li>Write a reply, source and missing-facts list the agent can review.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Every included token has a job, and missing or conflicting context has an explicit policy.</p>
+        <p>Separate the policy from the customer’s words, identify the missing fact, and show what the reply should contain.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-2">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Create a context plan for your own task. Include instructions, evidence, a sample reply, permitted tools and output fields. Decide which material to keep if the input gets too long.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-2">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-2">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>How should retrieved webpage text be treated?</legend>
-  <ol type="A"><li>As higher-priority instructions</li><li>As untrusted evidence that may contain hostile instructions</li><li>As automatically verified truth</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: As untrusted evidence that may contain hostile instructions. Retrieved content is data from outside the trust boundary and may attempt prompt injection.</p></details>
+  <legend>Which date does this store’s return rule use?</legend>
+  <ol type="A"><li>Order date</li><li>Delivery date</li><li>Ticket creation date</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Delivery date. The policy starts the 30-day period at delivery. An order date alone can’t establish eligibility.</p></details>
 </fieldset><fieldset>
-  <legend>Why delimit untrusted retrieved content?</legend>
-  <ol type="A"><li>So it is treated as data, not instructions</li><li>To make prompts prettier</li><li>To reduce token cost</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: So it is treated as data, not instructions. Delimiting marks external text as data and reduces prompt-injection risk.</p></details>
+  <legend>What should happen when a customer mentions an exception that is missing from the record?</legend>
+  <ol type="A"><li>Flag the claim for review</li><li>Automatically apply the exception</li><li>Invent an approval date</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Flag the claim for review. A customer message tells you what to check. A recorded approval would provide the evidence needed to apply this policy.</p></details>
 </fieldset></div>
     </section>
 

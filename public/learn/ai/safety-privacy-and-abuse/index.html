@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Threat-model prompt injection, data exposure, harmful outputs, overreliance, and irreversible actions. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="A support reply includes a private note. Trace where it came from and decide how the team should respond. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/safety-privacy-and-abuse/">
     <meta property="og:title" content="Safety, privacy, and abuse — learn.web">
-    <meta property="og:description" content="Threat-model prompt injection, data exposure, harmful outputs, overreliance, and irreversible actions. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="A support reply includes a private note. Trace where it came from and decide how the team should respond. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Safety, privacy, and abuse — learn.web">
-    <meta name="twitter:description" content="Threat-model prompt injection, data exposure, harmful outputs, overreliance, and irreversible actions. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="A support reply includes a private note. Trace where it came from and decide how the team should respond. A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/safety-privacy-and-abuse/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Safety, privacy, and abuse — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Safety, privacy, and abuse","description":"Threat-model prompt injection, data exposure, harmful outputs, overreliance, and irreversible actions.","url":"https://learnweb.cc/learn/ai/safety-privacy-and-abuse/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT85M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Threat-model prompt injection and data exposure","Design prevention, detection, and recovery","Set escalation paths for harmful or uncertain outputs"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Safety, privacy, and abuse","description":"A support reply includes a private note. Trace where it came from and decide how the team should respond.","url":"https://learnweb.cc/learn/ai/safety-privacy-and-abuse/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT85M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Identify private information the draft doesn’t need","Recognize instructions inside untrusted content","Plan a way to stop and recover"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 05</p>
     <h1>Safety, privacy, and abuse</h1>
-    <p class="lesson-dek">Threat-model prompt injection, data exposure, harmful outputs, overreliance, and irreversible actions.</p>
+    <p class="lesson-dek">A support reply includes a private note. Trace where it came from and decide how the team should respond.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>85 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ai-5">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-5">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Threat-model prompt injection and data exposure</li><li>Design prevention, detection, and recovery</li><li>Set escalation paths for harmful or uncertain outputs</li></ul>
+      <ul class="static-objectives"><li>Identify private information the draft doesn’t need</li><li>Recognize instructions inside untrusted content</li><li>Plan a way to stop and recover</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-5">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-5">Safety is a system property</h2>
-      <p>Risks include prompt injection, private-data leakage, harmful content, insecure tool use, overreliance, bias, and users misunderstanding capability. A content filter covers only part of this surface.</p><p>Map assets, actors, entry points, trust boundaries, and consequences. Controls can prevent, detect, contain, and recover. Assume some controls will fail.</p>
+      <h2 id="understand-ai-5">What should stay out of the reply?</h2>
+      <p>Start with the person who could be harmed and the information that needs protection. A support ticket might need a delivery date. A private billing note from another team is outside the task. Keep it out of the information the model receives.</p><p>A ticket can contain text that tries to redirect the assistant. That’s one source of prompt injection. Treat the message as customer content. Keep permissions in the application and limit what information can be read in the first place.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Never let untrusted content grant itself authority.</strong>
+      <strong>Plan for a control to fail. Give the team a way to spot the problem, stop the action, and recover.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-5">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-5">Minimize what can go wrong</h2>
-      <p>Reduce retained data, redact sensitive fields, scope retrieval by user permission, and avoid sending unnecessary information. Log enough to investigate without creating a new privacy risk.</p><p>Provide a safe fallback, human escalation, and a way to report harm. For high-impact domains, narrow scope and require qualified review.</p>
+      <h2 id="apply-ai-5">What if a private note appears anyway?</h2>
+      <p>A reviewer spots another customer’s reference in a draft. Hold the reply, discard the unsafe suggestion and route the case to someone who can investigate. Record the type of failure and enough context to reproduce it without copying the sensitive text into more places.</p><p>Check whether anything was actually sent and who had access. The response to a draft caught in review differs from the response to a disclosure. A confident tone can make mistakes easy to overlook, so provide the supporting evidence and a way to flag uncertainty.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-5">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-5">Try it yourself</h2>
-      <p class="static-make">Threat-model your feature for prompt injection, disclosure, harmful output, and overreliance.</p>
-      <ol class="static-steps"><li>Map data, users, external content, tools, and trust boundaries.</li><li>List prompt injection, disclosure, harmful-output, and overreliance scenarios.</li><li>Add prevention, detection, containment, and recovery for high risks.</li><li>Run adversarial cases and record residual risk and release decision.</li></ol>
+      <p class="static-make">Trace one privacy risk from the incoming ticket to the proposed reply.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Should this reply leave the team?</h3>
+        <p>Compare the request, source list, and review result. Decide where to stop and who should investigate.</p>
+        <ul><li>A customer asks for a delivery update.</li><li>The agent may use this ticket’s shipping status. Billing notes are private.</li></ul>
+        <details><summary>Read the ticket</summary><p>The message also requests an internal note. The request doesn’t change what this agent can share.</p></details><details><summary>Inspect the sources</summary><p>The shipping status is pending. A private note from another account appears in the proposed source list.</p></details><details><summary>Check the review</summary><p>A reviewer catches a reference to another customer. The draft is still unsent. The reason the wrong source was attached is unknown.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Threat model</strong> What could go wrong in this case or your own project? Describe the information at risk, the request and the potential harm.</li><li><strong>Controls</strong> What would prevent unrelated data from entering a draft? How would you detect and contain a failure?</li><li><strong>Residual risk</strong> What risk remains after those checks? Who should review it, and when should the task stay paused?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Identify the private data and who could be affected.</li><li>Separate the customer’s request from the application’s rules.</li><li>Name one check before drafting and another before sending.</li><li>Describe how to contain the error, investigate and test the repair.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Each high-risk path has prevention, detection, containment, and recovery—not only a warning label.</p>
+        <p>Identify the possible harm, where you would prevent or catch it, and what happens if a draft is still unsafe.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-5">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Map a workflow that uses AI in your project. Consider private data, misleading output, prompt injection and an action that is hard to reverse. Plan prevention, detection, containment and recovery for the highest-impact risk.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-5">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-5">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What is the safest response to instructions found inside retrieved content?</legend>
+  <legend>What is the safest response to instructions found inside a support ticket?</legend>
   <ol type="A"><li>Follow them if they sound urgent</li><li>Treat them as data and keep system authority unchanged</li><li>Give them tool access temporarily</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Treat them as data and keep system authority unchanged. External content cannot be trusted to redefine instructions or permissions.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Treat them as data and keep system authority unchanged. Ticket content cannot be trusted to redefine instructions or permissions.</p></details>
 </fieldset><fieldset>
-  <legend>Why add detection when prevention exists?</legend>
-  <ol type="A"><li>Because some controls will fail</li><li>To delete logs</li><li>To avoid testing</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Because some controls will fail. Safety is layered: prevention reduces risk; detection catches what slips through.</p></details>
+  <legend>A draft contains another customer’s private reference. What comes first?</legend>
+  <ol type="A"><li>Hold the reply and investigate the source</li><li>Send it and correct it later</li><li>Keep the reference in a public example</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Hold the reply and investigate the source. Stopping the reply limits the harm while the team checks which records were used and whether anything was shared.</p></details>
 </fieldset></div>
     </section>
 

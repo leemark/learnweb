@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Make instructions, validation, recovery, target sizes, and sign-in flows understandable. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="Try a workshop form with an incomplete email address. Fix just that field and check whether the rest survives. A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/forms-errors-and-authentication/">
     <meta property="og:title" content="Forms, errors, and authentication — learn.web">
-    <meta property="og:description" content="Make instructions, validation, recovery, target sizes, and sign-in flows understandable. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="Try a workshop form with an incomplete email address. Fix just that field and check whether the rest survives. A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Forms, errors, and authentication — learn.web">
-    <meta name="twitter:description" content="Make instructions, validation, recovery, target sizes, and sign-in flows understandable. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="Try a workshop form with an incomplete email address. Fix just that field and check whether the rest survives. A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/forms-errors-and-authentication/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>Forms, errors, and authentication — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Forms, errors, and authentication","description":"Make instructions, validation, recovery, target sizes, and sign-in flows understandable.","url":"https://learnweb.cc/learn/accessibility/forms-errors-and-authentication/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Write clear instructions and errors","Support autocomplete and password managers","Design recovery without repeated entry"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Forms, errors, and authentication","description":"Try a workshop form with an incomplete email address. Fix just that field and check whether the rest survives.","url":"https://learnweb.cc/learn/accessibility/forms-errors-and-authentication/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Write a specific correction","Keep valid entries after an error","Support paste and password managers"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 05</p>
     <h1>Forms, errors, and authentication</h1>
-    <p class="lesson-dek">Make instructions, validation, recovery, target sizes, and sign-in flows understandable.</p>
+    <p class="lesson-dek">Try a workshop form with an incomplete email address. Fix just that field and check whether the rest survives.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,45 +61,53 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-5">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-5">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Write clear instructions and errors</li><li>Support autocomplete and password managers</li><li>Design recovery without repeated entry</li></ul>
+      <ul class="static-objectives"><li>Write a specific correction</li><li>Keep valid entries after an error</li><li>Support paste and password managers</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-5">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-5">A form is a conversation about recovery</h2>
-      <p>Labels explain what to provide; instructions explain format or constraints before failure; errors identify what went wrong and how to fix it. Placeholder text is not a replacement for a persistent label.</p><p>Validate at a helpful moment. Premature errors punish unfinished input; validation only after submission may create a long recovery loop. Preserve valid values and move focus or provide a summary when submission fails.</p>
+      <h2 id="understand-accessibility-5">Which part needs fixing?</h2>
+      <p>Imagine filling in a workshop form and getting “Invalid input”. You have to find the field, guess the required format, and hope your earlier choices are still there. “Enter an email address such as name@example.com” gives you a way forward.</p><p>Put a persistent label on each control. Link any error to the field with aria-describedby, set aria-invalid when a problem is known, and keep the other entries. For a form with several errors, a summary can link to each field that needs attention.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>An accessible form helps people recover from mistakes without losing work or proving they are human again.</strong>
+      <strong>Help someone correct the mistake without asking them to repeat work they already did.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-5">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-5">Authentication should work with tools people rely on</h2>
-      <p>Allow paste, password managers, and autocomplete. Avoid cognitive-function tests unless an accessible alternative exists. Use the correct autocomplete tokens so browsers can assist.</p><p>Touch targets need enough size and spacing. Required state, errors, and success must be available to screen readers without unexpected focus theft.</p>
+      <h2 id="apply-accessibility-5">What should survive a retry?</h2>
+      <p>Taylor chooses the afternoon workshop and enters tayl@. On submit, focus moves to Email. The correction tells Taylor what to change. After a valid address is entered, the name and session should still be there.</p><p>In a real form, let people paste. Use appropriate autocomplete values such as email and current-password to help browsers and password managers. For sign-in, avoid making someone remember or retype a secret when a tool can fill it for them.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
-&lt;input id=&quot;password&quot; type=&quot;password&quot;
-  autocomplete=&quot;current-password&quot;
-  aria-describedby=&quot;password-help&quot;&gt;
-&lt;p id=&quot;password-help&quot;&gt;At least 12 characters.&lt;/p&gt;</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;
+       aria-invalid=&quot;true&quot; aria-describedby=&quot;email-error&quot;&gt;
+&lt;p id=&quot;email-error&quot;&gt;Enter an email address such as name@example.com.&lt;/p&gt;</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-5">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-5">Try it yourself</h2>
-      <p class="static-make">Build a form that survives a mistake and supports password managers and paste.</p>
-      <ol class="static-steps"><li>Complete the form with intentional mistakes.</li><li>Rewrite instructions and errors as specific recovery steps.</li><li>Add labels, autocomplete, error relationships, and a summary.</li><li>Test paste, password manager behavior, zoom, keyboard, and touch targets.</li></ol>
+      <p class="static-make">Recover from an email error without retyping the rest of the form.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Reserve a workshop seat</h3>
+        <p>Try sign-up with the sample values. Fix the address with name@example.com and try again. Nothing is sent.</p>
+        <ul><li>Taylor chose Afternoon. The email field contains tayl@.</li><li>The form should keep the name and session when there’s an error.</li></ul>
+        <details><summary>Try sign-up</summary><p>Focus moves to Email. “Enter an email address such as name@example.com.” Taylor and Afternoon are still present.</p></details><details><summary>Correct the address</summary><p>The correction clears when you enter name@example.com. The name and session are unchanged.</p></details><details><summary>Try again</summary><p>The fictional form is complete. No registration was sent.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Error journey</strong> What was the mistake? Which message did you see or hear, and which values were preserved?</li><li><strong>Recovery design</strong> What should the message say and where should focus go? How could someone find several errors on a longer form?</li><li><strong>Authentication check</strong> How would you check paste, autocomplete, and password manager support in a real sign-in form?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Keep the sample name and session. Submit the incomplete email.</li><li>Notice which field receives focus and read the correction.</li><li>Enter or paste name@example.com. Check the earlier entries, then try again.</li><li>Describe how a sign-in form should support someone using a password manager.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Errors identify the field, explain recovery, preserve valid work, and never demand memory puzzles.</p>
+        <p>Record the message, where focus went, and which entries survived. Explain how you’d support someone using autofill or paste.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-5">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Test your own form with a keyboard, touch and zoom. Make two mistakes, use the error summary to reach each field, and check that valid entries survive. Verify autofill and paste on a real sign-in page you control.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-5">
@@ -110,9 +118,9 @@
   <ol type="A"><li>It makes the page faster to animate</li><li>It supports password managers and reduces memory burden</li><li>It prevents browser autofill</li></ol>
   <details><summary>Reveal answer</summary><p>The correct answer is B: It supports password managers and reduces memory burden. Paste and password managers support stronger credentials and accessible authentication.</p></details>
 </fieldset><fieldset>
-  <legend>The autocomplete attribute helps because…</legend>
-  <ol type="A"><li>It lets password managers and assistive tools fill fields correctly</li><li>It makes forms prettier</li><li>It disables paste</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: It lets password managers and assistive tools fill fields correctly. Correct autocomplete tokens support password managers, paste, and assistive technology.</p></details>
+  <legend>After someone corrects a missing email address, what should happen to a valid session choice?</legend>
+  <ol type="A"><li>It stays selected</li><li>It resets to the first session</li><li>The person must choose it again</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: It stays selected. A correction should affect the field with the problem. Retaining valid work makes recovery faster and easier.</p></details>
 </fieldset></div>
     </section>
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Control status codes, canonicals, robots, sitemaps, metadata, rendering, internal links, and performance. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="description" content="A public hours page loads correctly but tells search engines to leave it out. Find the conflicting instruction. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/search/technical-foundations/">
     <meta property="og:title" content="Technical foundations — learn.web">
-    <meta property="og:description" content="Control status codes, canonicals, robots, sitemaps, metadata, rendering, internal links, and performance. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta property="og:description" content="A public hours page loads correctly but tells search engines to leave it out. Find the conflicting instruction. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:image" content="https://learnweb.cc/og-search.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Technical foundations — learn.web">
-    <meta name="twitter:description" content="Control status codes, canonicals, robots, sitemaps, metadata, rendering, internal links, and performance. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="twitter:description" content="A public hours page loads correctly but tells search engines to leave it out. Find the conflicting instruction. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-search.png">
     <link rel="canonical" href="https://learnweb.cc/learn/search/technical-foundations/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #a88bff; }</style>
     <title>Technical foundations — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Technical foundations","description":"Control status codes, canonicals, robots, sitemaps, metadata, rendering, internal links, and performance.","url":"https://learnweb.cc/learn/search/technical-foundations/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Trace one URL through technical signals","Use canonical and robots controls correctly","Protect rendering and performance"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Technical foundations","description":"A public hours page loads correctly but tells search engines to leave it out. Find the conflicting instruction.","url":"https://learnweb.cc/learn/search/technical-foundations/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Read a response and its indexing rules","Distinguish robots.txt from noindex","Verify the preferred URL after a change"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">SEO / GEO / Information Quality / 02</p>
     <h1>Technical foundations</h1>
-    <p class="lesson-dek">Control status codes, canonicals, robots, sitemaps, metadata, rendering, internal links, and performance.</p>
+    <p class="lesson-dek">A public hours page loads correctly but tells search engines to leave it out. Find the conflicting instruction.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,50 +61,64 @@
     <section class="static-section" aria-labelledby="objectives-search-2">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-search-2">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Trace one URL through technical signals</li><li>Use canonical and robots controls correctly</li><li>Protect rendering and performance</li></ul>
+      <ul class="static-objectives"><li>Read a response and its indexing rules</li><li>Distinguish robots.txt from noindex</li><li>Verify the preferred URL after a change</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-search-2">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-search-2">Technical SEO removes ambiguity</h2>
-      <p>A successful URL returns the intended status, is crawlable, renders meaningful content, declares a consistent canonical, appears in internal links, and avoids accidental duplication. Sitemaps help discovery but do not replace links or guarantee indexing.</p><p>Robots.txt controls crawling, not reliable removal from search. noindex controls indexing only when the crawler can fetch the page. Canonicals are hints that work best when redirects, links, and sitemaps agree.</p>
+      <h2 id="understand-search-2">Can the crawler read the rule?</h2>
+      <p>A browser can display a page that a search engine should leave out. A robots.txt rule tells participating crawlers which paths they may fetch. A noindex instruction in a page’s HTML or HTTP headers asks supporting engines to leave the page out of search results.</p><p>For a crawler to see noindex, it must be able to fetch the page. Blocking the path in robots.txt can prevent that. Neither setting protects private content. Access to a private page needs to be controlled by the site.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Technical signals are strongest when status, links, canonicals, and sitemaps tell the same story.</strong>
+      <strong>Check what the URL returns and whether the page is meant to be public before changing an indexing rule.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-search-2">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-search-2">Render the answer early</h2>
-      <p>Critical content should not depend on a fragile client-only chain. Server-rendered or static HTML improves resilience for people, crawlers, link unfurlers, and slow devices.</p><p>Performance supports both experience and discovery. Optimize the primary content, response path, and interaction rather than hiding useful text behind decorative loading states.</p>
+      <h2 id="apply-search-2">Which address should be indexed?</h2>
+      <p>If several URLs show the same content, a canonical link suggests the preferred address. A self-referencing canonical points back to the current page. A sitemap and internal links can help identify that address too.</p><p>A public page can point to itself and still include noindex from an old draft. Check the response headers and the rendered page. If the owner wants the page in search, remove the unintended instruction and verify the live response. Search engines still decide what to index.</p>
       
+      <div class="static-example">
+        <div class="static-example-bar"><span>Working example</span></div>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://library.example/north/hours&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;</code></pre>
+      </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-search-2">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-search-2">Try it yourself</h2>
-      <p class="static-make">Audit one URL from response code through rendered content, canonicals, links, and sitemap.</p>
-      <ol class="static-steps"><li>Inspect status, robots, noindex, canonical, rendered HTML, and internal links for one URL.</li><li>Compare the URL against sitemap and redirect signals.</li><li>Check the page’s main content without client JavaScript.</li><li>Document conflicts and make the smallest consistent correction.</li></ol>
+      <p class="static-make">Inspect one public URL and identify what prevents it from being indexed.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>The missing hours page</h3>
+        <p>Inspect the URL. Which instruction conflicts with the library’s goal?</p>
+        <ul><li>The library confirmed that /north/hours should appear in search.</li><li>People can open it from the branch homepage.</li></ul>
+        <details><summary>Check the response</summary><p>GET /north/hours returns 200. The page shows Sunday hours. There is no X-Robots-Tag response header.</p></details><details><summary>Read the HTML</summary><p>The canonical points to /north/hours. The head also contains &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;.</p></details><details><summary>Check discovery</summary><p>robots.txt allows the path. The homepage and sitemap both point to /north/hours.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>URL evidence</strong> Which address did you examine? Record the response, page text, canonical, robots rules, and links you found.</li><li><strong>Impact analysis</strong> Which signal conflicts with the owner’s goal? What could a person or crawler still do?</li><li><strong>Smallest correction</strong> What single change would you make? Describe how you’d confirm it on the live page and check indexing later.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Confirm that this is the intended public address.</li><li>Check the response and rendered content.</li><li>Compare the canonical, robots settings, sitemap, and incoming link.</li><li>Propose the smallest correction and specify what you’d inspect afterward.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Every issue includes evidence, user impact, and the smallest safe correction.</p>
+        <p>Cite the exact instruction, explain who it affects, and describe how to verify a focused correction.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-search-2">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Inspect one important URL you control. Save evidence of the response, rendered page, indexing instructions and preferred address. Verify the intended audience before changing any settings.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-search-2">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-search-2">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What does a canonical link primarily communicate?</legend>
-  <ol type="A"><li>A guaranteed ranking boost</li><li>The preferred representative among similar URLs</li><li>A command that blocks crawling</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: The preferred representative among similar URLs. Canonicalization helps consolidate duplicate or similar URLs around a preferred representative.</p></details>
+  <legend>A public page returns 200 and points to itself as canonical. Which instruction asks a search engine to exclude it?</legend>
+  <ol type="A"><li>The 200 response</li><li>A robots meta tag containing noindex</li><li>A sitemap entry</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: A robots meta tag containing noindex. A canonical suggests an address. It doesn’t override an instruction to exclude the page.</p></details>
 </fieldset><fieldset>
-  <legend>robots.txt can…</legend>
-  <ol type="A"><li>Block crawling of a URL</li><li>Guarantee removal from search</li><li>Boost rankings</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Block crawling of a URL. robots.txt controls crawling; removal from the index is a separate process.</p></details>
+  <legend>Why might blocking a page in robots.txt prevent a new noindex rule from working?</legend>
+  <ol type="A"><li>The crawler may never fetch the page to see it</li><li>The server automatically redirects the URL</li><li>The canonical link changes into a password</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: The crawler may never fetch the page to see it. A crawler needs access to the page or response containing the rule. Check crawl access and indexing instructions separately.</p></details>
 </fieldset></div>
     </section>
 

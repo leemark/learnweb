@@ -101,9 +101,20 @@ code, pre, kbd { font-family: "DM Mono", "SFMono-Regular", Consolas, monospace; 
 .static-example { margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; }
 .static-example-bar { display: flex; align-items: center; justify-content: space-between; padding: .55rem .9rem; border-bottom: 1px solid var(--line); background: #121318; font: .65rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .static-example pre { overflow-x: auto; padding: 1.1rem 1.2rem; background: #0e0f13; font-size: .82rem; line-height: 1.6; }
-.static-example code { white-space: pre; }
+.static-example code, .static-practice code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .static-make strong { color: var(--accent); }
+.static-practice { margin-top: 1.2rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #3a3c46; border-radius: .75rem; background: #15161c; overflow-wrap: anywhere; }
+.static-practice h3 { font-size: 1.25rem; line-height: 1.3; }
+.static-practice h3 + p, .static-practice h4 { margin-top: .75rem; }
+.static-practice ul, .static-practice ol { margin-block: .8rem; padding-left: 1.1rem; }
+.static-practice li + li { margin-top: .45rem; }
+.static-practice li::marker { color: var(--accent); }
+.static-practice details { border-top: 1px solid #3a3c46; }
+.static-practice details:first-of-type, .static-extension { margin-top: 1rem; }
+.static-practice summary, .static-extension summary { padding-block: .65rem; color: var(--accent); font-weight: 600; cursor: pointer; }
+.static-practice details p { padding: 0 0 1rem 1rem; }
+.static-practice pre { padding: .9rem; margin-top: .25rem; background: #0e0f13; font-size: .85rem; line-height: 1.55; }
 .static-steps { margin-top: 1.2rem; padding-left: 1.4rem; display: grid; gap: .6rem; }
 .static-steps li::marker { color: var(--accent); font-weight: 700; }
 .static-done { margin-top: 1.2rem; padding: 1rem 1.2rem; border: 1px dashed #3a3c46; border-radius: .75rem; }

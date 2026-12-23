@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Choose fidelity by uncertainty. Prototype decisions and edge cases before decorating screens. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="description" content="A booking times out after someone presses Confirm. What should they see before they try again? A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ux/prototype-the-risky-part/">
     <meta property="og:title" content="Prototype the risky part — learn.web">
-    <meta property="og:description" content="Choose fidelity by uncertainty. Prototype decisions and edge cases before decorating screens. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta property="og:description" content="A booking times out after someone presses Confirm. What should they see before they try again? A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:image" content="https://learnweb.cc/og-ux.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Prototype the risky part — learn.web">
-    <meta name="twitter:description" content="Choose fidelity by uncertainty. Prototype decisions and edge cases before decorating screens. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="twitter:description" content="A booking times out after someone presses Confirm. What should they see before they try again? A free, project-based lesson from the UX &amp; Product Design path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ux.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ux/prototype-the-risky-part/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff5c39; }</style>
     <title>Prototype the risky part — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prototype the risky part","description":"Choose fidelity by uncertainty. Prototype decisions and edge cases before decorating screens.","url":"https://learnweb.cc/learn/ux/prototype-the-risky-part/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Match prototype fidelity to uncertainty","Include states beyond the happy path","Write a task that tests behavior rather than opinion"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Prototype the risky part","description":"A booking times out after someone presses Confirm. What should they see before they try again?","url":"https://learnweb.cc/learn/ux/prototype-the-risky-part/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Choose what a prototype needs to prove","Show more than the successful path","Write a task that gives away no clues"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Research / Structure / Validation / 04</p>
     <h1>Prototype the risky part</h1>
-    <p class="lesson-dek">Choose fidelity by uncertainty. Prototype decisions and edge cases before decorating screens.</p>
+    <p class="lesson-dek">A booking times out after someone presses Confirm. What should they see before they try again?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>80 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ux-4">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ux-4">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Match prototype fidelity to uncertainty</li><li>Include states beyond the happy path</li><li>Write a task that tests behavior rather than opinion</li></ul>
+      <ul class="static-objectives"><li>Choose what a prototype needs to prove</li><li>Show more than the successful path</li><li>Write a task that gives away no clues</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ux-4">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ux-4">Prototype the question</h2>
-      <p>A prototype is an instrument for learning. If the uncertainty is whether people understand the sequence, paper may be enough. If the uncertainty is keyboard behavior or perceived latency, a coded prototype may be necessary.</p><p>High visual polish can make a weak concept feel finished and discourage honest critique. Spend fidelity only where it helps answer the current question.</p>
+      <h2 id="understand-ux-4">What if the booking went through?</h2>
+      <p>A prototype is a rough version you use to answer a question. For a booking form the question might be whether people can tell if they have a room after a timeout. You can test that with three screens and a few lines of copy.</p><p>Use paper to try the order of the screens. Make a clickable version if you need to watch which button someone presses. If the delay itself matters, try a timed prototype so you can see how long they wait.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>The right prototype is the cheapest artifact that can answer the riskiest question.</strong>
+      <strong>Build just enough of the uncertain moment to see what someone does next.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ux-4">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ux-4">States are part of the design</h2>
-      <p>Include loading, empty, partial, invalid, permission-denied, offline, and success states when they affect the decision. A single golden path hides the moments where trust is won or lost.</p><p>Give participants a goal and context, not click instructions. Observe where they start, what they expect, and how they recover. Ask them to explain what they think happened after acting.</p>
+      <h2 id="apply-ux-4">How do you prevent a second booking?</h2>
+      <p>No reply from the server could mean the request failed, or that it worked and the reply got lost. “Try again” could create two bookings. “Check My bookings” gives the person a way to look for the first one.</p><p>Give the tester a goal such as “You need a room for Tuesday’s meeting. Make sure you’ve booked one.” Notice if they wait, check the booking, or submit a second request. Avoid naming the control you hope they’ll use.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ux-4">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ux-4">Try it yourself</h2>
-      <p class="static-make">Prototype only the least-certain moment in a flow, including loading, empty, and error states.</p>
-      <ol class="static-steps"><li>Name one uncertain product decision.</li><li>Choose the minimum fidelity required to test it.</li><li>Prototype the core path plus two risky states.</li><li>Run a task without coaching and record expectations, errors, and recovery.</li></ol>
+      <p class="static-make">Design the next step for a booking that may already have gone through.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Did we get Room 4?</h3>
+        <p>Look at the flow one moment at a time. Decide what you’d do before revealing the next screen.</p>
+        <ul><li>A coordinator requests Room 4 for Tuesday at 10 a.m.</li><li>The request has been sent once. The server is slow to respond.</li></ul>
+        <details><summary>After Confirm</summary><p>“Checking your booking…” The Confirm button is temporarily unavailable.</p></details><details><summary>After six seconds</summary><p>“We haven’t heard back. Check My bookings before trying again.” There’s a link to the booking list.</p></details><details><summary>Check My bookings</summary><p>“Room 4 · Tuesday at 10 a.m. · Confirmed.” The original booking went through.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Risky moment</strong> Where might the person make a costly mistake? What assumption about their next move would you test?</li><li><strong>State model</strong> Describe the waiting, uncertain, and confirmed screens. How would someone recover from an empty result?</li><li><strong>Test script</strong> How would you give someone this task without naming the controls? What would you watch for?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Choose the moment where someone might submit twice.</li><li>Write a waiting message and an honest timeout message.</li><li>Sketch how someone can check the result. Include the case where the booking list is empty.</li><li>Write a test prompt and decide which behavior would make you revise the flow.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>A teammate can test the risky decision without being distracted by visual polish.</p>
+        <p>Show the waiting message, the uncertain result, and a way to check the booking without accidentally creating a second one.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ux-4">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Prototype the riskiest moment in your own flow. Include a slow response, an empty result and an error. Give someone a neutral task, then revise one screen based on their actions.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ux-4">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ux-4">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>When is a high-fidelity prototype justified?</legend>
-  <ol type="A"><li>Whenever presenting to leadership</li><li>When the research question depends on realistic interaction or visual perception</li><li>At the start of every project</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: When the research question depends on realistic interaction or visual perception. Fidelity should serve the learning question, not status or habit.</p></details>
+  <legend>When would you need a coded prototype instead of paper sketches?</legend>
+  <ol type="A"><li>When selecting a heading</li><li>When the question depends on the response delay</li><li>When listing possible errors</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: When the question depends on the response delay. A timed interaction lets you observe waiting and repeat clicks. Sketches can cover many questions about wording or order.</p></details>
 </fieldset><fieldset>
-  <legend>Which state should a prototype include before testing?</legend>
-  <ol type="A"><li>Loading and empty states</li><li>Only the perfect first-run flow</li><li>Every marketing asset</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Loading and empty states. The moments where trust is won or lost are loading, empty, error, and recovery states.</p></details>
+  <legend>What should the interface offer when a reservation might already exist?</legend>
+  <ol type="A"><li>A way to check the original request</li><li>A second automatic booking</li><li>A success message without confirmation</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: A way to check the original request. Checking the original request lets someone resolve the uncertainty before they risk a duplicate.</p></details>
 </fieldset></div>
     </section>
 

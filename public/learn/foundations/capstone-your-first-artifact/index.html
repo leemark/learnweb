@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Combine the three languages into one page that does something real, then publish it. A free, project-based lesson from the Web Foundations path.">
+    <meta name="description" content="Bring HTML, CSS, and JavaScript together in a greeting card that works with a name or a blank field. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/capstone-your-first-artifact/">
     <meta property="og:title" content="Capstone: your first artifact — learn.web">
-    <meta property="og:description" content="Combine the three languages into one page that does something real, then publish it. A free, project-based lesson from the Web Foundations path.">
+    <meta property="og:description" content="Bring HTML, CSS, and JavaScript together in a greeting card that works with a name or a blank field. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Capstone: your first artifact — learn.web">
-    <meta name="twitter:description" content="Combine the three languages into one page that does something real, then publish it. A free, project-based lesson from the Web Foundations path.">
+    <meta name="twitter:description" content="Bring HTML, CSS, and JavaScript together in a greeting card that works with a name or a blank field. A free, project-based lesson from the Web Foundations path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/capstone-your-first-artifact/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>Capstone: your first artifact — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Capstone: your first artifact","description":"Combine the three languages into one page that does something real, then publish it.","url":"https://learnweb.cc/learn/foundations/capstone-your-first-artifact/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT90M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Combine HTML, CSS, and JavaScript into one page","Test the page like a user, not an author","Publish it somewhere real"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Capstone: your first artifact","description":"Bring HTML, CSS, and JavaScript together in a greeting card that works with a name or a blank field.","url":"https://learnweb.cc/learn/foundations/capstone-your-first-artifact/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT90M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Read a value from a submitted form","Handle a blank or spaces-only name","Test an exported page before sharing it"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">First steps on the web / 06</p>
     <h1>Capstone: your first artifact</h1>
-    <p class="lesson-dek">Combine the three languages into one page that does something real, then publish it.</p>
+    <p class="lesson-dek">Bring HTML, CSS, and JavaScript together in a greeting card that works with a name or a blank field.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>90 min</dd></div>
@@ -61,59 +61,84 @@
     <section class="static-section" aria-labelledby="objectives-foundations-6">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-foundations-6">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Combine HTML, CSS, and JavaScript into one page</li><li>Test the page like a user, not an author</li><li>Publish it somewhere real</li></ul>
+      <ul class="static-objectives"><li>Read a value from a submitted form</li><li>Handle a blank or spaces-only name</li><li>Test an exported page before sharing it</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-foundations-6">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-foundations-6">Your first artifact is proof, not perfection</h2>
-      <p>The capstone combines everything: a meaningful page built from semantic HTML, styled with deliberate CSS, and given one genuine behavior with JavaScript. Its job is to work for a real person, not to win a design award.</p><p>Testing like a user means completing the task the way a visitor would: keyboard, touch, zoomed text, slow network. Watch for moments where you, the author, would know what to do but a stranger would not.</p>
+      <h2 id="understand-foundations-6">What happens when you submit?</h2>
+      <p>The form gives the input a name so JavaScript can read it. CSS controls the size of the card and its fields. The script listens for the form’s submit event, which works when someone presses Enter in the field or activates Greet me.</p><p>Normally a form can navigate to another page. The starter calls event.preventDefault() so the greeting can appear right here. It reads the name with FormData and leaves a comment where the greeting should go.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>The first artifact is proof, not perfection.</strong>
+      <strong>Test the input you expect, a blank entry, and the input someone might type by mistake.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-foundations-6">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-foundations-6">Ship it</h2>
-      <p>Choose the smallest real purpose: introduce yourself, collect a note, compare two options, or share a resource list. Build the core task first, then style it, then add the behavior.</p><p>Publish on any free static host, send the link to one person, and ask them to complete the task without coaching. Your notes on what surprised you are part of the artifact.</p>
+      <h2 id="apply-foundations-6">What if the name is all spaces?</h2>
+      <p>The trim() method removes spaces from the start and end of a string. For “ Sam ” the result is “Sam”. For spaces alone it’s an empty string.</p><p>The || in this example chooses “friend” if the trimmed name is empty. The plus signs join the greeting, the chosen name, and the exclamation point. The output shows the whole sentence.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>const releaseChecks = [
-  &quot;Core task works without JavaScript&quot;,
-  &quot;Keyboard can complete the task&quot;,
-  &quot;200% zoom still reads well&quot;,
-  &quot;A real person completes it uncoached&quot;
-];</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>const greetingName = name.trim() || &quot;friend&quot;;
+output.textContent = &quot;Hello, &quot; + greetingName + &quot;!&quot;;</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-foundations-6">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-foundations-6">Try it yourself</h2>
-      <p class="static-make">Publish your artifact and test it with a real person.</p>
-      <ol class="static-steps"><li>Choose one small, real purpose for the page.</li><li>Build the HTML core first, then CSS, then one behavior.</li><li>Run the release checks above.</li><li>Publish, share the URL with one person, and write down what surprised you.</li></ol>
+      <p class="static-make">Make the card greet someone by name and handle an empty field gracefully.</p>
+      <div class="static-practice">
+        <h3>First edit in JS</h3>
+        <p>Replace the // comment in the submit handler with the two example lines.</p>
+        <p>Run preview. Try Sam, then submit an empty field to see “Hello, friend!”</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main class=&quot;card&quot;&gt;
+  &lt;header&gt;&lt;h1&gt;Say hello&lt;/h1&gt;&lt;/header&gt;
+  &lt;p&gt;Try a name like Sam, or leave the field empty.&lt;/p&gt;
+  &lt;form autocomplete=&quot;off&quot;&gt;
+    &lt;label&gt;Your name &lt;input id=&quot;name&quot; name=&quot;name&quot; type=&quot;text&quot;&gt;&lt;/label&gt;
+    &lt;button type=&quot;submit&quot;&gt;Greet me&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;output aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+  &lt;footer&gt;&lt;a href=&quot;#name&quot;&gt;Try another name&lt;/a&gt;&lt;/footer&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.6 system-ui; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #17181d; color: #f5f4ed; }
+.card { box-sizing: border-box; min-width: 0; overflow-wrap: anywhere; width: min(28rem, 100% - 2rem); padding: 1.25rem; border-radius: 1rem; background: #22242d; }
+form { display: grid; gap: .5rem; }
+input, button { width: 100%; box-sizing: border-box; min-width: 0; font: inherit; padding: .6rem; }
+button { background: #ffb020; border: 0; color: #17181d; cursor: pointer; }
+output { display: block; margin-top: 1rem; min-height: 1.5em; }
+footer { margin-top: 2rem; font-size: .85rem; }
+footer a { color: #ffb020; }</code></pre><h4>JS</h4><pre><code>const form = document.querySelector(&quot;form&quot;);
+const output = document.querySelector(&quot;output&quot;);
+form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const name = new FormData(form).get(&quot;name&quot;);
+  // Complete the interaction: greet the person.
+});</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Check that the input and the Greet me button have clear labels.</li><li>Complete the greeting in JS and try a name with spaces around it.</li><li>Try spaces alone. Check the result and submit again using Enter.</li><li>Adjust the card’s colors or spacing, export the HTML, then open the file and repeat the checks.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The page loads over the network, and a person completes the intended task with keyboard, touch, and no coaching.</p>
+        <p>The form says “Hello, Sam!” for Sam and “Hello, friend!” for a blank entry. The page works with a keyboard and fits a small screen.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-foundations-6">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>To publish, rename the exported file index.html and upload it to a static web host. Share the link with one person. Watch without coaching, improve one thing that caused hesitation, and test the published version again.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-foundations-6">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-foundations-6">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What should work before JavaScript loads?</legend>
-  <ol type="A"><li>The core content and task</li><li>All animations</li><li>Nothing—the page is a shell</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: The core content and task. Enhancement means the essential experience exists without scripts.</p></details>
+  <legend>Why use trim() before choosing the greeting?</legend>
+  <ol type="A"><li>It lets spaces alone count as an empty name</li><li>It capitalizes the name</li><li>It saves the name for next time</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: It lets spaces alone count as an empty name. Removing surrounding spaces leaves an empty string if no letters or other characters remain. The fallback can then supply a friendly greeting.</p></details>
 </fieldset><fieldset>
-  <legend>Which is the strongest test of a small page?</legend>
-  <ol type="A"><li>Another person completes the real task uncoached</li><li>The page matches the mockup</li><li>It uses the newest frameworks</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Another person completes the real task uncoached. Uncoached task completion by a real person is the artifact's true test.</p></details>
+  <legend>How can you tell whether someone understands the published card?</legend>
+  <ol type="A"><li>Watch them try it without coaching</li><li>Check whether the colors match your design</li><li>Measure the file size</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Watch them try it without coaching. An unprompted attempt shows whether someone can find the input, activate the button and recognize the result.</p></details>
 </fieldset></div>
     </section>
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Budget LCP, INP, and CLS; inspect the critical path; make expensive work visible. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="description" content="Why can a button say “Working…” in the code and never show it on screen? Break up a loop to find out. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/platform/performance-is-product-design/">
     <meta property="og:title" content="Performance is product design — learn.web">
-    <meta property="og:description" content="Budget LCP, INP, and CLS; inspect the critical path; make expensive work visible. A free, project-based lesson from the Modern Web Platform path.">
+    <meta property="og:description" content="Why can a button say “Working…” in the code and never show it on screen? Break up a loop to find out. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:image" content="https://learnweb.cc/og-platform.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Performance is product design — learn.web">
-    <meta name="twitter:description" content="Budget LCP, INP, and CLS; inspect the critical path; make expensive work visible. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="twitter:description" content="Why can a button say “Working…” in the code and never show it on screen? Break up a loop to find out. A free, project-based lesson from the Modern Web Platform path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-platform.png">
     <link rel="canonical" href="https://learnweb.cc/learn/platform/performance-is-product-design/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #d9ff43; }</style>
     <title>Performance is product design — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Performance is product design","description":"Budget LCP, INP, and CLS; inspect the critical path; make expensive work visible.","url":"https://learnweb.cc/learn/platform/performance-is-product-design/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Connect performance metrics to human experience","Identify the critical rendering path","Reduce main-thread work behind a slow interaction"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Performance is product design","description":"Why can a button say “Working…” in the code and never show it on screen? Break up a loop to find out.","url":"https://learnweb.cc/learn/platform/performance-is-product-design/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Notice a delayed screen update","Give the browser time between batches","Separate elapsed time from responsiveness"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">HTML / CSS / JavaScript / 05</p>
     <h1>Performance is product design</h1>
-    <p class="lesson-dek">Budget LCP, INP, and CLS; inspect the critical path; make expensive work visible.</p>
+    <p class="lesson-dek">Why can a button say “Working…” in the code and never show it on screen? Break up a loop to find out.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>70 min</dd></div>
@@ -61,36 +61,42 @@
     <section class="static-section" aria-labelledby="objectives-platform-5">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-platform-5">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Connect performance metrics to human experience</li><li>Identify the critical rendering path</li><li>Reduce main-thread work behind a slow interaction</li></ul>
+      <ul class="static-objectives"><li>Notice a delayed screen update</li><li>Give the browser time between batches</li><li>Separate elapsed time from responsiveness</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-platform-5">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-platform-5">Performance is what waiting feels like</h2>
-      <p>Largest Contentful Paint describes when the main content becomes visible. Interaction to Next Paint describes how quickly the page responds after a person acts. Cumulative Layout Shift describes visual stability. They are proxies for experiences—arrival, response, and trust—not trophies.</p><p>Field data matters because real devices, networks, caches, and interactions differ from a lab run. Use lab tools to diagnose a problem and real-user measurement to understand its prevalence.</p>
+      <h2 id="understand-platform-5">Why did the message disappear?</h2>
+      <p>Click Run expensive work. The code changes the output to “Working…” before the loop begins, yet you may only see the final time. Drawing the new text must wait while the browser’s main thread is busy with the calculation.</p><p>Interaction to Next Paint (INP) looks at delays between interactions and visible updates over a visit. A timer around one loop measures something different. A task might take longer overall and still feel better if you can see progress and use the page while it runs.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Optimize the delay a person can feel, then use metrics to verify the improvement.</strong>
+      <strong>Look for the first useful response to a click as well as the time it takes to finish.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-platform-5">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-platform-5">Protect the main thread</h2>
-      <p>A slow interaction often contains input delay, JavaScript execution, style and layout, then paint. Break up long tasks, avoid rendering work the user cannot see, defer noncritical scripts, and keep DOM changes focused.</p><p>Performance budgets turn intent into a constraint. Set budgets for page weight, third-party work, image dimensions, and interaction latency before the page grows expensive.</p>
+      <h2 id="apply-platform-5">Give the browser a turn</h2>
+      <p>The example processes 250,000 numbers at a time. After each batch, await pauses this function so the browser gets a chance to paint or respond to other input. scheduler.yield() is one way to pause. A timer provides a fallback.</p><p>Each progress update shows the batch number. The button is disabled until the work finishes. Compare the two versions on the same device. If it’s too quick to observe, try CPU throttling in developer tools.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>const yieldToMain = () =&gt;
-  globalThis.scheduler?.yield
-    ? scheduler.yield()
-    : new Promise((resolve) =&gt; setTimeout(resolve, 0));
-
-button.addEventListener(&quot;click&quot;, async () =&gt; {
+        <pre tabindex="0" role="region" aria-label="Working example"><code>button.addEventListener(&quot;click&quot;, async () =&gt; {
   button.disabled = true;
-  await yieldToMain();
-  renderOnlyWhatChanged();
+  const start = performance.now();
+  let total = 0;
+  for (let batch = 0; batch &lt; 72; batch++) {
+    result.value = &quot;Working… &quot; + (batch + 1) + &quot; of 72&quot;;
+    const first = batch * 250_000;
+    for (let i = first; i &lt; first + 250_000; i++) {
+      total += Math.sqrt(i);
+    }
+    if (globalThis.scheduler?.yield) await scheduler.yield();
+    else await new Promise(resolve =&gt; setTimeout(resolve, 0));
+  }
+  const ms = Math.round(performance.now() - start);
+  result.value = &quot;Finished in &quot; + ms + &quot; ms&quot;;
   button.disabled = false;
 });</code></pre>
       </div>
@@ -99,26 +105,48 @@ button.addEventListener(&quot;click&quot;, async () =&gt; {
     <section class="static-section" aria-labelledby="make-platform-5">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-platform-5">Try it yourself</h2>
-      <p class="static-make">Measure one slow interaction and remove its largest block of main-thread work.</p>
-      <ol class="static-steps"><li>Record one noticeably slow interaction.</li><li>Name the largest blocking task and the user-visible delay it causes.</li><li>Remove, defer, split, or reduce that work.</li><li>Measure again under the same conditions and document the tradeoff.</li></ol>
+      <p class="static-make">Compare one long calculation with the same work split into smaller pieces.</p>
+      <div class="static-practice">
+        <h3>First edit in JS</h3>
+        <p>Keep the two const lines. Replace the whole button.addEventListener block with the example.</p>
+        <p>Run preview, then Run expensive work. Watch the count change and the button become available again.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main&gt;
+  &lt;h1&gt;Interaction budget&lt;/h1&gt;
+  &lt;button id=&quot;work&quot;&gt;Run expensive work&lt;/button&gt;
+  &lt;output id=&quot;result&quot; aria-live=&quot;polite&quot;&gt;Ready&lt;/output&gt;
+  &lt;p&gt;Profile this interaction, then divide or defer the work while keeping feedback immediate.&lt;/p&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.5 system-ui; margin: 0; padding: 2rem; }
+button { font: inherit; padding: .8rem 1rem; }
+output { display: block; margin-block: 1rem; font-weight: 700; }</code></pre><h4>JS</h4><pre><code>const button = document.querySelector('#work');
+const result = document.querySelector('#result');
+button.addEventListener('click', () =&gt; {
+  result.value = 'Working…';
+  const start = performance.now();
+  let total = 0;
+  for (let i = 0; i &lt; 18_000_000; i++) total += Math.sqrt(i);
+  result.value = 'Finished in ' + Math.round(performance.now() - start) + ' ms';
+});</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Run the original calculation. Note the first message you can see.</li><li>Replace the click handler and run the preview again.</li><li>Try starting a second run while the counter is moving. Check the button once it finishes.</li><li>Compare the first visible feedback and final time. Which version would you prefer to use?</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>You can explain which user-visible delay changed and why—not only quote a score.</p>
+        <p>The button responds immediately, ignores repeat clicks while busy, and becomes available when the calculation finishes.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-platform-5">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Use a browser performance recording to find a long task in your own project. Can you remove some work, delay it, or move it to a worker? Check the effect on rendering, layout stability and interactions.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-platform-5">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-platform-5">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which metric focuses on responsiveness after user interaction?</legend>
-  <ol type="A"><li>LCP</li><li>INP</li><li>CLS</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: INP. INP summarizes interaction responsiveness by measuring the latency of user interactions.</p></details>
+  <legend>Which measure describes responsiveness to interactions across a visit?</legend>
+  <ol type="A"><li>Largest Contentful Paint (LCP)</li><li>Interaction to Next Paint (INP)</li><li>Cumulative Layout Shift (CLS)</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Interaction to Next Paint (INP). INP measures interaction latency. LCP concerns loading and CLS concerns unexpected layout movement.</p></details>
 </fieldset><fieldset>
-  <legend>A long main-thread task most directly harms which experience?</legend>
-  <ol type="A"><li>Interaction responsiveness</li><li>First paint</li><li>Page weight</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Interaction responsiveness. Long tasks block the main thread and delay responses to user interaction, the INP experience.</p></details>
+  <legend>Why might dividing the loop improve the experience even if the timer reports a longer run?</legend>
+  <ol type="A"><li>The browser can update the screen between batches</li><li>It removes all the calculation</li><li>It guarantees the same time on every device</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: The browser can update the screen between batches. Pausing lets the browser respond to input and show progress before the calculation finishes.</p></details>
 </fieldset></div>
     </section>
 

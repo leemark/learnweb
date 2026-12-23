@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Make pages respond to people with variables, functions, events, and the DOM. A free, project-based lesson from the Web Foundations path.">
+    <meta name="description" content="The Hello button doesn’t say hello yet. Give it a message and test it with a click or a key. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/javascript-the-behavior/">
     <meta property="og:title" content="JavaScript: the behavior — learn.web">
-    <meta property="og:description" content="Make pages respond to people with variables, functions, events, and the DOM. A free, project-based lesson from the Web Foundations path.">
+    <meta property="og:description" content="The Hello button doesn’t say hello yet. Give it a message and test it with a click or a key. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JavaScript: the behavior — learn.web">
-    <meta name="twitter:description" content="Make pages respond to people with variables, functions, events, and the DOM. A free, project-based lesson from the Web Foundations path.">
+    <meta name="twitter:description" content="The Hello button doesn’t say hello yet. Give it a message and test it with a click or a key. A free, project-based lesson from the Web Foundations path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/javascript-the-behavior/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>JavaScript: the behavior — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"JavaScript: the behavior","description":"Make pages respond to people with variables, functions, events, and the DOM.","url":"https://learnweb.cc/learn/foundations/javascript-the-behavior/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Select elements and change them with JavaScript","Respond to clicks and input with events","Keep the page working when JavaScript is blocked"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"JavaScript: the behavior","description":"The Hello button doesn’t say hello yet. Give it a message and test it with a click or a key.","url":"https://learnweb.cc/learn/foundations/javascript-the-behavior/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Find a button with JavaScript","Run a function on a click","Change the text on the page"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">First steps on the web / 05</p>
     <h1>JavaScript: the behavior</h1>
-    <p class="lesson-dek">Make pages respond to people with variables, functions, events, and the DOM.</p>
+    <p class="lesson-dek">The Hello button doesn’t say hello yet. Give it a message and test it with a click or a key.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>80 min</dd></div>
@@ -61,60 +61,71 @@
     <section class="static-section" aria-labelledby="objectives-foundations-5">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-foundations-5">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Select elements and change them with JavaScript</li><li>Respond to clicks and input with events</li><li>Keep the page working when JavaScript is blocked</li></ul>
+      <ul class="static-objectives"><li>Find a button with JavaScript</li><li>Run a function on a click</li><li>Change the text on the page</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-foundations-5">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-foundations-5">JavaScript makes pages respond</h2>
-      <p>JavaScript runs in the browser and can read and change the page. The usual recipe: select an element with querySelector, listen for an event with addEventListener, and update the page with textContent or classList.</p><p>Treat JavaScript as an enhancement. A page whose links, forms, and content work without scripts is robust, and its interactive layer can only improve on that.</p>
+      <h2 id="understand-foundations-5">Why doesn’t Hello do anything?</h2>
+      <p>The HTML already has a button and an output element. You can see both before you write any JavaScript. The first two lines in the JS tab use document.querySelector to find them and give them short names, button and output.</p><p>A click is an event. The line starting with button.addEventListener tells the browser which function to run when the button is activated. Right now the function contains only a comment. The browser ignores lines that start with //.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>JavaScript enhances a page that already works without it.</strong>
+      <strong>A click runs the code inside the curly braces. That’s where you tell the page what should change.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-foundations-5">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-foundations-5">Add one real interaction</h2>
-      <p>Choose a small, genuine interaction: a button that counts, a greeting that changes, a list you can add to, a theme that toggles. Write the HTML for it first, then attach behavior in a separate script.</p><p>Test with JavaScript blocked: the content must remain readable and the page must not be broken. Then turn JavaScript back on and confirm the interaction works.</p>
+      <h2 id="apply-foundations-5">Write the reply</h2>
+      <p>The output already says “Nobody has said hello yet.” Assign a new string to output.textContent to replace those words. The quotation marks tell JavaScript where the string starts and ends.</p><p>Try the line below. It writes plain text, so even the characters &lt;b&gt; would appear exactly as you typed them. To try the button without a mouse, tab to it and press Enter or Space.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>const button = document.querySelector(&quot;button&quot;);
-const output = document.querySelector(&quot;output&quot;);
-let count = 0;
-button.addEventListener(&quot;click&quot;, () =&gt; {
-  count += 1;
-  output.textContent = count;
-});</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>output.textContent = &quot;Hello, glad you’re here!&quot;;</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-foundations-5">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-foundations-5">Try it yourself</h2>
-      <p class="static-make">Add one genuine interaction to your page.</p>
-      <ol class="static-steps"><li>Pick one small interaction and write its HTML first.</li><li>Select the elements and attach an event listener.</li><li>Update the page and keep the interaction state in the page itself.</li><li>Verify the core page works with JavaScript blocked.</li></ol>
+      <p class="static-make">Make the Hello button change the message below it.</p>
+      <div class="static-practice">
+        <h3>First edit in JS</h3>
+        <p>Replace the // comment inside the click handler with the example.</p>
+        <p>Run preview and press Hello. Look for “Hello, glad you’re here!”</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main&gt;
+  &lt;h1&gt;Say hello&lt;/h1&gt;
+  &lt;button type=&quot;button&quot;&gt;Hello&lt;/button&gt;
+  &lt;output aria-live=&quot;polite&quot;&gt;Nobody has said hello yet.&lt;/output&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.6 system-ui; margin: 0; min-height: 100vh; display: grid; place-items: center; }
+button { font: inherit; padding: .8rem 1.2rem; border-radius: .5rem; border: 0; background: #ffb020; color: #17181d; cursor: pointer; }
+output { display: block; margin-top: 1rem; text-align: center; }</code></pre><h4>JS</h4><pre><code>const button = document.querySelector(&quot;button&quot;);
+const output = document.querySelector(&quot;output&quot;);
+button.addEventListener(&quot;click&quot;, () =&gt; {
+  // Complete the interaction: update the output.
+});</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Press Hello once before editing. Notice the original sentence.</li><li>In the JS tab replace the comment, keeping the surrounding braces.</li><li>Run preview, press Hello, and check the message.</li><li>Change the greeting, run the preview again, and test it from the keyboard.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>A person can change something on the page by clicking or typing, and the core content still works with JavaScript blocked.</p>
+        <p>Activating the button with a pointer or keyboard replaces the original message. Refreshing the preview brings it back.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-foundations-5">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Count button presses in a variable and show a different greeting the second time. Export the page and consider what someone should see if the script fails.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-foundations-5">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-foundations-5">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which method selects the first element matching a CSS selector?</legend>
-  <ol type="A"><li>querySelector</li><li>querySelectorAll</li><li>getElement</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: querySelector. querySelector returns the first matching element; querySelectorAll returns all.</p></details>
+  <legend>Which property safely displays the greeting as plain text?</legend>
+  <ol type="A"><li>textContent</li><li>innerHTML</li><li>outerHTML</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: textContent. textContent inserts characters without parsing them as HTML.</p></details>
 </fieldset><fieldset>
-  <legend>Which event fires when a person clicks an element?</legend>
+  <legend>Which event runs when the Hello button is activated?</legend>
   <ol type="A"><li>submit</li><li>click</li><li>load</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: click. click fires on activation; submit is specific to forms.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: click. click runs when a button is activated with a pointer or keyboard.</p></details>
 </fieldset></div>
     </section>
 

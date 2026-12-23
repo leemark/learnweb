@@ -172,7 +172,15 @@ pathOrder.forEach((pathId) => {
       generatedErrors.push(`${lessonFile}: missing early interactive studio CTA`);
     }
 
-    const expectedQuiz = lessonGuides[pathId][index].quiz;
+    const { quiz: expectedQuiz, practice, edit, extend } = lessonGuides[pathId][index];
+    if (practice || edit) {
+      const content = practice
+        ? [practice.title, practice.prompt, ...practice.facts, ...practice.actions.flat()]
+        : edit.slice(1);
+      if (![...content, extend].every((value) => lessonMarkup.includes(escapeHtml(value)))) {
+        generatedErrors.push(`${lessonFile}: static exercise does not match the curriculum`);
+      }
+    }
     const quizBlocks = [...lessonMarkup.matchAll(/<fieldset>[\s\S]*?<\/fieldset>/g)].map(([block]) => block);
     if (quizBlocks.length !== expectedQuiz.length) {
       generatedErrors.push(`${lessonFile}: generated quiz must contain ${expectedQuiz.length} fieldsets`);
@@ -265,6 +273,20 @@ function checkPath(pathId, index) {
     }
     if (!isArray(guide.steps) || guide.steps.length < 4 || !guide.steps.every(isString)) {
       errors.push(`${label}: steps must be at least 4 strings`);
+    }
+    if (!guide.requestDemo) {
+      const { edit, practice, extend } = guide;
+      if (!isString(extend) || !extend.trim()) errors.push(`${label}: missing optional project`);
+      if (starter) {
+        if (!isArray(edit) || edit.length !== 3 || !edit.every(isString) || !["html", "css", "js"].includes(edit[0]) || !guide.example) {
+          errors.push(`${label}: expected an example and a first edit with language, instruction and result`);
+        }
+      } else if (!isString(practice?.title) || !isString(practice.prompt)
+        || !isArray(practice.facts) || !practice.facts.length || !practice.facts.every(isString)
+        || !isArray(practice.actions) || practice.actions.length < 2
+        || !practice.actions.every((pair) => isArray(pair) && pair.length === 2 && pair.every(isString))) {
+        errors.push(`${label}: expected practice material and at least two actions with results`);
+      }
     }
     if (!isArray(guide.quiz) || guide.quiz.length !== 2) {
       errors.push(`${label}: quiz must contain exactly 2 questions`);

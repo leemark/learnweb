@@ -14,6 +14,7 @@ const publicFiles = [
   "about.html",
   "404.html",
   "app.js",
+  "practice.js",
   "curriculum.js",
   "manifest.webmanifest",
   "icon.svg",

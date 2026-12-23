@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium, firefox, webkit } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
-import { pathOrder, pathData, lessonGuides, studioMissions, lessonUrl, pathUrl } from "./curriculum.js";
+import { pathOrder, pathData, lessonGuides, studioMissions, codeStarters, lessonUrl, pathUrl } from "./curriculum.js";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const engine = process.env.BROWSER || "chromium";
@@ -126,6 +126,20 @@ try {
   assert.ok(await page.locator(".practice-steps").isVisible());
   pass("completion still requires both proofs and offers a clear next lesson");
 
+  const sample = page.locator(".practice-case");
+  await sample.getByLabel("Heading text").fill("My garden");
+  await sample.getByRole("button", { name: "Check .title" }).click();
+  assert.match(await sample.getByRole("status").innerText(), /My garden/);
+  await sample.getByRole("button", { name: "Check .subtitle" }).click();
+  assert.match(await sample.getByRole("status").innerText(), /no match/);
+  await sample.getByRole("button", { name: "Restore original" }).click();
+  assert.equal(await sample.getByLabel("Heading text").inputValue(), "My projects");
+  assert.deepEqual(await responses.evaluateAll(items => items.map(item => item.value)), ["", "", ""]);
+  assert.ok(await submit.isDisabled());
+  pass("the live inspector can be tried and reset without changing answers or completing an exercise");
+
+  const answer = "I changed the heading and checked the matching selector.";
+  await responses.first().fill(answer);
   await page.locator("#lesson-note").fill("A note to return to in the next session.");
   await page.locator(".lesson-close").click();
   await page.locator("#path-dialog .dialog-close").click();
@@ -138,7 +152,12 @@ try {
   assert.equal(await page.locator(".studio-empty").count(), 0);
   await primary.click();
   assert.equal(await page.locator("#lesson-note").inputValue(), "A note to return to in the next session.");
-  pass("returning learner resumes the correct lesson and saved notes");
+  assert.equal(await responses.first().inputValue(), answer);
+  assert.ok(await sample.isHidden());
+  await page.getByText("Review the practice example", { exact: true }).click();
+  assert.ok(await sample.isVisible());
+  assert.equal(await responses.first().inputValue(), answer);
+  pass("returning learner resumes saved answers and notes with optional practice folded away");
   await page.locator(".lesson-close").click();
   await page.locator("#path-dialog .dialog-close").click();
 
@@ -176,6 +195,72 @@ try {
   assert.equal(await page.locator("#lesson-title").innerText(), titles[0]);
   pass("search ranks titles, matches multiple terms, exposes all results and supports the keyboard");
 
+  await page.goto(`${base}/#lesson-ux-2`);
+  const sources = sample.locator("summary");
+  await sources.nth(0).click();
+  await sources.nth(1).click();
+  assert.equal(await sample.locator("details[open]").count(), 2);
+  assert.ok(await submit.isDisabled());
+  await page.goto(`${base}/#lesson-accessibility-3`);
+  const opener = sample.getByRole("button", { name: "Archive workshop notes" });
+  await opener.press("Enter");
+  assert.ok(await sample.getByRole("button", { name: "Cancel" }).evaluate(el => el === document.activeElement));
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => document.activeElement?.textContent === "Archive workshop notes");
+  assert.ok(await page.locator("#lesson-dialog").isVisible());
+  await page.goto(`${base}/#lesson-accessibility-5`);
+  await sample.getByRole("button", { name: "Try sign-up" }).click();
+  const email = sample.getByLabel("Email (required)");
+  assert.equal(await email.getAttribute("aria-invalid"), "true");
+  assert.ok(await email.evaluate(el => el === document.activeElement));
+  await email.fill("name@example.com");
+  await email.press("Enter");
+  assert.equal(await sample.getByLabel("Name").inputValue(), "Taylor");
+  assert.match(await sample.getByRole("status").innerText(), /Nothing was sent/);
+  pass("sample evidence, dialog dismissal and form recovery work independently of saved answers");
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${base}/#lesson-platform-2`);
+  assert.equal(await sample.count(), 0);
+  const tab = page.locator('[data-workspace-editor="css"]');
+  const original = await tab.inputValue();
+  await page.locator(".workspace-first-edit > button").click();
+  assert.ok(await tab.evaluate(el => el === document.activeElement));
+  assert.equal(await tab.inputValue(), original);
+  await page.locator('[data-workspace-size="wide"]').click();
+  await page.waitForFunction(() => document.querySelector(".lesson-code-preview iframe").clientWidth > 610);
+  await page.locator('[data-workspace-size="compact"]').click();
+  await page.waitForFunction(() => document.querySelector(".lesson-code-preview iframe").clientWidth <= 384);
+  assert.ok(await submit.isDisabled());
+  pass("the first edit opens the correct tab without changing code and both preview sizes are usable");
+
+  const previous = codeStarters.platform[5].previous;
+  const earlierDraft = { type: "code", ...previous, submitted: false, updatedAt: Date.now() };
+  const savedKey = "learnweb-studio-workspaces-v1";
+  for (const edited of [false, true]) {
+    const saved = { ...earlierDraft, js: previous.js + (edited ? " " : "") };
+    const returning = await browser.newPage({
+      reducedMotion: "reduce",
+      storageState: {
+        cookies: [],
+        origins: [{ origin: new URL(base).origin, localStorage: [
+          { name: savedKey, value: JSON.stringify({ "platform-6": saved }) }
+        ] }]
+      }
+    });
+    await returning.goto(`${base}/#lesson-platform-6`);
+    const source = edited ? saved : codeStarters.platform[5];
+    for (const language of ["html", "css", "js"]) {
+      assert.equal(await returning.locator(`[data-workspace-editor="${language}"]`).inputValue(), source[language]);
+    }
+    assert.equal(await returning.locator(".workspace-first-edit").isVisible(), !edited);
+    assert.ok(await returning.locator("[data-submit-workspace]").isDisabled());
+    await returning.reload();
+    await returning.locator(".workspace-head").waitFor();
+    assert.deepEqual(await returning.evaluate(key => JSON.parse(localStorage.getItem(key))["platform-6"], savedKey), saved);
+    await returning.close();
+  }
+  pass("an untouched starter gets fresh instructions while even a one-character edit stays intact");
   // Responsive and accessibility checks use real layout, not source assertions.
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

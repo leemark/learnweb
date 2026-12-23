@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Compose with Grid, subgrid, container queries, logical properties, and intrinsic sizing. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="description" content="Put the same card in a narrow sidebar and a wide column. Watch its layout change with its container. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/platform/layout-without-page-breakpoints/">
     <meta property="og:title" content="Layout without page breakpoints — learn.web">
-    <meta property="og:description" content="Compose with Grid, subgrid, container queries, logical properties, and intrinsic sizing. A free, project-based lesson from the Modern Web Platform path.">
+    <meta property="og:description" content="Put the same card in a narrow sidebar and a wide column. Watch its layout change with its container. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:image" content="https://learnweb.cc/og-platform.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Layout without page breakpoints — learn.web">
-    <meta name="twitter:description" content="Compose with Grid, subgrid, container queries, logical properties, and intrinsic sizing. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="twitter:description" content="Put the same card in a narrow sidebar and a wide column. Watch its layout change with its container. A free, project-based lesson from the Modern Web Platform path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-platform.png">
     <link rel="canonical" href="https://learnweb.cc/learn/platform/layout-without-page-breakpoints/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #d9ff43; }</style>
     <title>Layout without page breakpoints — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Layout without page breakpoints","description":"Compose with Grid, subgrid, container queries, logical properties, and intrinsic sizing.","url":"https://learnweb.cc/learn/platform/layout-without-page-breakpoints/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT85M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Distinguish viewport and component responsiveness","Use intrinsic sizing before adding breakpoints","Build a component that responds to its container"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Layout without page breakpoints","description":"Put the same card in a narrow sidebar and a wide column. Watch its layout change with its container.","url":"https://learnweb.cc/learn/platform/layout-without-page-breakpoints/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT85M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Tell a container from a viewport","Use a container query to rearrange a card","Check a long title at two widths"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">HTML / CSS / JavaScript / 02</p>
     <h1>Layout without page breakpoints</h1>
-    <p class="lesson-dek">Compose with Grid, subgrid, container queries, logical properties, and intrinsic sizing.</p>
+    <p class="lesson-dek">Put the same card in a narrow sidebar and a wide column. Watch its layout change with its container.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>85 min</dd></div>
@@ -61,31 +61,33 @@
     <section class="static-section" aria-labelledby="objectives-platform-2">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-platform-2">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Distinguish viewport and component responsiveness</li><li>Use intrinsic sizing before adding breakpoints</li><li>Build a component that responds to its container</li></ul>
+      <ul class="static-objectives"><li>Tell a container from a viewport</li><li>Use a container query to rearrange a card</li><li>Check a long title at two widths</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-platform-2">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-platform-2">The viewport is not the component</h2>
-      <p>A viewport media query knows the browser width, not the space a component actually receives. The same card may live in a full-width page, a split panel, or a narrow sidebar at the same viewport size. Container queries let the card respond to its own layout context.</p><p>Begin with intrinsic rules: minmax(), min(), max(), clamp(), flex wrapping, and grid auto-placement. They allow content to negotiate space without a list of device guesses. Add a container query only when the component needs a meaningful change in composition.</p>
+      <h2 id="understand-platform-2">Which width matters?</h2>
+      <p>A media query can check the width of a browser window, also called the viewport. Two cards in the same window can have very different amounts of room. A sidebar card may need to stack while the one in the main column has room for a row.</p><p>In the starter, .rail wraps the cards. The declaration container-type: inline-size lets a container query check its available width in horizontal writing. The rule @container (width &gt; 34rem) changes the cards only when that rail is wider than 34rem.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Responsive design is a negotiation with available space, not a catalog of popular devices.</strong>
+      <strong>Use a container query when a component needs to respond to the space its parent gives it.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-platform-2">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-platform-2">A component owns its adaptation</h2>
-      <p>Declare container-type on the component’s parent, then query that container with inline-size. Keep breakpoints local and name them after the design change—stacked card, roomy card—not a device.</p><p>Stress-test with long titles, translated text, 200% zoom, missing images, and a very narrow parent. The useful breakpoint is where the content stops working, not where a framework says tablet begins.</p>
+      <h2 id="apply-platform-2">Find the point where the title fits</h2>
+      <p>The starter uses a six-rem column for a two-digit number. The example narrows that column and gives the rest of the row to the title. It wraps unusually long words so they stay inside the border.</p><p>On a large screen compare Compact and Wide. With only a phone, temporarily change the query to @container (width &gt; 10rem) to force the row. If the title gets squeezed, you’ve found a good reason to switch back to a stack at that width.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>.card-region { container-type: inline-size; }
-.card { display: grid; gap: 1rem; }
+        <pre tabindex="0" role="region" aria-label="Working example"><code>.card { overflow-wrap: anywhere; }
 @container (width &gt; 34rem) {
-  .card { grid-template-columns: 12rem 1fr; }
+  .card {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    padding: 1rem;
+  }
 }</code></pre>
       </div>
     </section>
@@ -93,26 +95,45 @@
     <section class="static-section" aria-labelledby="make-platform-2">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-platform-2">Try it yourself</h2>
-      <p class="static-make">Create a card rail that changes composition from its own available width.</p>
-      <ol class="static-steps"><li>Place the same component in one narrow and one wide parent.</li><li>Use intrinsic sizing to remove avoidable overflow.</li><li>Add one container query for a genuine composition change.</li><li>Test long content, zoom, and a missing optional element.</li></ol>
+      <p class="static-make">Make a card that rearranges itself when it has room for two columns.</p>
+      <div class="static-practice">
+        <h3>First edit in CSS</h3>
+        <p>Replace the final @container block with the example. Keep the .rail rule.</p>
+        <p>Run preview. Try Wide, or change 34rem to 10rem and run again to see the number move beside the title.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main&gt;
+  &lt;h1&gt;Container-aware cards&lt;/h1&gt;
+  &lt;section class=&quot;rail&quot; aria-label=&quot;Field notes&quot;&gt;
+    &lt;article class=&quot;card&quot;&gt;&lt;span&gt;01&lt;/span&gt;&lt;div&gt;&lt;h2&gt;Intrinsic first&lt;/h2&gt;&lt;p&gt;This card responds to the space its parent gives it.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+    &lt;article class=&quot;card&quot;&gt;&lt;span&gt;02&lt;/span&gt;&lt;div&gt;&lt;h2&gt;Stress the content&lt;/h2&gt;&lt;p&gt;Make this title much longer and resize the preview.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.5 system-ui; margin: 0; padding: 2rem; background: #f4f1e8; color: #17181d; }
+.rail { container-type: inline-size; display: grid; gap: 1rem; }
+.card { display: grid; gap: 1rem; padding: 1rem; border: 1px solid #777; }
+.card span { font: 700 .75rem monospace; }
+@container (width &gt; 34rem) {
+  .card { grid-template-columns: 6rem 1fr; align-items: start; padding: 2rem; }
+}</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Start in Compact. The number should appear above the heading.</li><li>Edit CSS and try a wide layout. On a phone lower the width in the query temporarily.</li><li>Replace “Intrinsic first” in HTML with a long project name and check the line breaks.</li><li>Set the width threshold where both columns still fit. Use the stack for anything narrower.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The component works in a sidebar and a full page without viewport-specific overrides.</p>
+        <p>The number sits above the title when space is tight and beside it when there’s room. Long headings stay inside the card.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-platform-2">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Place a second copy of the rail in a narrow sidebar on the same page. Try a responsive grid with minmax() and check both copies without a viewport breakpoint.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-platform-2">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-platform-2">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>When is a container query most appropriate?</legend>
+  <legend>When is a container query the right tool?</legend>
   <ol type="A"><li>When a component changes because of its own available width</li><li>Whenever the viewport is below 768px</li><li>To replace every flex-wrap rule</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: When a component changes because of its own available width. Container queries are strongest when reusable components need to adapt independently of the viewport.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: When a component changes because of its own available width. Container queries let a reusable component adapt to the width its parent actually gives it.</p></details>
 </fieldset><fieldset>
-  <legend>Which declaration makes an element a container for inline-size queries?</legend>
+  <legend>Which declaration makes .rail a container for inline-size queries?</legend>
   <ol type="A"><li>container-type: inline-size</li><li>display: container</li><li>position: container</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: container-type: inline-size. container-type: inline-size opts the element into container queries for its inline axis.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: container-type: inline-size. container-type: inline-size enables container queries for the inline axis.</p></details>
 </fieldset></div>
     </section>
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Connect Search Console, analytics, conversions, crawl signals, and qualitative feedback to decisions. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="description" content="Visits went up, but fewer readers asked for help. Compare two weeks and choose when to investigate. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/search/measure-outcomes-not-folklore/">
     <meta property="og:title" content="Measure outcomes, not folklore — learn.web">
-    <meta property="og:description" content="Connect Search Console, analytics, conversions, crawl signals, and qualitative feedback to decisions. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta property="og:description" content="Visits went up, but fewer readers asked for help. Compare two weeks and choose when to investigate. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta property="og:image" content="https://learnweb.cc/og-search.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Measure outcomes, not folklore — learn.web">
-    <meta name="twitter:description" content="Connect Search Console, analytics, conversions, crawl signals, and qualitative feedback to decisions. A free, project-based lesson from the Search &amp; AI Discovery path.">
+    <meta name="twitter:description" content="Visits went up, but fewer readers asked for help. Compare two weeks and choose when to investigate. A free, project-based lesson from the Search &amp; AI Discovery path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-search.png">
     <link rel="canonical" href="https://learnweb.cc/learn/search/measure-outcomes-not-folklore/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #a88bff; }</style>
     <title>Measure outcomes, not folklore — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Measure outcomes, not folklore","description":"Connect Search Console, analytics, conversions, crawl signals, and qualitative feedback to decisions.","url":"https://learnweb.cc/learn/search/measure-outcomes-not-folklore/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Connect visibility to meaningful outcomes","Use field and search data together","Design an experiment with a decision rule"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Measure outcomes, not folklore","description":"Visits went up, but fewer readers asked for help. Compare two weeks and choose when to investigate.","url":"https://learnweb.cc/learn/search/measure-outcomes-not-folklore/","image":"https://learnweb.cc/og-search.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Distinguish visits from completed requests","Calculate a request rate","Set a threshold for follow-up"],"isPartOf":{"@type":"Course","name":"Search & AI Discovery","url":"https://learnweb.cc/learn/search/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">SEO / GEO / Information Quality / 06</p>
     <h1>Measure outcomes, not folklore</h1>
-    <p class="lesson-dek">Connect Search Console, analytics, conversions, crawl signals, and qualitative feedback to decisions.</p>
+    <p class="lesson-dek">Visits went up, but fewer readers asked for help. Compare two weeks and choose when to investigate.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-search-6">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-search-6">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Connect visibility to meaningful outcomes</li><li>Use field and search data together</li><li>Design an experiment with a decision rule</li></ul>
+      <ul class="static-objectives"><li>Distinguish visits from completed requests</li><li>Calculate a request rate</li><li>Set a threshold for follow-up</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-search-6">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-search-6">Measurement needs a causal story</h2>
-      <p>Impressions, clicks, position, engaged sessions, conversions, and retention describe different stages. A traffic increase is not success if the audience cannot finish the intended task.</p><p>Search Console reports search visibility; analytics reports behavior after arrival; crawl logs reveal fetching; qualitative research explains confusion and trust. No single dashboard supplies the whole story.</p>
+      <h2 id="understand-search-6">What did people come here to do?</h2>
+      <p>The library guide helps visitors request assistance. Visits show how many times someone reached the guide. Completed requests show how often readers took the next step. Count both over the same period.</p><p>Divide requests by visits to get requests per visit. For example, 8 requests over 100 visits is 8%. A different audience could change this rate even if the page stays exactly the same.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>A metric is useful when a change in it would lead to a specific decision.</strong>
+      <strong>Decide what result would make you investigate before you look at the next week’s numbers.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-search-6">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-search-6">Run smaller, accountable experiments</h2>
-      <p>State the page, audience, change, expected mechanism, primary metric, guardrails, time window, and decision threshold. Annotate launches and external events.</p><p>Avoid changing many variables and then claiming one caused the result. When certainty is impossible, label the result as directional.</p>
+      <h2 id="apply-search-6">What would make you take action?</h2>
+      <p>Suppose the team agrees to review the guide when requests fall below eight in a week. In the second week the guide gets 120 visits and six requests. That’s 5%. There were more visits, two fewer requests and a drop of three percentage points.</p><p>A reader mentions missing the request link. That’s a reason to watch someone try the page. It doesn’t establish why requests fell. Also check that tracking worked and that the types of visitors were comparable.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-search-6">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-search-6">Try it yourself</h2>
-      <p class="static-make">Define a monthly discovery scorecard tied to a meaningful product outcome.</p>
-      <ol class="static-steps"><li>Draw a measurement chain from impression to meaningful outcome.</li><li>Choose one primary metric and two guardrails.</li><li>Write a content or technical experiment with a decision threshold.</li><li>Schedule a review that records result, confidence, and next action.</li></ol>
+      <p class="static-make">Set a target for help requests and decide what to investigate when visits and requests move in opposite directions.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Did the guide meet its goal?</h3>
+        <p>Start with eight requests per week. Try a target of six. Which decision changes and which numbers stay the same?</p>
+        <ul><li>Week 1 · 100 visits and 8 help requests.</li><li>Week 2 · 120 visits and 6 help requests.</li><li>One reader said the request link was hard to find.</li></ul>
+        <details><summary>Compare rates</summary><p>The weekly rate fell from 8% to 5%, a drop of three percentage points.</p></details><details><summary>Set a target of eight</summary><p>Week 1 met the target. Week 2 fell short by two requests.</p></details><details><summary>Set a target of six</summary><p>Both weeks met this lower target. The original counts and rates didn’t change.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Outcome model</strong> What outcome matters for this guide or your own page? What does a visit tell you about that outcome?</li><li><strong>Scorecard</strong> Compare visits, actions and rates for two periods. What other evidence would help you interpret the difference?</li><li><strong>Decision rule</strong> What result would trigger an investigation? Give the time period, who should review it, and one thing they could test.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Name the task the guide should help readers complete.</li><li>Compare both weeks with the original target of eight.</li><li>Use the lower target to see how the decision rule works. Keep the original rule for your report.</li><li>Choose what to check next and say what you’d need to see to make a change.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Metrics connect visibility and engagement to decisions instead of rewarding traffic in isolation.</p>
+        <p>Show the change in visits, requests, and rate. Apply a decision rule and give one follow-up that could test your explanation.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-search-6">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Build a monthly scorecard for your project. Combine Search Console visibility, analytics, a completed task, and a short reader observation. Set a review date, owner and rule for when to investigate.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-search-6">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-search-6">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which is the best primary metric for a guide meant to generate qualified consultations?</legend>
-  <ol type="A"><li>Total page views</li><li>Consultation requests from readers who viewed the guide</li><li>Average word count</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Consultation requests from readers who viewed the guide. The metric connects discovery and content engagement to the intended product outcome.</p></details>
+  <legend>A library guide is meant to generate help requests. Which is the strongest primary metric?</legend>
+  <ol type="A"><li>Total page views</li><li>Help requests from readers who viewed the guide</li><li>Average word count</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Help requests from readers who viewed the guide. The metric connects discovery and engagement to the intended product outcome.</p></details>
 </fieldset><fieldset>
-  <legend>A metric is most useful when…</legend>
-  <ol type="A"><li>A change in it triggers a specific decision</li><li>It is the largest number on the dashboard</li><li>It has been reported for years</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: A change in it triggers a specific decision. A useful metric is connected to a decision, per the lesson's own test.</p></details>
+  <legend>Requests dropped from 8% to 5% and a reader missed the link. What next?</legend>
+  <ol type="A"><li>Check tracking and observe someone finding the link</li><li>Conclude that the link caused the drop</li><li>Assume the extra visits made up for the lost requests</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Check tracking and observe someone finding the link. The comment suggests a test. It doesn’t establish what caused the change.</p></details>
 </fieldset></div>
     </section>
 

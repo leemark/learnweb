@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Build with modules, events, workers, the Navigation API, Trusted Types, and capability detection. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="description" content="Filter a list of projects and explain an empty result without breaking the links. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/platform/javascript-as-enhancement/">
     <meta property="og:title" content="JavaScript as enhancement — learn.web">
-    <meta property="og:description" content="Build with modules, events, workers, the Navigation API, Trusted Types, and capability detection. A free, project-based lesson from the Modern Web Platform path.">
+    <meta property="og:description" content="Filter a list of projects and explain an empty result without breaking the links. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:image" content="https://learnweb.cc/og-platform.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="JavaScript as enhancement — learn.web">
-    <meta name="twitter:description" content="Build with modules, events, workers, the Navigation API, Trusted Types, and capability detection. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="twitter:description" content="Filter a list of projects and explain an empty result without breaking the links. A free, project-based lesson from the Modern Web Platform path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-platform.png">
     <link rel="canonical" href="https://learnweb.cc/learn/platform/javascript-as-enhancement/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #d9ff43; }</style>
     <title>JavaScript as enhancement — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"JavaScript as enhancement","description":"Build with modules, events, workers, the Navigation API, Trusted Types, and capability detection.","url":"https://learnweb.cc/learn/platform/javascript-as-enhancement/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Preserve browser navigation semantics","Detect capabilities instead of browser brands","Recognize dangerous DOM injection boundaries"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"JavaScript as enhancement","description":"Filter a list of projects and explain an empty result without breaking the links.","url":"https://learnweb.cc/learn/platform/javascript-as-enhancement/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Keep the original links usable","Count visible matches after filtering","Announce a result without moving focus"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">HTML / CSS / JavaScript / 04</p>
     <h1>JavaScript as enhancement</h1>
-    <p class="lesson-dek">Build with modules, events, workers, the Navigation API, Trusted Types, and capability detection.</p>
+    <p class="lesson-dek">Filter a list of projects and explain an empty result without breaking the links.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>95 min</dd></div>
@@ -61,68 +61,91 @@
     <section class="static-section" aria-labelledby="objectives-platform-4">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-platform-4">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Preserve browser navigation semantics</li><li>Detect capabilities instead of browser brands</li><li>Recognize dangerous DOM injection boundaries</li></ul>
+      <ul class="static-objectives"><li>Keep the original links usable</li><li>Count visible matches after filtering</li><li>Announce a result without moving focus</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-platform-4">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-platform-4">Enhancement must not erase the browser</h2>
-      <p>JavaScript can make an interaction faster while accidentally breaking deep links, Back and Forward, refresh, focus, or open-in-new-tab. Start with real URLs and form submissions. Intercept only when the enhanced path is available, and update history in a way the browser can restore.</p><p>Capability detection asks whether the needed API exists. Browser sniffing guesses from a name and version, then becomes stale. A small feature test and a working fallback are easier to reason about.</p>
+      <h2 id="understand-platform-4">What does the page do without the filter?</h2>
+      <p>The project list starts as HTML links. A link such as #alpha jumps to the heading with id=&quot;alpha&quot;. Even if the script fails, readers can follow those links to the project notes. Filtering the list is an extra convenience.</p><p>The form listens for submit, so pressing Enter in its search field also works. With JavaScript running, preventDefault() keeps the page in place and the loop hides links that don’t match. The final line updates the query in the current history entry.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>If JavaScript improves navigation, the browser’s own navigation must remain the source of truth.</strong>
+      <strong>People should still be able to reach the content if the enhancement fails.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-platform-4">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-platform-4">Treat HTML injection as a security boundary</h2>
-      <p>innerHTML and similar sinks interpret strings as markup. If an attacker can influence the string, they may create executable or misleading content. Prefer textContent and DOM construction. When an application genuinely needs HTML, sanitize it and consider enforcing Trusted Types.</p><p>Security is not a final audit. The safest interface makes the dangerous path difficult to call and the ordinary path safe by default.</p>
+      <h2 id="apply-platform-4">Explain the empty list</h2>
+      <p>If the search returns no links, a blank list can look like a broken page. Count the list items whose hidden property is false. Put the result in the paragraph marked role=&quot;status&quot; so assistive technology can announce the update without a focus change.</p><p>The example uses textContent to display plain text. When someone types “zzz”, it suggests clearing the filter. The links are still in the HTML, ready to return when they submit a blank search.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;label for=&quot;message&quot;&gt;Message&lt;/label&gt;
-&lt;input id=&quot;message&quot; name=&quot;message&quot;&gt;
-&lt;button id=&quot;show-message&quot; type=&quot;button&quot; hidden&gt;Show message&lt;/button&gt;
-&lt;output id=&quot;output&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
-&lt;noscript&gt;&lt;p&gt;Turn on JavaScript to display the message here.&lt;/p&gt;&lt;/noscript&gt;
-&lt;p&gt;&lt;a href=&quot;/learn/platform/performance-is-product-design/&quot;&gt;Continue to the next lesson&lt;/a&gt;&lt;/p&gt;
-&lt;script&gt;
-  const message = document.querySelector(&quot;#message&quot;);
-  const button = document.querySelector(&quot;#show-message&quot;);
-  const output = document.querySelector(&quot;#output&quot;);
-  button.addEventListener(&quot;click&quot;, () =&gt; {
-    output.textContent = message.value;
-  });
-  button.hidden = false;
-&lt;/script&gt;</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>const count = items.filter(item =&gt; !item.hidden).length;
+const status = document.querySelector(&quot;#matches&quot;);
+status.textContent = count
+  ? &quot;Matching projects: &quot; + count
+  : &quot;No matches. Clear the filter and try again.&quot;;</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-platform-4">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-platform-4">Try it yourself</h2>
-      <p class="static-make">Add client-side navigation or filtering without taking ownership away from links and history.</p>
-      <ol class="static-steps"><li>Find one interaction that changes URL or page content.</li><li>Confirm the unenhanced link or form works.</li><li>Add the enhancement using capability detection.</li><li>Test Back, Forward, refresh, focus restoration, and an untrusted string.</li></ol>
+      <p class="static-make">Tell readers how many project links match their filter and what to do when none match.</p>
+      <div class="static-practice">
+        <h3>First edit in JS</h3>
+        <p>Insert the example after the items.forEach line, before history.replaceState.</p>
+        <p>Run preview. Apply “Alpha” to see one match. Try “zzz” to see the recovery message.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main&gt;
+  &lt;h1&gt;Progressive project filter&lt;/h1&gt;
+  &lt;form action=&quot;#projects&quot;&gt;
+    &lt;label&gt;Filter &lt;input name=&quot;q&quot; type=&quot;search&quot;&gt;&lt;/label&gt;
+    &lt;button&gt;Apply&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;p id=&quot;matches&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;ul id=&quot;projects&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#alpha&quot;&gt;Alpha accessibility audit&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#beta&quot;&gt;Beta performance review&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#gamma&quot;&gt;Gamma content model&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h2 id=&quot;alpha&quot;&gt;Alpha&lt;/h2&gt;&lt;p&gt;Test the menu with a keyboard.&lt;/p&gt;
+  &lt;h2 id=&quot;beta&quot;&gt;Beta&lt;/h2&gt;&lt;p&gt;Measure how fast the gallery loads.&lt;/p&gt;
+  &lt;h2 id=&quot;gamma&quot;&gt;Gamma&lt;/h2&gt;&lt;p&gt;Organize the project notes.&lt;/p&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.5 system-ui; margin: 0; padding: 2rem; }
+input { max-width: 100%; }
+form { display: flex; gap: .5rem; flex-wrap: wrap; }
+input, button { font: inherit; padding: .6rem; }
+li { margin-block: .75rem; }</code></pre><h4>JS</h4><pre><code>const form = document.querySelector('form');
+const items = [...document.querySelectorAll('li')];
+form.addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+  const query = new FormData(form).get('q').toLowerCase();
+  items.forEach((item) =&gt; item.hidden = !item.textContent.toLowerCase().includes(query));
+  history.replaceState(null, '', query ? '?q=' + encodeURIComponent(query) : location.pathname);
+});</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Try an unmatched search in the original preview.</li><li>Check HTML for a paragraph with id=&quot;matches&quot;. Add one if you’re using an earlier draft.</li><li>Insert the example in the existing submit handler and repeat both searches.</li><li>Clear the field and press Enter. Check all three links reappear and lead to matching headings.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Back, forward, refresh, deep links, and keyboard activation remain reliable.</p>
+        <p>Alpha finds one link, an unknown term explains how to recover, and clearing the field restores all three links.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-platform-4">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>After exporting, read q with URLSearchParams on load and reapply the filter so a shared URL opens the same view. Test refresh, Back, Forward, and the links with JavaScript disabled. Keep ordinary navigation when an optional API is missing.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-platform-4">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-platform-4">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which assignment is safest for displaying untrusted plain text?</legend>
-  <ol type="A"><li>element.innerHTML = value</li><li>element.outerHTML = value</li><li>element.textContent = value</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is C: element.textContent = value. textContent displays text without parsing it as markup.</p></details>
+  <legend>Which assignment is safest for the filter status message?</legend>
+  <ol type="A"><li>status.innerHTML = message</li><li>status.outerHTML = message</li><li>status.textContent = message</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is C: status.textContent = message. textContent displays the message as text rather than parsing it as markup.</p></details>
 </fieldset><fieldset>
-  <legend>Why keep a real href when adding enhanced navigation?</legend>
-  <ol type="A"><li>It preserves ordinary navigation, refresh, and open-in-new-tab behavior</li><li>It prevents all JavaScript from running</li><li>It makes every link open in a new window</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: It preserves ordinary navigation, refresh, and open-in-new-tab behavior. A real href keeps the browser's navigation model available while JavaScript adds an optional enhancement.</p></details>
+  <legend>Why keep an href pointing to a real heading?</legend>
+  <ol type="A"><li>The links still work if filtering fails</li><li>It makes the filter run faster</li><li>It opens every project in a new tab</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: The links still work if filtering fails. A matching fragment link provides a route to the content before the enhancement runs.</p></details>
 </fieldset></div>
     </section>
 

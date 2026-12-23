@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Create a reliable accessibility tree with native HTML, useful labels, and disciplined ARIA. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="An email field looks labeled. Check what name a screen reader can actually find. A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/semantic-structure-and-names/">
     <meta property="og:title" content="Semantic structure and names — learn.web">
-    <meta property="og:description" content="Create a reliable accessibility tree with native HTML, useful labels, and disciplined ARIA. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="An email field looks labeled. Check what name a screen reader can actually find. A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Semantic structure and names — learn.web">
-    <meta name="twitter:description" content="Create a reliable accessibility tree with native HTML, useful labels, and disciplined ARIA. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="An email field looks labeled. Check what name a screen reader can actually find. A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/semantic-structure-and-names/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>Semantic structure and names — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Semantic structure and names","description":"Create a reliable accessibility tree with native HTML, useful labels, and disciplined ARIA.","url":"https://learnweb.cc/learn/accessibility/semantic-structure-and-names/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Read an accessibility tree","Create useful names and relationships","Use ARIA only where native semantics are insufficient"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Semantic structure and names","description":"An email field looks labeled. Check what name a screen reader can actually find.","url":"https://learnweb.cc/learn/accessibility/semantic-structure-and-names/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Recognize a control’s role and name","Connect a visible label to an input","Verify the name the browser exposes"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 02</p>
     <h1>Semantic structure and names</h1>
-    <p class="lesson-dek">Create a reliable accessibility tree with native HTML, useful labels, and disciplined ARIA.</p>
+    <p class="lesson-dek">An email field looks labeled. Check what name a screen reader can actually find.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,56 +61,64 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-2">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-2">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Read an accessibility tree</li><li>Create useful names and relationships</li><li>Use ARIA only where native semantics are insufficient</li></ul>
+      <ul class="static-objectives"><li>Recognize a control’s role and name</li><li>Connect a visible label to an input</li><li>Verify the name the browser exposes</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-2">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-2">Assistive technology receives a model</h2>
-      <p>Browsers transform DOM and CSS into an accessibility tree containing roles, names, states, and relationships. A visually clear control can be silent or misleading if that model is wrong.</p><p>Native HTML supplies semantics automatically. Labels connect instructions to form controls. Headings create navigable structure. Landmarks divide regions. ARIA can add missing information, but a role does not add keyboard behavior.</p>
+      <h2 id="understand-accessibility-2">What does the browser call this field?</h2>
+      <p>The browser builds an accessibility tree from the page. It includes information such as a control’s role, its name, and its current state. A screen reader uses that information to help someone recognize and operate the control.</p><p>“Work email” in a nearby paragraph may look like a label, but the browser needs a relationship between those words and the input. A label whose for value matches the input’s id supplies one. Clicking the label also focuses the field.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>No ARIA is better than bad ARIA, and native HTML is usually better than equivalent ARIA.</strong>
+      <strong>Give each control a name people can see, hear, and use to identify it.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-2">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-2">Name things by their purpose</h2>
-      <p>An accessible name should distinguish the control in context: “Remove Maya from project” is more useful than six buttons named “Remove.” Visible text should normally be part of the accessible name.</p><p>Inspect the tree, then navigate by headings and landmarks with a screen reader. Fix the DOM model rather than hiding symptoms with extra announcements.</p>
+      <h2 id="apply-accessibility-2">Make the connection explicit</h2>
+      <p>The example pairs for=&quot;work-email&quot; with id=&quot;work-email&quot;. Inspect the input’s accessibility information in developer tools. You should find a textbox named “Work email”. Try clicking the words and watch where focus moves.</p><p>Native HTML carries behavior as well as meaning. Adding role=&quot;button&quot; to a div describes a button to assistive technology. It doesn’t add keyboard focus and activation. Use a button when you need a button.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;label for=&quot;email&quot;&gt;Work email&lt;/label&gt;
-&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot;
-       autocomplete=&quot;email&quot; required&gt;</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;label for=&quot;work-email&quot;&gt;Work email&lt;/label&gt;
+&lt;input id=&quot;work-email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-2">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-2">Try it yourself</h2>
-      <p class="static-make">Inspect and repair the accessibility tree of a real page.</p>
-      <ol class="static-steps"><li>Open the accessibility tree for one page.</li><li>Check landmark, heading, control name, role, state, and relationship.</li><li>Replace avoidable ARIA with native HTML.</li><li>Navigate the result by headings, landmarks, and form controls.</li></ol>
+      <p class="static-make">Compare an unconnected label with one linked to its field.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Which name reaches the field?</h3>
+        <p>Compare the sample accessibility information with the words someone can see.</p>
+        <ul><li>The visible label says “Work email”.</li><li>The field is &lt;input id=&quot;work-email&quot; type=&quot;email&quot;&gt;.</li></ul>
+        <details><summary>Nearby paragraph</summary><p>With &lt;p&gt;Work email&lt;/p&gt; next to the field, its role is textbox and its accessible name is empty.</p></details><details><summary>Matching label</summary><p>With &lt;label for=&quot;work-email&quot;&gt;Work email&lt;/label&gt;, the textbox is named “Work email”. Clicking the label focuses it.</p></details><details><summary>Conflicting name</summary><p>An added aria-label=&quot;Contact&quot; overrides the label. Someone trying to say “Work email” now has a different name to guess.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Tree evidence</strong> Which control did you inspect? How does its visible wording compare with the role and name the browser exposes?</li><li><strong>Repair plan</strong> Which HTML change connects the words and the field? Include the matching values.</li><li><strong>Verification</strong> How could you confirm the correction by inspecting the tree and using the field?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Read the visible words and the input’s id.</li><li>Compare the accessible name in each version.</li><li>Write the label and input with matching values.</li><li>Describe how you’d check the result using the accessibility tree and keyboard.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Landmarks, headings, control names, relationships, and reading order match the visible experience.</p>
+        <p>Point out the mismatch, show the smallest HTML correction, and explain how to verify the control’s name.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-2">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Inspect headings, landmarks, and form controls on one of your pages. Correct a mismatch, check the accessibility tree again, and try the task with a keyboard and a screen reader.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-2">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-accessibility-2">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What does role=&quot;button&quot; add to a div by itself?</legend>
-  <ol type="A"><li>Button semantics only</li><li>Full keyboard and form behavior</li><li>Automatic focus and Space-key handling</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Button semantics only. ARIA changes the exposed role; the author must still implement focus, keyboard behavior, and state.</p></details>
+  <legend>What does role=&quot;button&quot; add to a div on its own?</legend>
+  <ol type="A"><li>The button role in the accessibility tree</li><li>Native button keyboard behavior</li><li>Automatic focus when the page loads</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: The button role in the accessibility tree. ARIA can describe the role. It doesn’t supply the behavior of a native button.</p></details>
 </fieldset><fieldset>
-  <legend>An input's accessible name should normally…</legend>
-  <ol type="A"><li>Include its visible label text</li><li>Be hidden from all users</li><li>Match its placeholder exactly</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Include its visible label text. A visible label is the most reliable source of an accessible name.</p></details>
+  <legend>What makes a visible “Work email” label useful to people using speech input?</legend>
+  <ol type="A"><li>The accessible name includes the words Work email</li><li>Only the placeholder uses those words</li><li>The visible label is replaced with an icon</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: The accessible name includes the words Work email. Matching the visible words helps someone use those words to identify the control.</p></details>
 </fieldset></div>
     </section>
 
