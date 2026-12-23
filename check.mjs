@@ -47,7 +47,7 @@ const required = [
   "completeActiveLesson",
   "studio-workspace",
   "renderStudioWorkspace",
-  "Submit studio artifact",
+  "dataset.submitWorkspace",
   "workspacesKey",
   "data-quiz-groups",
   "data-studio",

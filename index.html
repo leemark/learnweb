@@ -161,14 +161,17 @@
         </h1>
 
         <div class="hero-footer reveal">
-          <p>Write HTML, CSS, and JavaScript in your browser. Your first project is a personal page you can publish and share.</p>
+          <div class="hero-intro">
+            <p data-home-intro>Build a personal page you can publish and share. In six beginner lessons, you’ll write HTML, CSS, and JavaScript right in your browser.</p>
+            <p class="hero-lesson" data-home-lesson>Lesson 1 · How the web works · 45 min</p>
+          </div>
           <div>
             <div class="hero-cta">
               <a class="button button-primary magnetic" href="/learn/foundations/how-the-web-works/" data-home-primary>Start learning <span aria-hidden="true">↘</span></a>
               <a class="button button-ghost" href="#paths">Browse all paths <span aria-hidden="true">↘</span></a>
               <button class="button button-quiet" type="button" data-open-placement>Help me choose a path (2 min)</button>
             </div>
-            <p class="hero-reassurance">36 lessons · No account needed<br>Progress stays in this browser.</p>
+            <p class="hero-reassurance">No account needed. Progress stays in this browser.</p>
           </div>
         </div>
 
@@ -182,13 +185,16 @@
         <p class="section-index">01 / THE METHOD</p>
         <div class="manifesto-copy">
           <h2 class="reveal">How lessons work</h2>
-          <p class="manifesto-detail reveal">Work through an example, then try it yourself in the built-in code editor or a written exercise. Finish with a two-question quiz.</p>
+          <p class="manifesto-detail reveal">Each lesson has an example, a coding or writing exercise, and a two-question quiz. Your drafts and finished work are in <a href="#studio">My studio</a>.</p>
         </div>
       </section>
 
       <section class="paths section-shell" id="paths" aria-labelledby="paths-title">
         <div class="section-heading">
-          <p class="section-index">02 / CURRICULUM</p>
+          <div>
+            <p class="section-index">02 / CURRICULUM</p>
+            <p class="eyebrow">6 paths · 36 lessons</p>
+          </div>
           <div>
             <h2 id="paths-title">Choose a learning path</h2>
             <p class="paths-hint">New to coding? Start with Web Foundations. For a recommendation, <button type="button" class="text-button" data-open-placement>take the 2-minute placement check</button>.</p>
@@ -419,14 +425,14 @@ body {
       <section class="proof section-shell" aria-labelledby="proof-title">
         <p class="section-index">05 / WHAT GOOD LOOKS LIKE</p>
         <div class="proof-head">
-          <h2 id="proof-title">Not “course complete.”<br><span>Capability unlocked.</span></h2>
-          <p>The portfolio is the assessment. By the end, you will have made artifacts that prove what you can do.</p>
+          <h2 id="proof-title">What you’ll <span>make</span></h2>
+          <p>Keep your work in My studio or export it for your portfolio. Here are a few projects you can try.</p>
         </div>
         <div class="proof-strip">
-          <article><span>01</span><h3>A semantic interface</h3><p>Works with a keyboard, screen reader, touch, and no JavaScript.</p></article>
-          <article><span>02</span><h3>A responsive system</h3><p>Adapts at the component level and stays stable under real content.</p></article>
-          <article><span>03</span><h3>An evidence-rich guide</h3><p>Useful to a person, indexable by search, and easy to cite accurately.</p></article>
-          <article><span>04</span><h3>A responsible AI feature</h3><p>Evaluated, observable, privacy-aware, and clear about uncertainty.</p></article>
+          <article><span>01</span><h3>A personal page</h3><p>Introduce yourself, link to a project, and share your page with someone.</p></article>
+          <article><span>02</span><h3>A keyboard-friendly menu</h3><p>Make sure visitors can open the menu, choose a link, and close it without a mouse.</p></article>
+          <article><span>03</span><h3>A searchable guide</h3><p>Answer a reader’s question and link to the sources behind your answer.</p></article>
+          <article><span>04</span><h3>An AI prototype</h3><p>Give people a way to stop an answer as it appears and try again.</p></article>
         </div>
       </section>
 
@@ -456,22 +462,19 @@ body {
 
       <section class="studio section-shell" id="studio" aria-labelledby="studio-title">
         <div class="studio-head">
-          <div>
-            <p class="section-index">07 / MY STUDIO</p>
-            <p class="eyebrow">Your work, your proof</p>
-          </div>
-          <h2 id="studio-title">What you make is the assessment.</h2>
-          <p>Submitted artifacts, progress, backups, and your certificate — all stored on this device.</p>
+          <p class="section-index">07 / MY STUDIO</p>
+          <h2 id="studio-title">Your work and progress</h2>
+          <p>Your work stays in this browser. To pick up on another device, export a backup here and import it there.</p>
         </div>
 
         <div class="studio-stats" data-studio>
-          <div class="studio-stat"><strong data-studio-complete>0</strong><span>lessons complete <i data-studio-total>/36</i></span></div>
-          <div class="studio-stat"><strong data-studio-artifacts>0</strong><span>artifacts submitted</span></div>
+          <div class="studio-stat"><strong data-studio-complete>0</strong><span>of <span data-studio-total>36</span> lessons complete</span></div>
+          <div class="studio-stat"><strong data-studio-artifacts>0</strong><span>exercises submitted</span></div>
           <div class="studio-tools">
             <button class="button button-ghost" type="button" data-export-backup>Export backup</button>
             <button class="button button-ghost" type="button" data-import-trigger="import-backup">Import backup</button>
             <input id="import-backup" type="file" accept="application/json" hidden data-import-backup>
-            <span class="import-helper">Replaces saved work on this device.</span>
+            <span class="import-helper">Importing replaces the work saved in this browser.</span>
             <button class="button button-primary" type="button" data-open-certificate data-studio-certificate hidden>Claim your certificate</button>
             <span class="backup-status" data-backup-status role="status" aria-live="polite"></span>
           </div>
@@ -559,7 +562,7 @@ body {
               <p class="lesson-dek"></p>
               <dl class="lesson-meta">
                 <div><dt>Time</dt><dd class="lesson-time"></dd></div>
-                <div><dt>Mode</dt><dd>Learn → Make → Check</dd></div>
+                <div><dt>Exercise</dt><dd class="lesson-format">Hands-on</dd></div>
                 <div><dt>Progress</dt><dd class="lesson-state">Not started</dd></div>
               </dl>
             </div>
@@ -599,12 +602,25 @@ body {
 
             <section class="lesson-practice" id="lesson-build-target" aria-labelledby="practice-title">
               <p class="lesson-section-label">03 / Make</p>
-              <h2 id="practice-title" tabindex="-1">Your studio task</h2>
+              <h2 id="practice-title" tabindex="-1">Try it yourself</h2>
               <p class="practice-mission"></p>
+              <div class="request-demo" data-request-demo hidden>
+                <div class="request-action">
+                  <button class="button button-primary" type="button">Load site icon</button>
+                  <code>GET /icon.svg</code>
+                </div>
+                <div class="request-result">
+                  <img hidden alt="LearnWeb icon" width="40" height="40">
+                  <p role="status">Load the icon to see the status code, file size, and time in this browser.</p>
+                </div>
+                <details>
+                  <summary>Inspect another page on a computer</summary>
+                </details>
+              </div>
               <ol class="practice-steps"></ol>
               <div class="definition-done">
                 <span aria-hidden="true">✓</span>
-                <div><strong>Definition of done</strong><p class="practice-proof"></p></div>
+                <div><strong>Before you submit</strong><p class="practice-proof"></p></div>
               </div>
               <div class="studio-workspace" data-workspace>
                 <div class="workspace-loading">Preparing your workspace…</div>
@@ -613,7 +629,7 @@ body {
 
             <section class="lesson-notes" id="lesson-notes-target" aria-labelledby="lesson-notes-title">
               <div>
-                <p class="lesson-section-label">Private field notes</p>
+                <p class="lesson-section-label">Private notes · optional</p>
                 <h2 id="lesson-notes-title" tabindex="-1">What changed in your thinking?</h2>
                 <p>Saved only in this browser.</p>
               </div>
@@ -632,10 +648,10 @@ body {
             <section class="lesson-finish">
               <div>
                 <p class="lesson-section-label">Finish lesson</p>
-                <h2>Turn understanding into progress.</h2>
-                <p>Submit your studio artifact and pass the knowledge check to finish this lesson.</p>
+                <h2>Ready to finish?</h2>
+                <p>Submit your exercise and answer both questions correctly to mark the lesson complete.</p>
                 <ul class="lesson-completion-status" data-completion-status aria-live="polite">
-                  <li data-completion-artifact>Studio artifact needed</li>
+                  <li data-completion-artifact>Exercise needed</li>
                   <li data-completion-quiz>Knowledge check needed</li>
                 </ul>
                 <p class="lesson-completion-feedback" data-completion-feedback role="status" aria-live="polite" hidden></p>

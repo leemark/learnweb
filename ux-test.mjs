@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium, firefox, webkit } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
-import { pathOrder, pathData, lessonGuides, lessonUrl, pathUrl } from "./curriculum.js";
+import { pathOrder, pathData, lessonGuides, studioMissions, lessonUrl, pathUrl } from "./curriculum.js";
 
 const base = process.env.BASE_URL || "http://127.0.0.1:4173";
 const engine = process.env.BROWSER || "chromium";
@@ -56,6 +56,11 @@ try {
   const primary = page.locator("[data-home-primary]");
   assert.match(await primary.innerText(), /Start learning/);
   assert.equal(await primary.getAttribute("href"), lessonUrl("foundations", 0));
+  const homeLesson = page.locator("[data-home-lesson]");
+  assert.ok((await homeLesson.innerText()).includes(pathData.foundations.modules[0][0]));
+  assert.ok((await homeLesson.innerText()).includes(pathData.foundations.modules[0][2]));
+  assert.equal(await page.locator(".studio-empty").count(), 1);
+  assert.equal(await page.locator(".studio-path").count(), 0);
   await primary.click();
   await page.waitForFunction(() => document.activeElement?.id === "lesson-title");
   assert.match(page.url(), /#lesson-foundations-1$/);
@@ -72,6 +77,19 @@ try {
   }
   pass("section shortcuts reveal and focus their headings without changing the lesson URL");
 
+  await page.locator('[data-lesson-section="build"]').click();
+  const demo = page.locator("[data-request-demo]");
+  const submit = page.locator("[data-submit-workspace]");
+  assert.equal(await page.locator(".lesson-format").innerText(), "Written");
+  await demo.getByRole("button").click();
+  await demo.locator("img").waitFor();
+  assert.match(await demo.getByRole("status").innerText(), /200.*\d+ bytes.*\d+ ms/);
+  assert.ok(await submit.isDisabled());
+  assert.ok(await page.locator(".practice-steps").isHidden());
+  await demo.locator("summary").click();
+  assert.ok(await page.locator(".practice-steps").isVisible());
+  pass("the optional request shows an actual result, with desktop instructions available separately");
+
   await page.locator('[data-lesson-section="check"]').click();
   await page.locator(".check-answer").click();
   assert.match(await page.locator(".quiz-feedback").first().innerText(), /choose|select|answer/i);
@@ -81,8 +99,17 @@ try {
 
   const responses = page.locator(".workspace-record textarea");
   assert.equal(await responses.count(), 3);
-  for (let i = 0; i < 3; i++) await responses.nth(i).fill(`My observation ${i + 1}: the browser requests a document and turns its content into an accessible page.`);
-  await page.locator("[data-submit-workspace]").click();
+  const limit = page.locator(".workspace-record .workspace-input-limit").last();
+  assert.match(await limit.innerText(), /At least 30 characters/);
+  for (let i = 0; i < 2; i++) await responses.nth(i).fill(`My observation ${i + 1}: the browser requests a document and turns its content into an accessible page.`);
+  await responses.last().fill(` ${"x".repeat(29)} `);
+  assert.match(await limit.innerText(), /1 more character needed/);
+  assert.ok(await submit.isDisabled());
+  await responses.last().fill("x".repeat(30));
+  assert.match(await limit.innerText(), /Minimum met/);
+  assert.ok(await submit.isEnabled());
+  pass("written answer feedback matches the existing trimmed 30-character requirement");
+  await submit.click();
   assert.ok(await page.locator(".complete-lesson").isDisabled());
   for (let i = 0; i < 2; i++) {
     await page.locator(".quiz-group").nth(i).locator("input").nth(lessonGuides.foundations[0].quiz[i][2]).check();
@@ -95,6 +122,8 @@ try {
   assert.equal(await next.getAttribute("href"), lessonUrl("foundations", 1));
   await next.click();
   assert.equal(await page.locator("#lesson-title").innerText(), pathData.foundations.modules[1][0]);
+  assert.ok(await demo.isHidden());
+  assert.ok(await page.locator(".practice-steps").isVisible());
   pass("completion still requires both proofs and offers a clear next lesson");
 
   await page.locator("#lesson-note").fill("A note to return to in the next session.");
@@ -103,6 +132,10 @@ try {
   await page.reload();
   assert.match(await primary.innerText(), /Continue learning/);
   assert.equal(await primary.getAttribute("href"), lessonUrl("foundations", 1));
+  assert.equal(await page.locator("[data-home-intro]").innerText(), studioMissions.foundations[1][0]);
+  assert.ok((await homeLesson.innerText()).includes(pathData.foundations.modules[1][2]));
+  assert.equal(await page.locator(".studio-path").count(), 1);
+  assert.equal(await page.locator(".studio-empty").count(), 0);
   await primary.click();
   assert.equal(await page.locator("#lesson-note").inputValue(), "A note to return to in the next session.");
   pass("returning learner resumes the correct lesson and saved notes");

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page. Six project-based lessons.">
+    <meta name="description" content="Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript. Six project-based lessons.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/">
     <meta property="og:title" content="Web Foundations path — learn.web">
-    <meta property="og:description" content="The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page. Six project-based lessons.">
+    <meta property="og:description" content="Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript. Six project-based lessons.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Web Foundations path — learn.web">
-    <meta name="twitter:description" content="The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page. Six project-based lessons.">
+    <meta name="twitter:description" content="Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript. Six project-based lessons.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>Web Foundations path — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","@id":"https://learnweb.cc/learn/foundations/#course","name":"Web Foundations","description":"The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page.","url":"https://learnweb.cc/learn/foundations/","image":"https://learnweb.cc/og-foundations.png","provider":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"isAccessibleForFree":true,"learningResourceType":"course","educationalLevel":"beginner","hasPart":[{"@type":"LearningResource","name":"How the web works","description":"Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web.","url":"https://learnweb.cc/learn/foundations/how-the-web-works/","timeRequired":"PT45M"},{"@type":"LearningResource","name":"Your browser is a studio","description":"Make live edits, read errors, and measure any page with the tools already in your browser.","url":"https://learnweb.cc/learn/foundations/your-browser-is-a-studio/","timeRequired":"PT55M"},{"@type":"LearningResource","name":"HTML: the skeleton","description":"Write meaningful markup for structure, links, images, lists, and forms.","url":"https://learnweb.cc/learn/foundations/html-the-skeleton/","timeRequired":"PT70M"},{"@type":"LearningResource","name":"CSS: the skin","description":"Control layout, color, and typography with the cascade, the box model, and flexbox.","url":"https://learnweb.cc/learn/foundations/css-the-skin/","timeRequired":"PT80M"},{"@type":"LearningResource","name":"JavaScript: the behavior","description":"Make pages respond to people with variables, functions, events, and the DOM.","url":"https://learnweb.cc/learn/foundations/javascript-the-behavior/","timeRequired":"PT80M"},{"@type":"LearningResource","name":"Capstone: your first artifact","description":"Combine the three languages into one page that does something real, then publish it.","url":"https://learnweb.cc/learn/foundations/capstone-your-first-artifact/","timeRequired":"PT90M"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","@id":"https://learnweb.cc/learn/foundations/#course","name":"Web Foundations","description":"Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript.","url":"https://learnweb.cc/learn/foundations/","image":"https://learnweb.cc/og-foundations.png","provider":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"isAccessibleForFree":true,"learningResourceType":"course","educationalLevel":"beginner","hasPart":[{"@type":"LearningResource","name":"How the web works","description":"What if your page loads but your photo is missing? Follow one browser request to find out what happened.","url":"https://learnweb.cc/learn/foundations/how-the-web-works/","timeRequired":"PT45M"},{"@type":"LearningResource","name":"Your browser is a studio","description":"Make live edits, read errors, and measure any page with the tools already in your browser.","url":"https://learnweb.cc/learn/foundations/your-browser-is-a-studio/","timeRequired":"PT55M"},{"@type":"LearningResource","name":"HTML: the skeleton","description":"Write meaningful markup for structure, links, images, lists, and forms.","url":"https://learnweb.cc/learn/foundations/html-the-skeleton/","timeRequired":"PT70M"},{"@type":"LearningResource","name":"CSS: the skin","description":"Control layout, color, and typography with the cascade, the box model, and flexbox.","url":"https://learnweb.cc/learn/foundations/css-the-skin/","timeRequired":"PT80M"},{"@type":"LearningResource","name":"JavaScript: the behavior","description":"Make pages respond to people with variables, functions, events, and the DOM.","url":"https://learnweb.cc/learn/foundations/javascript-the-behavior/","timeRequired":"PT80M"},{"@type":"LearningResource","name":"Capstone: your first artifact","description":"Combine the three languages into one page that does something real, then publish it.","url":"https://learnweb.cc/learn/foundations/capstone-your-first-artifact/","timeRequired":"PT90M"}]}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -44,15 +44,15 @@
     </nav>
     <p class="lesson-kicker">First steps on the web</p>
     <h1>Web Foundations</h1>
-    <p>The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page.</p>
-    <div class="path-outcome"><strong>By the end of this path</strong><p>Build and publish a personal page that works for a real person, using only the platform's own tools.</p></div>
+    <p>Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript.</p>
+    <div class="path-outcome"><strong>By the end of this path</strong><p>Build a personal page, publish it, and watch someone try it out.</p></div>
     <section class="static-section" aria-labelledby="modules-foundations">
       <p class="static-section-label">Lessons</p>
       <h2 id="modules-foundations">Six studio lessons</h2>
       <ul class="learn-lessons"><li>
   <a href="/learn/foundations/how-the-web-works/">
     <span class="num">01</span>
-    <span><strong>How the web works</strong><br><small>Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web.</small></span>
+    <span><strong>How the web works</strong><br><small>What if your page loads but your photo is missing? Follow one browser request to find out what happened.</small></span>
     <span class="time">45 min</span>
   </a>
 </li><li>
