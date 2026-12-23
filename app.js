@@ -10,6 +10,7 @@ const certificateDateKey = "learnweb-certificate-awarded-at-v1";
 const lastLessonKey = "learnweb-last-lesson-v1";
 const CODE_INPUT_LIMIT = 500_000;
 const TEXT_INPUT_LIMIT = 100_000;
+const TEXT_RESPONSE_MINIMUM = 30;
 const backupStorageKeys = [storageKey, notesKey, workspacesKey, certificateDateKey, lastLessonKey];
 
 // Analytics contract (ANALYTICS-003): only allowlisted, non-private fields may
@@ -48,6 +49,9 @@ let lastOpenedLessonId = typeof storedLastLessonId === "string" && canonicalLess
   : null;
 const pathDialog = document.querySelector("#path-dialog");
 const lessonDialog = document.querySelector("#lesson-dialog");
+const requestDemo = lessonDialog.querySelector("[data-request-demo]");
+const homeIntro = document.querySelector("[data-home-intro]");
+const newLearnerIntro = homeIntro?.textContent;
 const searchDialog = document.querySelector("#search-dialog");
 let pathDialogReturnFocus = null;
 let placementDialogReturnFocus = null;
@@ -517,15 +521,14 @@ function workspaceChecks(state, pathId, index) {
       return sum + differences;
     }, 0);
     return [
-      ["A working HTML foundation is present", /<([a-z][\w-]*)\b/i.test(state.html)],
-      ["You made a meaningful change to the starter", changedCharacters >= 20],
-      ["The artifact contains enough implementation to review", total >= 220]
+      ["HTML contains an element", /<([a-z][\w-]*)\b/i.test(state.html)],
+      ["At least 20 characters differ from the starter", changedCharacters >= 20],
+      ["At least 220 characters across all three tabs", total >= 220]
     ];
   }
-  const blueprint = workspaceBlueprints[pathId].lenses[index];
   return state.responses.map((response, responseIndex) => [
-    `${blueprint[responseIndex * 2]} has specific evidence`,
-    response.trim().length >= 30
+    `Answer ${responseIndex + 1} · ${TEXT_RESPONSE_MINIMUM} characters minimum`,
+    response.trim().length >= TEXT_RESPONSE_MINIMUM
   ]);
 }
 
@@ -546,13 +549,16 @@ function updateWorkspaceReadiness(mount, state, pathId, index) {
   }));
 
   submit.disabled = !ready || state.submitted;
-  submit.textContent = state.submitted ? "Artifact submitted ✓" : "Submit studio artifact";
+  submit.textContent = state.submitted ? "Exercise submitted ✓" : "Submit exercise";
   status.className = `workspace-state${state.submitted ? " is-submitted" : ready ? " is-ready" : ""}`;
-  status.textContent = state.submitted
-    ? storageWriteFailed ? "Submitted for this session · storage unavailable" : "Submitted · saved on this device"
+  const message = state.submitted
+    ? storageWriteFailed ? "Submitted for this session · storage unavailable" : "Submitted · saved in this browser"
     : ready
       ? "Ready to submit"
-      : `${completeCount} of ${checks.length} quality signals met`;
+      : state.type === "record"
+        ? `${completeCount} of ${checks.length} answers ready`
+        : `${completeCount} of ${checks.length} checks complete`;
+  if (status.textContent !== message) status.textContent = message;
 
   const lessonId = `${pathId}-${index + 1}`;
   lessonArtifactSubmitted = state.submitted || progress.has(lessonId);
@@ -563,9 +569,11 @@ function buildWorkspaceChrome(pathId, index, state) {
   const fragment = document.createDocumentFragment();
   const head = makeElement("div", "workspace-head");
   const titleBlock = makeElement("div");
+  const workspaceLabel = state.type === "code" ? "Code workspace" : workspaceBlueprints[pathId].artifact;
+  const workspaceTitle = state.type === "code" ? "Edit and preview your code" : "Write your answers";
   titleBlock.append(
-    makeElement("p", "workspace-eyebrow", pathId === "platform" ? "Live implementation lab" : workspaceBlueprints[pathId].artifact),
-    makeElement("h3", "", pathId === "platform" ? "Build and test it here." : "Build the evidence here.")
+    makeElement("p", "workspace-eyebrow", workspaceLabel),
+    makeElement("h3", "", workspaceTitle)
   );
   const stateLabel = makeElement("span", "workspace-state", "");
   stateLabel.dataset.workspaceStatus = "";
@@ -865,15 +873,28 @@ function renderRecordWorkspace(mount, lessonId, pathId, index, state) {
     const textarea = document.createElement("textarea");
     textarea.rows = 6;
     textarea.maxLength = TEXT_INPUT_LIMIT;
-    const limit = makeElement("small", "workspace-input-limit", "Maximum 100,000 characters.");
+    const limit = makeElement("small", "workspace-input-limit");
     limit.id = `workspace-record-${lessonId}-${responseIndex}-limit`;
+    copy.id = `workspace-record-${lessonId}-${responseIndex}-prompt`;
+    textarea.setAttribute("aria-labelledby", copy.id);
     textarea.setAttribute("aria-describedby", limit.id);
-    textarea.placeholder = "Write concrete evidence, a decision, and enough context for someone else to review it…";
+    const max = TEXT_INPUT_LIMIT.toLocaleString("en-US");
+    const updateFeedback = (value) => {
+      const remaining = TEXT_RESPONSE_MINIMUM - value.trim().length;
+      const message = !value ? `At least ${TEXT_RESPONSE_MINIMUM} characters`
+        : remaining > 0 ? `${remaining} more character${remaining === 1 ? "" : "s"} needed`
+        : "Minimum met";
+      limit.textContent = `${message} · ${max} max`;
+      limit.classList.toggle("is-ready", remaining <= 0);
+    };
+    textarea.placeholder = "Write your answer here…";
     textarea.value = response;
+    updateFeedback(response);
     textarea.addEventListener("input", () => {
       state.responses[responseIndex] = textarea.value;
       state.submitted = false;
       persistWorkspace(lessonId, state);
+      updateFeedback(textarea.value);
       updateWorkspaceReadiness(mount, state, pathId, index);
     });
     field.append(number, copy, textarea, limit);
@@ -919,8 +940,8 @@ function renderWorkspaceFooter(mount, lessonId, pathId, index, state) {
 
   const actions = makeElement("div", "workspace-actions");
   const reset = makeElement("button", "button button-ghost", "Reset workspace");
-  const download = makeElement("button", "button button-ghost", "Export artifact");
-  const submit = makeElement("button", "button button-primary", "Submit studio artifact");
+  const download = makeElement("button", "button button-ghost", state.type === "code" ? "Export HTML" : "Export answers");
+  const submit = makeElement("button", "button button-primary", "Submit exercise");
   [reset, download, submit].forEach((button) => { button.type = "button"; });
   submit.dataset.submitWorkspace = "";
 
@@ -994,6 +1015,8 @@ function openLesson(pathId, index, fromHistory = false) {
   lessonDialog.querySelector("#lesson-title").textContent = module[0];
   lessonDialog.querySelector(".lesson-dek").textContent = module[1];
   lessonDialog.querySelector(".lesson-time").textContent = module[2];
+  const format = lessonDialog.querySelector(".lesson-format");
+  if (format) format.textContent = codeStarters[pathId]?.[index] ? "Code editor" : "Written";
   lessonDialog.querySelector(".lesson-state").textContent = isComplete ? "Complete" : "In progress";
 
   const objectives = lessonDialog.querySelector(".lesson-objective-list");
@@ -1018,6 +1041,12 @@ function openLesson(pathId, index, fromHistory = false) {
   lessonDialog.querySelector(".practice-mission").textContent = mission;
   lessonDialog.querySelector(".practice-proof").textContent = proof;
   const steps = lessonDialog.querySelector(".practice-steps");
+  // A cached page can still have the previous lesson layout during an update.
+  if (requestDemo) {
+    requestDemo.hidden = !guide.requestDemo;
+    if (guide.requestDemo) requestDemo.querySelector("details").append(steps);
+    else requestDemo.after(steps);
+  }
   steps.replaceChildren();
   guide.steps.forEach((text) => {
     const item = document.createElement("li");
@@ -1122,7 +1151,7 @@ function updateLessonCompletionUI(complete, quizPassed) {
   const artifact = lessonDialog.querySelector("[data-completion-artifact]");
   const quiz = lessonDialog.querySelector("[data-completion-quiz]");
   if (artifact) {
-    artifact.textContent = lessonArtifactSubmitted ? "Studio artifact submitted" : "Studio artifact needed";
+    artifact.textContent = lessonArtifactSubmitted ? "Exercise submitted" : "Exercise needed";
     artifact.classList.toggle("is-ready", lessonArtifactSubmitted);
   }
   if (quiz) {
@@ -1616,6 +1645,39 @@ lessonDialog.addEventListener("close", () => {
     lessonDialog.querySelectorAll("iframe").forEach((frame) => frame._learnwebStopPreview?.());
   }
 });
+requestDemo?.querySelector("button").addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  if (button.getAttribute("aria-disabled") === "true") return;
+  const status = requestDemo.querySelector('[role="status"]');
+  const icon = requestDemo.querySelector("img");
+  button.setAttribute("aria-disabled", "true");
+  icon.hidden = true;
+  status.textContent = "Requesting /icon.svg…";
+  const start = performance.now();
+  try {
+    const response = await fetch("/icon.svg", { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) {
+      status.textContent = `Status ${response.status} · The icon didn’t load. Try again or inspect another page below.`;
+      return;
+    }
+    const file = await response.blob();
+    const elapsed = Math.round(performance.now() - start);
+    const url = URL.createObjectURL(file);
+    try {
+      icon.src = url;
+      await icon.decode();
+      icon.hidden = false;
+      status.textContent = `Status ${response.status} · ${file.size} bytes · ${elapsed || "<1"} ms. Your browser received the icon.`;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  } catch {
+    status.textContent = "The icon didn’t load. Try again or inspect another page below.";
+  } finally {
+    button.textContent = icon.hidden ? "Try again" : "Load again";
+    button.removeAttribute("aria-disabled");
+  }
+});
 document.querySelector(".check-answer").addEventListener("click", checkLessonAnswer);
 document.querySelector(".complete-lesson").addEventListener("click", completeActiveLesson);
 document.querySelector(".lesson-prev").addEventListener("click", () => moveLesson(-1));
@@ -1998,6 +2060,13 @@ function renderHomePrimaryAction() {
   primary.href = lessonUrl(pathId, index);
   primary.dataset.homePath = pathId;
   primary.dataset.homeIndex = String(index);
+  const lesson = document.querySelector("[data-home-lesson]");
+  const path = pathData[pathId];
+  const [title, , time] = path.modules[index];
+  if (homeIntro) homeIntro.textContent = last ? studioMissions[pathId][index][0] : newLearnerIntro;
+  if (lesson) lesson.textContent = last
+    ? `${path.title} · Lesson ${index + 1} of ${path.modules.length} · ${time}`
+    : `Lesson 1 · ${title} · ${time}`;
   primary.replaceChildren(document.createTextNode(label), document.createTextNode(" "), Object.assign(document.createElement("span"), { textContent: "↘", ariaHidden: "true" }));
 }
 
@@ -2026,17 +2095,19 @@ function renderStudio() {
     mount.querySelector(".studio-tools")?.after(resume);
   }
 
-  mount.querySelector(".studio-draft-count")?.remove();
-  const draftCount = makeElement(
-    "p",
-    "studio-draft-count",
-    drafts.length ? `${drafts.length} draft${drafts.length === 1 ? "" : "s"} in progress.` : "No drafts in progress."
-  );
-  draftCount.setAttribute("role", "status");
-  draftCount.setAttribute("aria-live", "polite");
-  mount.querySelector("[data-studio-list]")?.before(draftCount);
-
   const list = mount.querySelector("[data-studio-list]");
+  mount.querySelector(".studio-draft-count")?.remove();
+  if (drafts.length) {
+    const draftCount = makeElement(
+      "p",
+      "studio-draft-count",
+      `${drafts.length} draft${drafts.length === 1 ? "" : "s"} in progress.`
+    );
+    draftCount.setAttribute("role", "status");
+    draftCount.setAttribute("aria-live", "polite");
+    list?.before(draftCount);
+  }
+
   list.replaceChildren();
   const draftsByLesson = new Map(drafts.map((draft) => [draft.lessonId, draft]));
   Object.entries(pathData).forEach(([pathId, path]) => {
@@ -2079,11 +2150,14 @@ function renderStudio() {
       row.append(actions);
       section.append(row);
     });
-    if (!any) {
-      section.append(Object.assign(document.createElement("p"), { className: "studio-empty", textContent: "No artifacts or drafts in this path yet." }));
-    }
-    list.append(section);
+    if (any) list.append(section);
   });
+  if (!list.children.length) {
+    list.append(Object.assign(document.createElement("p"), {
+      className: "studio-empty",
+      textContent: "Your drafts and submitted exercises will appear here."
+    }));
+  }
 
   mount.querySelector("[data-studio-certificate]").hidden = completeCount < total || !certificateAwardedAt;
 }

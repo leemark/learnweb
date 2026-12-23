@@ -16,10 +16,10 @@ export const pathData = {
     label: "First steps on the web",
     symbol: "▣",
     accent: "#ffb020",
-    description: "The honest starting point: how the web works, how to use the browser as a studio, and the HTML, CSS, and JavaScript you need to build your first real page.",
-    outcome: "Build and publish a personal page that works for a real person, using only the platform's own tools.",
+    description: "Start by seeing how a page loads. Then use your browser’s tools to write HTML, style your page with CSS, and add an interaction with JavaScript.",
+    outcome: "Build a personal page, publish it, and watch someone try it out.",
     modules: [
-      ["How the web works", "Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web.", "45 min"],
+      ["How the web works", "What if your page loads but your photo is missing? Follow one browser request to find out what happened.", "45 min"],
       ["Your browser is a studio", "Make live edits, read errors, and measure any page with the tools already in your browser.", "55 min"],
       ["HTML: the skeleton", "Write meaningful markup for structure, links, images, lists, and forms.", "70 min"],
       ["CSS: the skin", "Control layout, color, and typography with the cascade, the box model, and flexbox.", "80 min"],
@@ -111,7 +111,7 @@ export const pathData = {
 
 export const studioMissions = {
   foundations: [
-    ["Map one page-load journey in plain language, from URL to pixels.", "Your notes name DNS, a request and response, HTML parsing, and one real network resource with its status code."],
+    ["Inspect one request and explain what happened in your own words.", "Describe how the browser loads a page, record one request, and explain what its status code tells you."],
     ["Audit one real page with the browser's own tools.", "Your notes capture one live edit, one console finding, and three measurable improvement candidates."],
     ["Build a semantic personal profile page from scratch.", "It uses header, nav, main, and footer, real links, an image with alt text, and reads sensibly without CSS."],
     ["Style your profile page into a calm, readable layout.", "It uses the box model deliberately, one flex or grid layout, a visible spacing rhythm, and a responsive rule."],
@@ -164,7 +164,7 @@ export const workspaceBlueprints = {
   foundations: {
     artifact: "Field note",
     lenses: [
-      ["Request story", "Walk through what happens when you type a URL and press Enter, naming each system involved.", "Real evidence", "Capture one actual request from DevTools: URL, status code, size, and load time.", "Status codes", "Describe what 200, 301, and 404 mean, with one real example of each."],
+      ["How the page loads", "What do DNS, the server, and your browser each do when you open a web address?", "Your request", "Record the file’s path, status code, size, and load time. What did the browser receive?", "Status codes", "Explain 200, 301, and 404. Which status did you see, and what would you check if your photo returned 404?"],
       ["Live edits", "Change one element's text and one style in DevTools on a real page.", "What you changed", "Record the exact before and after, and why the change mattered.", "Console findings", "Open the console on a real page and describe errors, warnings, or useful messages."],
       null,
       null,
@@ -457,20 +457,21 @@ export const hints = {
 export const lessonGuides = {
   foundations: [
     {
-      objectives: ["Describe what happens between pressing Enter and seeing a page", "Name URL, DNS, HTTP, and the roles of HTML, CSS, and JavaScript", "Read a network request and its status code"],
-      understand: ["A page is a journey, not a file", [
-        "When you type a URL and press Enter, your browser asks a directory system (DNS) where the site's server lives, opens a connection, sends an HTTP request, and receives a response. The browser then turns that response into pixels.",
-        "The response you requested is normally an HTML document — the structure. That document may then reference stylesheets, scripts, images, and data that the browser fetches as separate requests, caches, and combines into the rendered experience. Knowing which piece does which job is the foundation of building for the web."
+      objectives: ["Explain how a browser finds a site and requests a page", "Describe what HTML, CSS, and JavaScript do", "Read a status code to investigate a missing file"],
+      understand: ["How a browser finds your page", [
+        "A URL is a web address. When you enter one, your browser needs an address for the server that hosts the site. The Domain Name System (DNS) looks up that address using the site’s name.",
+        "Your browser asks the server for the page. That’s an HTTP request. The server sends back a response, usually an HTML document. Your browser reads the HTML to work out what belongs on the page, then requests other files it needs.",
+        "On your personal page, HTML gives your name a heading and points to your photo. CSS controls how large the photo looks. JavaScript can make a button switch between two photos."
       ]],
-      principle: "A web page begins as a document. It may reference styles, scripts, media, and data that the browser retrieves, caches, and combines into the rendered experience.",
-      apply: ["Follow one request with your own eyes", [
-        "Open the Network panel, reload a page, and find the document request—usually the first row, the same URL you typed. Its status code tells you what happened: 200 means success, 301 a redirect, 404 a missing page.",
-        "Click the row to see the response body: the HTML is right there, plain text your browser interpreted into a page. That is the whole trick of the web—it is open and inspectable by design."
+      principle: "Your page and your photo have separate requests. One can succeed while the other fails.",
+      apply: ["Where did the photo go?", [
+        "Each HTTP response has a status code. A 200 means the request succeeded. A 301 means the file moved permanently to a new address. A 404 means the server couldn’t find it at the address you requested.",
+        "In the example below, GET asks for the file at the path that follows it. The browser received the HTML but couldn’t get the photo. Check the image address in your HTML against the uploaded file’s name, folder, and capitalization."
       ]],
-      example: `curl -IL https://learnweb.cc
-# your output is evidence, not a guarantee:
-# protocol, headers, and redirects vary by client and deployment`,
-      steps: ["Type a URL and open DevTools before reloading.", "Find the document request in the Network panel.", "Note its status code, size, and load time.", "Explain to someone what each step did."],
+      example: `GET /index.html   200 OK
+GET /photo.jpg    404 Not Found`,
+      requestDemo: true,
+      steps: ["You can load the site icon in the interactive lesson. To inspect a different page, open it in a new tab on a computer.", "Right-click the page and choose Inspect. Open the Network panel, then reload the page.", "Choose one file in the list. Note its path, status code, size, and load time.", "Explain what the browser received. What would a 200, 301, or 404 tell you?"],
       quiz: [
         ["What does DNS do when you enter a URL?", ["Guarantees the page loads faster", "Resolves the domain name into a server address", "Styles the page"], 1, "DNS translates a name people can remember into an address a browser can reach."],
         ["A page returns status 404. What does it mean?", ["The page was not found", "The server is unreachable", "The page is forbidden"], 0, "404 means the requested resource does not exist at that address."]

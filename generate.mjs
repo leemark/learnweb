@@ -11,6 +11,7 @@ import {
   authorUrl,
   pathOrder,
   pathData,
+  codeStarters,
   lessonGuides,
   studioMissions,
   changelog,
@@ -469,6 +470,7 @@ function lessonPage(pathId, index) {
   const slug = lessonSlug(pathId, index);
   const url = lessonUrl(pathId, index);
   const lessonId = `${pathId}-${index + 1}`;
+  const isCode = Boolean(codeStarters[pathId]?.[index]);
   const [mission, proof] = studioMissions[pathId][index];
   const minutes = parseMinutes(time);
   const accent = path.accent;
@@ -530,12 +532,12 @@ function lessonPage(pathId, index) {
     <p class="lesson-provenance">By ${authorName} · last verified ${releaseDate} · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>${esc(time)}</dd></div>
-      <div><dt>Mode</dt><dd>Learn → Make → Check</dd></div>
+      <div><dt>Exercise</dt><dd>${isCode ? "Code editor" : "Written"}</dd></div>
       <div><dt>Path</dt><dd>${esc(path.title)}</dd></div>
     </dl>
     <div class="static-early-cta">
       <a class="static-lab-link" href="/#lesson-${lessonId}">Open interactive studio <span aria-hidden="true">↗</span></a>
-      <p>Make the artifact in the browser as you read.</p>
+      <p>${isCode ? "Edit and run code" : "Write your answers"}, take the quiz, and save your progress in this browser. Free, no account needed.</p>
     </div>
 
     <section class="static-section" aria-labelledby="objectives-${lessonId}">
@@ -568,11 +570,11 @@ function lessonPage(pathId, index) {
 
     <section class="static-section" aria-labelledby="make-${lessonId}">
       <p class="static-section-label">03 / Make</p>
-      <h2 id="make-${lessonId}">Your studio task</h2>
-      <p class="static-make"><strong>Make — </strong>${esc(mission)}</p>
+      <h2 id="make-${lessonId}">Try it yourself</h2>
+      <p class="static-make">${esc(mission)}</p>
       <ol class="static-steps">${steps}</ol>
       <div class="static-done">
-        <strong>Definition of done</strong>
+        <strong>Before you submit</strong>
         <p>${esc(proof)}</p>
       </div>
       <a class="static-lab-link" href="/#lesson-${lessonId}">Open the interactive lesson with its workspace ↗</a>
@@ -692,7 +694,7 @@ function hubPage() {
     <div class="learn-hub">
       <p class="lesson-kicker">The full curriculum</p>
       <h1>All lessons</h1>
-      <p>Thirty-six project-based lessons across six paths. Each lesson stands alone, and every one ends in an artifact you can point to. Prefer the interactive version? <a href="/#paths" style="color:var(--accent)">Open the studio</a>.</p>
+      <p>Choose from 36 free lessons across six paths. New to coding? Start with <a href="${lessonUrl("foundations", 0)}">How the web works</a>. You can read each lesson here or <a href="/#paths">open the studio</a> to practice and save your work in this browser.</p>
       <div class="learn-path-list">${pathSections}</div>
     </div>`;
 

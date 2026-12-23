@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web. A free, project-based lesson from the Web Foundations path.">
+    <meta name="description" content="What if your page loads but your photo is missing? Follow one browser request to find out what happened. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/how-the-web-works/">
     <meta property="og:title" content="How the web works — learn.web">
-    <meta property="og:description" content="Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web. A free, project-based lesson from the Web Foundations path.">
+    <meta property="og:description" content="What if your page loads but your photo is missing? Follow one browser request to find out what happened. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How the web works — learn.web">
-    <meta name="twitter:description" content="Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web. A free, project-based lesson from the Web Foundations path.">
+    <meta name="twitter:description" content="What if your page loads but your photo is missing? Follow one browser request to find out what happened. A free, project-based lesson from the Web Foundations path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/how-the-web-works/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>How the web works — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How the web works","description":"Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web.","url":"https://learnweb.cc/learn/foundations/how-the-web-works/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT45M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Describe what happens between pressing Enter and seeing a page","Name URL, DNS, HTTP, and the roles of HTML, CSS, and JavaScript","Read a network request and its status code"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How the web works","description":"What if your page loads but your photo is missing? Follow one browser request to find out what happened.","url":"https://learnweb.cc/learn/foundations/how-the-web-works/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT45M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Explain how a browser finds a site and requests a page","Describe what HTML, CSS, and JavaScript do","Read a status code to investigate a missing file"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,56 +46,55 @@
 
     <p class="lesson-kicker">First steps on the web / 01</p>
     <h1>How the web works</h1>
-    <p class="lesson-dek">Follow a request from URL to pixels: DNS, HTTP, servers, and the three languages of the web.</p>
+    <p class="lesson-dek">What if your page loads but your photo is missing? Follow one browser request to find out what happened.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>45 min</dd></div>
-      <div><dt>Mode</dt><dd>Learn → Make → Check</dd></div>
+      <div><dt>Exercise</dt><dd>Written</dd></div>
       <div><dt>Path</dt><dd>Web Foundations</dd></div>
     </dl>
     <div class="static-early-cta">
       <a class="static-lab-link" href="/#lesson-foundations-1">Open interactive studio <span aria-hidden="true">↗</span></a>
-      <p>Make the artifact in the browser as you read.</p>
+      <p>Write your answers, take the quiz, and save your progress in this browser. Free, no account needed.</p>
     </div>
 
     <section class="static-section" aria-labelledby="objectives-foundations-1">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-foundations-1">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Describe what happens between pressing Enter and seeing a page</li><li>Name URL, DNS, HTTP, and the roles of HTML, CSS, and JavaScript</li><li>Read a network request and its status code</li></ul>
+      <ul class="static-objectives"><li>Explain how a browser finds a site and requests a page</li><li>Describe what HTML, CSS, and JavaScript do</li><li>Read a status code to investigate a missing file</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-foundations-1">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-foundations-1">A page is a journey, not a file</h2>
-      <p>When you type a URL and press Enter, your browser asks a directory system (DNS) where the site's server lives, opens a connection, sends an HTTP request, and receives a response. The browser then turns that response into pixels.</p><p>The response you requested is normally an HTML document — the structure. That document may then reference stylesheets, scripts, images, and data that the browser fetches as separate requests, caches, and combines into the rendered experience. Knowing which piece does which job is the foundation of building for the web.</p>
+      <h2 id="understand-foundations-1">How a browser finds your page</h2>
+      <p>A URL is a web address. When you enter one, your browser needs an address for the server that hosts the site. The Domain Name System (DNS) looks up that address using the site’s name.</p><p>Your browser asks the server for the page. That’s an HTTP request. The server sends back a response, usually an HTML document. Your browser reads the HTML to work out what belongs on the page, then requests other files it needs.</p><p>On your personal page, HTML gives your name a heading and points to your photo. CSS controls how large the photo looks. JavaScript can make a button switch between two photos.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>A web page begins as a document. It may reference styles, scripts, media, and data that the browser retrieves, caches, and combines into the rendered experience.</strong>
+      <strong>Your page and your photo have separate requests. One can succeed while the other fails.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-foundations-1">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-foundations-1">Follow one request with your own eyes</h2>
-      <p>Open the Network panel, reload a page, and find the document request—usually the first row, the same URL you typed. Its status code tells you what happened: 200 means success, 301 a redirect, 404 a missing page.</p><p>Click the row to see the response body: the HTML is right there, plain text your browser interpreted into a page. That is the whole trick of the web—it is open and inspectable by design.</p>
+      <h2 id="apply-foundations-1">Where did the photo go?</h2>
+      <p>Each HTTP response has a status code. A 200 means the request succeeded. A 301 means the file moved permanently to a new address. A 404 means the server couldn’t find it at the address you requested.</p><p>In the example below, GET asks for the file at the path that follows it. The browser received the HTML but couldn’t get the photo. Check the image address in your HTML against the uploaded file’s name, folder, and capitalization.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>curl -IL https://learnweb.cc
-# your output is evidence, not a guarantee:
-# protocol, headers, and redirects vary by client and deployment</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>GET /index.html   200 OK
+GET /photo.jpg    404 Not Found</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-foundations-1">
       <p class="static-section-label">03 / Make</p>
-      <h2 id="make-foundations-1">Your studio task</h2>
-      <p class="static-make"><strong>Make — </strong>Map one page-load journey in plain language, from URL to pixels.</p>
-      <ol class="static-steps"><li>Type a URL and open DevTools before reloading.</li><li>Find the document request in the Network panel.</li><li>Note its status code, size, and load time.</li><li>Explain to someone what each step did.</li></ol>
+      <h2 id="make-foundations-1">Try it yourself</h2>
+      <p class="static-make">Inspect one request and explain what happened in your own words.</p>
+      <ol class="static-steps"><li>You can load the site icon in the interactive lesson. To inspect a different page, open it in a new tab on a computer.</li><li>Right-click the page and choose Inspect. Open the Network panel, then reload the page.</li><li>Choose one file in the list. Note its path, status code, size, and load time.</li><li>Explain what the browser received. What would a 200, 301, or 404 tell you?</li></ol>
       <div class="static-done">
-        <strong>Definition of done</strong>
-        <p>Your notes name DNS, a request and response, HTML parsing, and one real network resource with its status code.</p>
+        <strong>Before you submit</strong>
+        <p>Describe how the browser loads a page, record one request, and explain what its status code tells you.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-foundations-1">Open the interactive lesson with its workspace ↗</a>
     </section>
