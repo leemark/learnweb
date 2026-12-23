@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Use landmarks, forms, dialog, popover, disclosure, and native controls before reaching for custom widgets. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="description" content="Open a menu without JavaScript, then give its Duplicate project button a visible result. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/platform/html-that-works-harder/">
     <meta property="og:title" content="HTML that works harder — learn.web">
-    <meta property="og:description" content="Use landmarks, forms, dialog, popover, disclosure, and native controls before reaching for custom widgets. A free, project-based lesson from the Modern Web Platform path.">
+    <meta property="og:description" content="Open a menu without JavaScript, then give its Duplicate project button a visible result. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:image" content="https://learnweb.cc/og-platform.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="HTML that works harder — learn.web">
-    <meta name="twitter:description" content="Use landmarks, forms, dialog, popover, disclosure, and native controls before reaching for custom widgets. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="twitter:description" content="Open a menu without JavaScript, then give its Duplicate project button a visible result. A free, project-based lesson from the Modern Web Platform path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-platform.png">
     <link rel="canonical" href="https://learnweb.cc/learn/platform/html-that-works-harder/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #d9ff43; }</style>
     <title>HTML that works harder — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"HTML that works harder","description":"Use landmarks, forms, dialog, popover, disclosure, and native controls before reaching for custom widgets.","url":"https://learnweb.cc/learn/platform/html-that-works-harder/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Choose native HTML before recreating a control","Explain the accessible name, role, and state of an element","Use JavaScript as an enhancement instead of a prerequisite"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"HTML that works harder","description":"Open a menu without JavaScript, then give its Duplicate project button a visible result.","url":"https://learnweb.cc/learn/platform/html-that-works-harder/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Choose between a link and a button","Open a native popover","Show the result of a project action"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">HTML / CSS / JavaScript / 01</p>
     <h1>HTML that works harder</h1>
-    <p class="lesson-dek">Use landmarks, forms, dialog, popover, disclosure, and native controls before reaching for custom widgets.</p>
+    <p class="lesson-dek">Open a menu without JavaScript, then give its Duplicate project button a visible result.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>70 min</dd></div>
@@ -61,57 +61,81 @@
     <section class="static-section" aria-labelledby="objectives-platform-1">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-platform-1">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Choose native HTML before recreating a control</li><li>Explain the accessible name, role, and state of an element</li><li>Use JavaScript as an enhancement instead of a prerequisite</li></ul>
+      <ul class="static-objectives"><li>Choose between a link and a button</li><li>Open a native popover</li><li>Show the result of a project action</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-platform-1">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-platform-1">Start with behavior, not appearance</h2>
-      <p>HTML is not a collection of neutral boxes. A button already knows how to receive focus, react to keyboard and pointer input, participate in forms, and announce itself to assistive technology. Rebuilding that behavior on a div means accepting responsibility for every interaction the browser previously handled.</p><p>Before choosing an element, write the user action as a sentence: submit information, navigate somewhere, reveal optional content, choose one option, or open a temporary layer. That verb usually points to a native element. Use ARIA to clarify a gap, not to repaint the identity of convenient markup.</p>
+      <h2 id="understand-platform-1">What can the browser already do?</h2>
+      <p>A link with an href takes you somewhere. A button performs an action. Native controls already support keyboard activation and expose a role and name to assistive technology. A clickable div has none of that built in.</p><p>The Project actions button has a popovertarget. Its value matches the id on a div marked popover. In a supporting browser that pair opens and closes the menu without a script. Try pressing Escape after opening it.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>The most robust custom control is often the native control you did not replace.</strong>
+      <strong>Make the controls work as far as HTML allows, then add the behavior only your page can provide.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-platform-1">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-platform-1">Progressive enhancement in three layers</h2>
-      <p>Layer one is meaningful HTML that completes the essential task. Layer two is CSS that improves composition without changing meaning. Layer three is JavaScript that adds convenience while preserving links, forms, history, and browser conventions.</p><p>Test the boundary by blocking the script, tabbing through the interface, and inspecting the accessibility tree. A resilient experience may be less polished without enhancement, but it must remain understandable and useful.</p>
+      <h2 id="apply-platform-1">Give Duplicate project a result</h2>
+      <p>The starter logs a message in the Console when you choose Duplicate project. Someone using the menu can’t see that message. Instead, add a sample copy of the project to the page.</p><p>The code below creates a paragraph, gives it a name, and places it after the existing paragraph. It closes the menu with hidePopover() so the copy is visible. Each copy lives only in the preview.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>&lt;button popovertarget=&quot;lesson-tip&quot;&gt;Why native?&lt;/button&gt;
-&lt;aside id=&quot;lesson-tip&quot; popover&gt;
-  Focus, dismissal, and top-layer behavior are built in.
-&lt;/aside&gt;</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>const copy = document.createElement(&quot;p&quot;);
+copy.textContent = &quot;Project copy&quot;;
+document.querySelector(&quot;#rename&quot;).after(copy);
+document.querySelector(&quot;#project-menu&quot;).hidePopover();</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-platform-1">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-platform-1">Try it yourself</h2>
-      <p class="static-make">Rebuild one custom menu with native disclosure or popover HTML.</p>
-      <ol class="static-steps"><li>Find one custom menu, disclosure, modal, or clickable div.</li><li>Name the user action and select the closest native element.</li><li>Rebuild the smallest version with HTML first, then style it.</li><li>Disable JavaScript and complete the task with a keyboard.</li></ol>
+      <p class="static-make">Keep the menu working and show a sample project copy when someone chooses Duplicate project.</p>
+      <div class="static-practice">
+        <h3>First edit in JS</h3>
+        <p>Replace the console.log line inside the click handler with the example.</p>
+        <p>Run preview. Choose Project actions, then Duplicate project. Look for “Project copy”.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main class=&quot;demo-shell&quot;&gt;
+  &lt;h1&gt;Native menu&lt;/h1&gt;
+  &lt;button popovertarget=&quot;project-menu&quot;&gt;Project actions&lt;/button&gt;
+  &lt;div id=&quot;project-menu&quot; popover&gt;
+    &lt;nav aria-label=&quot;Project actions&quot;&gt;
+      &lt;a href=&quot;#rename&quot;&gt;Rename project&lt;/a&gt;
+      &lt;button type=&quot;button&quot;&gt;Duplicate project&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+  &lt;p id=&quot;rename&quot;&gt;The essential content is useful before JavaScript runs.&lt;/p&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.5 system-ui; margin: 0; background: #f4f1e8; color: #17181d; }
+.demo-shell { width: min(42rem, 100% - 2rem); margin: 4rem auto; }
+button, a { font: inherit; }
+[popover] { border: 1px solid #aaa; border-radius: .75rem; padding: .5rem; }
+nav { display: grid; gap: .35rem; }
+nav &gt; * { padding: .7rem; }</code></pre><h4>JS</h4><pre><code>document.querySelector('[popover] button').addEventListener('click', () =&gt; {
+  console.log('A convenience enhancement; the control already works.');
+});</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Open Project actions, press Escape, and open it again.</li><li>Try Rename project and find the matching #rename destination in HTML.</li><li>Replace the console message in JS and check the copy appears once per click.</li><li>Use Tab and Enter to repeat the task. Check what the menu still does with the JS tab empty.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>It remains understandable before JavaScript loads and exposes the right name, role, and state.</p>
+        <p>Project actions opens with a keyboard, Escape dismisses it, and duplicating a project adds a visible copy to the preview.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-platform-1">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Build a second version using details and summary. Try both without JavaScript and compare how a person opens, reads, and closes the actions.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-platform-1">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-platform-1">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>A card navigates to a detailed page. What should its primary interactive element be?</legend>
-  <ol type="A"><li>A div with role=&quot;button&quot;</li><li>A link with a real href</li><li>A button with a click handler</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: A link with a real href. Navigation changes location, so a real link communicates intent, supports browser conventions, and works before JavaScript.</p></details>
+  <legend>A project action opens another page. Which element should carry it?</legend>
+  <ol type="A"><li>A div with role=button</li><li>A link with a real href</li><li>A button with a click handler</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: A link with a real href. Navigation changes location, so a real link preserves browser navigation and works before JavaScript.</p></details>
 </fieldset><fieldset>
-  <legend>A “Show more” control reveals optional content. Which element fits best?</legend>
-  <ol type="A"><li>A span with a click handler</li><li>details with a summary</li><li>A div with tabindex=&quot;0&quot;</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: details with a summary. details/summary provides native disclosure: toggle behavior, keyboard support, and semantics for free.</p></details>
+  <legend>What should happen after someone chooses Duplicate project?</legend>
+  <ol type="A"><li>Only a Console message appears</li><li>A new copy becomes visible</li><li>The menu disappears with no other change</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: A new copy becomes visible. A person can check a visible copy immediately. A Console message is easy to miss outside developer tools.</p></details>
 </fieldset></div>
     </section>
 

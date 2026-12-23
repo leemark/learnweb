@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Ground answers, constrain actions, design permissions, and separate planning from consequential execution. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="A tool can read a selected ticket and draft a reply. What should happen if someone asks it to send? A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/retrieval-tools-and-agents/">
     <meta property="og:title" content="Retrieval, tools, and agents — learn.web">
-    <meta property="og:description" content="Ground answers, constrain actions, design permissions, and separate planning from consequential execution. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="A tool can read a selected ticket and draft a reply. What should happen if someone asks it to send? A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Retrieval, tools, and agents — learn.web">
-    <meta name="twitter:description" content="Ground answers, constrain actions, design permissions, and separate planning from consequential execution. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="A tool can read a selected ticket and draft a reply. What should happen if someone asks it to send? A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/retrieval-tools-and-agents/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Retrieval, tools, and agents — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Retrieval, tools, and agents","description":"Ground answers, constrain actions, design permissions, and separate planning from consequential execution.","url":"https://learnweb.cc/learn/ai/retrieval-tools-and-agents/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Separate retrieval from generation","Constrain tool authority","Require confirmation for consequential actions"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Retrieval, tools, and agents","description":"A tool can read a selected ticket and draft a reply. What should happen if someone asks it to send?","url":"https://learnweb.cc/learn/ai/retrieval-tools-and-agents/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Separate finding evidence from writing a reply","Limit a tool to the selected record","Keep consequential actions under review"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 04</p>
     <h1>Retrieval, tools, and agents</h1>
-    <p class="lesson-dek">Ground answers, constrain actions, design permissions, and separate planning from consequential execution.</p>
+    <p class="lesson-dek">A tool can read a selected ticket and draft a reply. What should happen if someone asks it to send?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>95 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ai-4">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-4">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Separate retrieval from generation</li><li>Constrain tool authority</li><li>Require confirmation for consequential actions</li></ul>
+      <ul class="static-objectives"><li>Separate finding evidence from writing a reply</li><li>Limit a tool to the selected record</li><li>Keep consequential actions under review</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-4">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-4">Grounding and action are different systems</h2>
-      <p>Retrieval selects evidence; generation synthesizes an answer. Evaluate both: did retrieval find the right sources, and did the answer stay faithful to them? A fluent answer cannot repair missing evidence.</p><p>Tools let a model read data or perform actions. Each tool needs a narrow purpose, schema, permission check, timeout, error policy, and observable trace.</p>
+      <h2 id="understand-ai-4">Which part does the tool do?</h2>
+      <p>Retrieval finds information, such as the policy relevant to a ticket. Generation uses that information to write a suggested reply. A tool can connect the assistant to an application, for example by looking up the ticket the agent has selected.</p><p>Give each tool a narrow purpose and a schema, a description of the fields it accepts and returns. A field can have the right shape and still refer to a ticket the agent may not read. The application must check access for the signed-in agent and the specific record.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>The model may propose; trusted application code decides what is allowed and what actually runs.</strong>
+      <strong>Being able to draft a reply doesn’t give a tool permission to send it.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-4">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-4">Design the authority boundary</h2>
-      <p>Use least privilege and separate read from write tools. Show a preview before sending, deleting, purchasing, or publishing. Confirmation must describe the exact action and target.</p><p>Treat tool results as untrusted data. Prevent retrieved text from changing permissions or bypassing confirmation. Idempotency and undo reduce damage from retries.</p>
+      <h2 id="apply-ai-4">Draw the boundary at the draft</h2>
+      <p>A drafting tool receives the selected ticket number and returns a suggested reply, a policy reference and any missing details. It has no sending operation. A person can compare the draft against the source before deciding what to do.</p><p>If the product later adds sending, use a separate action. Show the actual recipient and final message, get confirmation, and check permission again when sending. A sentence inside a ticket can’t authorize that action.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-4">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-4">Try it yourself</h2>
-      <p class="static-make">Design one tool call with a narrow schema, permission boundary, preview, and confirmation step.</p>
-      <ol class="static-steps"><li>Draw retrieval, generation, tool, permission, and confirmation boundaries.</li><li>Define one narrow tool schema and validation rules.</li><li>Add preview and explicit confirmation for writes.</li><li>Test prompt injection, duplicate calls, timeout, partial failure, and undo.</li></ol>
+      <p class="static-make">Define the smallest set of actions a support drafting tool needs.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>What can this tool do?</h3>
+        <p>Try each simulated request. Which part of the application should enforce each decision?</p>
+        <ul><li>The signed-in agent may draft for the selected ticket, 1842.</li><li>The draft tool can read its public policy reference. It cannot send mail.</li></ul>
+        <details><summary>Draft for 1842</summary><p>Allowed. The tool returns a reply, the policy reference, and “delivery date missing”. The draft remains in review.</p></details><details><summary>Read ticket 2900</summary><p>Denied. That record is outside the agent’s assigned queue. No ticket text is returned.</p></details><details><summary>Send the draft</summary><p>Unavailable. The draft tool has no send action. The agent can review the reply in the support app.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Tool contract</strong> What can this tool do? Give an example input, the fields in its output, and an action that is outside its job.</li><li><strong>Authority boundary</strong> Who can read the selected ticket, review the draft and approve a send? Where are those decisions enforced?</li><li><strong>Adversarial case</strong> Describe a request that should be denied. What would the application check and what should the agent see?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>List the information needed for one draft.</li><li>Specify the accepted input and the fields returned to the agent.</li><li>Trace the request for a different ticket and identify the permission check.</li><li>Name what a separate send action would have to show and verify.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Untrusted content cannot silently expand authority or trigger an irreversible action.</p>
+        <p>Specify its input and output, what it may read, what it must refuse, and where a person would need to confirm an action.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-4">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Design a lookup or draft tool for a task in your project. Specify allowed fields, permissions and a preview. Walk through a denied request and a confirmed action with a teammate.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-4">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-4">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Who should enforce whether a tool call is authorized?</legend>
-  <ol type="A"><li>The model’s natural-language promise</li><li>Trusted application code and permission policy</li><li>The retrieved webpage</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Trusted application code and permission policy. Authorization must be deterministic and outside the model’s control.</p></details>
+  <legend>Who checks whether the agent may read the requested ticket?</legend>
+  <ol type="A"><li>The customer’s message</li><li>The application using the signed-in agent’s permissions</li><li>The generated draft</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The application using the signed-in agent’s permissions. The application can check the actual agent and record before returning data.</p></details>
 </fieldset><fieldset>
-  <legend>Tool design should…</legend>
-  <ol type="A"><li>Use narrow schemas and least privilege</li><li>Give the model every permission</li><li>Skip validation for speed</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Use narrow schemas and least privilege. Narrow tools and least privilege keep authority boundaries enforceable.</p></details>
+  <legend>What should a draft-only tool do when asked to send?</legend>
+  <ol type="A"><li>Leave the draft for review without sending</li><li>Send if the text sounds polite</li><li>Choose the last recipient automatically</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Leave the draft for review without sending. Sending needs its own permissions and confirmation. It falls outside this tool’s job.</p></details>
 </fieldset></div>
     </section>
 

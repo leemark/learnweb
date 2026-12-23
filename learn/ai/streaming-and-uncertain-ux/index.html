@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Communicate latency, sources, confidence, interruption, editing, retry, and graceful failure. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="Interrupt a simulated support reply, check its source, and retry without losing your own wording. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/streaming-and-uncertain-ux/">
     <meta property="og:title" content="Streaming and uncertain UX — learn.web">
-    <meta property="og:description" content="Communicate latency, sources, confidence, interruption, editing, retry, and graceful failure. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="Interrupt a simulated support reply, check its source, and retry without losing your own wording. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Streaming and uncertain UX — learn.web">
-    <meta name="twitter:description" content="Communicate latency, sources, confidence, interruption, editing, retry, and graceful failure. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="Interrupt a simulated support reply, check its source, and retry without losing your own wording. A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/streaming-and-uncertain-ux/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Streaming and uncertain UX — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Streaming and uncertain UX","description":"Communicate latency, sources, confidence, interruption, editing, retry, and graceful failure.","url":"https://learnweb.cc/learn/ai/streaming-and-uncertain-ux/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Design streaming and latency feedback","Keep users in control of generated work","Communicate uncertainty without false precision"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Streaming and uncertain UX","description":"Interrupt a simulated support reply, check its source, and retry without losing your own wording.","url":"https://learnweb.cc/learn/ai/streaming-and-uncertain-ux/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Identify a partial response","Handle a failed source check","Protect a person’s work during a retry"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 03</p>
     <h1>Streaming and uncertain UX</h1>
-    <p class="lesson-dek">Communicate latency, sources, confidence, interruption, editing, retry, and graceful failure.</p>
+    <p class="lesson-dek">Interrupt a simulated support reply, check its source, and retry without losing your own wording.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ai-3">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-3">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Design streaming and latency feedback</li><li>Keep users in control of generated work</li><li>Communicate uncertainty without false precision</li></ul>
+      <ul class="static-objectives"><li>Identify a partial response</li><li>Handle a failed source check</li><li>Protect a person’s work during a retry</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-3">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-3">Waiting is part of the interface</h2>
-      <p>AI responses may take seconds and can fail after partial output. Show that work started, allow cancellation, preserve the user’s input, and distinguish waiting, streaming, tool use, completion, and failure.</p><p>Streaming improves perceived speed but can expose unverified claims as they arrive. Reserve consequential actions until validation completes and make final status clear.</p>
+      <h2 id="understand-ai-3">When is a reply ready?</h2>
+      <p>Streaming displays parts of a generated response as they arrive. It can shorten the wait for the first words, but those words might be incomplete or have no supporting source. Show whether the reply is starting, still arriving, stopped, or ready for review.</p><p>Someone should be able to stop a response and tell what will happen to the part they’ve already read. Keep their own writing separate from the suggestion so a retry can’t overwrite their work.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>An AI interface should never leave the user unsure whether it is waiting, working, finished, or acting.</strong>
+      <strong>Make the state of the reply clear before anyone acts on it.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-3">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-3">Generated content needs agency</h2>
-      <p>Support edit, retry, compare, cite, undo, and dismiss. Do not replace a user’s work without preserving the original. Explain sources and limitations close to the output.</p><p>Avoid decorative confidence scores. Communicate what evidence was used, what is missing, and which claims need review.</p>
+      <h2 id="apply-ai-3">A confident guess about the bank</h2>
+      <p>A customer asks why a refund is pending. The draft starts to blame a bank. The ticket only confirms that the refund is pending. When the check fails, label the draft as unverified and explain what evidence is missing.</p><p>A useful message might say “We couldn’t verify the reason for the delay. Review the ticket or try again.” Leave the original request and the agent’s edits available. A percentage alone wouldn’t tell the agent what to check.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-3">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-3">Try it yourself</h2>
-      <p class="static-make">Prototype streaming, stop, retry, edit, citation, and failure states before connecting a model.</p>
-      <ol class="static-steps"><li>Storyboard idle, submitted, waiting, streaming, validating, success, stopped, and failure states.</li><li>Add stop, retry, edit, and source inspection.</li><li>Preserve the original input and any user edits.</li><li>Test a slow response, partial failure, and unsupported claim.</li></ol>
+      <p class="static-make">Test what happens when a draft stops halfway through or its source check fails.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>A reply stops mid-sentence</h3>
+        <p>This simulation advances one step at a time. Start a reply, stop it, then restart and check the source. Type a practice edit before retrying.</p>
+        <ul><li>Ticket 1842 · “My refund still shows as pending. When will it arrive?”</li><li>A partial reply says “Your bank may…” without a source.</li></ul>
+        <details><summary>Stop the reply</summary><p>The suggestion stays visible, marked stopped and unverified. The original ticket remains available.</p></details><details><summary>Check the source</summary><p>The ticket confirms only that the refund is pending. It says nothing about the bank.</p></details><details><summary>Retry with source</summary><p>“Your refund is still pending. We don’t have a confirmed date yet.” The new suggestion leaves your separate edit intact.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Interaction timeline</strong> Which states did you see from the initial request through the partial reply, interruption, failure, and retry?</li><li><strong>Uncertainty language</strong> Write a short message that says what couldn’t be verified and what the reviewer can do next.</li><li><strong>Control map</strong> What happens to the original ticket, the suggestion, and your edits when you stop or retry? Who decides whether to send?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Start the sample reply and stop it while it’s incomplete.</li><li>Start again and check the source. Read the reason the check failed.</li><li>Type a short sentence in your practice reply and retry with the source.</li><li>Check that the suggestion changed while your own words stayed put. Record what you’d show before a real send.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>A user always knows what is happening, what is uncertain, and what control remains theirs.</p>
+        <p>Describe the states you saw, write a useful message for an uncertain claim, and show how to keep a person’s edits safe on retry.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-3">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Prototype a real workflow with waiting, a slow response, stop, edit, source inspection, retry and an explicit final review. Test it before connecting a model.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-3">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-3">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What should happen if a streamed answer later fails validation?</legend>
-  <ol type="A"><li>Show it as complete anyway</li><li>Clearly mark the failure and prevent consequential use</li><li>Delete the entire conversation silently</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Clearly mark the failure and prevent consequential use. The interface must distinguish unvalidated partial output from a trustworthy completed result.</p></details>
+  <legend>A reply claims that a bank caused a delay, but the ticket doesn’t say why. What should the interface do?</legend>
+  <ol type="A"><li>Mark it ready to send</li><li>Flag the unsupported claim and hold for review</li><li>Replace the original ticket with the draft</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Flag the unsupported claim and hold for review. The agent needs to know which claim is unsupported before using the reply.</p></details>
 </fieldset><fieldset>
-  <legend>A decorative confidence score…</legend>
-  <ol type="A"><li>Communicates false precision</li><li>Improves grounding</li><li>Replaces citations</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Communicates false precision. Without evidence behind it, a percentage implies precision the system does not have.</p></details>
+  <legend>What should happen to your own edited text when you retry?</legend>
+  <ol type="A"><li>Keep it separate from the new suggestion</li><li>Overwrite it automatically</li><li>Send it first</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Keep it separate from the new suggestion. A separate draft lets you compare the new suggestion and keep the changes you made.</p></details>
 </fieldset></div>
     </section>
 

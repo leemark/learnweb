@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Practice cascade layers, nesting, style queries, anchor positioning, color spaces, and resilient fallbacks. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="description" content="Give a popover a clear border and attach it to its button where the browser supports CSS anchors. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/platform/css-as-an-interface-language/">
     <meta property="og:title" content="CSS as an interface language — learn.web">
-    <meta property="og:description" content="Practice cascade layers, nesting, style queries, anchor positioning, color spaces, and resilient fallbacks. A free, project-based lesson from the Modern Web Platform path.">
+    <meta property="og:description" content="Give a popover a clear border and attach it to its button where the browser supports CSS anchors. A free, project-based lesson from the Modern Web Platform path.">
     <meta property="og:image" content="https://learnweb.cc/og-platform.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CSS as an interface language — learn.web">
-    <meta name="twitter:description" content="Practice cascade layers, nesting, style queries, anchor positioning, color spaces, and resilient fallbacks. A free, project-based lesson from the Modern Web Platform path.">
+    <meta name="twitter:description" content="Give a popover a clear border and attach it to its button where the browser supports CSS anchors. A free, project-based lesson from the Modern Web Platform path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-platform.png">
     <link rel="canonical" href="https://learnweb.cc/learn/platform/css-as-an-interface-language/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #d9ff43; }</style>
     <title>CSS as an interface language — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"CSS as an interface language","description":"Practice cascade layers, nesting, style queries, anchor positioning, color spaces, and resilient fallbacks.","url":"https://learnweb.cc/learn/platform/css-as-an-interface-language/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Layer new CSS behind a working baseline","Use anchor positioning for relational layout","Respect user motion preferences"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"CSS as an interface language","description":"Give a popover a clear border and attach it to its button where the browser supports CSS anchors.","url":"https://learnweb.cc/learn/platform/css-as-an-interface-language/","image":"https://learnweb.cc/og-platform.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Style the basic popover first","Position a tip relative to its button","Respect reduced motion"],"isPartOf":{"@type":"Course","name":"Modern Web Platform","url":"https://learnweb.cc/learn/platform/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">HTML / CSS / JavaScript / 03</p>
     <h1>CSS as an interface language</h1>
-    <p class="lesson-dek">Practice cascade layers, nesting, style queries, anchor positioning, color spaces, and resilient fallbacks.</p>
+    <p class="lesson-dek">Give a popover a clear border and attach it to its button where the browser supports CSS anchors.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>95 min</dd></div>
@@ -61,34 +61,32 @@
     <section class="static-section" aria-labelledby="objectives-platform-3">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-platform-3">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Layer new CSS behind a working baseline</li><li>Use anchor positioning for relational layout</li><li>Respect user motion preferences</li></ul>
+      <ul class="static-objectives"><li>Style the basic popover first</li><li>Position a tip relative to its button</li><li>Respect reduced motion</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-platform-3">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-platform-3">Modern CSS is a capability ladder</h2>
-      <p>New CSS does not require an all-or-nothing browser target. Write the dependable layout first, then add a sharper behavior inside @supports. Browsers that understand the feature get the enhancement; the rest ignore it without breaking the task.</p><p>Anchor positioning is a good example. A popover can have a normal fixed or absolute fallback, then position itself relative to its trigger when anchor-name and position-area are supported. The relationship lives in CSS instead of JavaScript coordinates.</p>
+      <h2 id="understand-platform-3">What happens if a rule is ignored?</h2>
+      <p>The button opens a native popover named tip. The .tip rule gives it a border and padding. That’s the starting point. A browser that supports popovers but ignores the positioning rules can still show the text.</p><p>A feature query called @supports checks whether the browser recognizes a CSS declaration. Here the button’s anchor-name matches the tip’s position-anchor. In a supporting browser, position-area: block-end asks for space just below the button in this layout.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Progressive enhancement turns browser diversity from a blocker into a design constraint.</strong>
+      <strong>Make the basic version readable before adding placement and motion.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-platform-3">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-platform-3">Motion should explain change</h2>
-      <p>View transitions and scroll-driven animations can communicate continuity, hierarchy, and progress. They become noise when they animate everything or delay control. Define the information the motion carries before choosing an effect.</p><p>Use prefers-reduced-motion to remove nonessential movement, not merely shorten it. Verify that content order, focus, and task completion make sense with all animation disabled.</p>
+      <h2 id="apply-platform-3">Test one layer at a time</h2>
+      <p>First change the border. Next try block-start in place of block-end on the .tip rule inside @supports. In a browser with anchor positioning, the popover should move above the button. If the browser uses the fallback, it may stay centered.</p><p>The animation is inside a prefers-reduced-motion: no-preference query. That makes the effect optional. With reduced motion turned on, check that the tip still opens and its text still makes sense.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>.trigger { anchor-name: --tip; }
-.tip { position: absolute; }
-@supports (position-area: block-start) {
-  .tip {
-    position-anchor: --tip;
-    position-area: block-start;
-  }
+        <pre tabindex="0" role="region" aria-label="Working example"><code>.tip {
+  padding: 1rem;
+  border: 3px solid #065b55;
+  border-radius: .75rem;
+  max-inline-size: min(16rem, 75vw);
 }</code></pre>
       </div>
     </section>
@@ -96,26 +94,46 @@
     <section class="static-section" aria-labelledby="make-platform-3">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-platform-3">Try it yourself</h2>
-      <p class="static-make">Anchor a callout, animate one reveal, and add a deliberate fallback.</p>
-      <ol class="static-steps"><li>Choose one tooltip or callout with brittle JavaScript coordinates.</li><li>Create a simple non-anchored fallback.</li><li>Enhance it with anchor positioning and a position fallback.</li><li>Disable the feature and reduced-motion animations to verify the task.</li></ol>
+      <p class="static-make">Style a popover so you can still find and read it when optional CSS is unavailable.</p>
+      <div class="static-practice">
+        <h3>First edit in CSS</h3>
+        <p>Replace the first .tip rule with the example. Leave @supports alone for now.</p>
+        <p>Run preview and choose Inspect the new CSS. Look for the rounded green border.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;main&gt;
+  &lt;button class=&quot;trigger&quot; popovertarget=&quot;tip&quot;&gt;Inspect the new CSS&lt;/button&gt;
+  &lt;aside class=&quot;tip&quot; id=&quot;tip&quot; popover&gt;Anchored when supported; centered top-layer fallback otherwise.&lt;/aside&gt;
+  &lt;p&gt;Keep this task usable with the enhancement removed.&lt;/p&gt;
+&lt;/main&gt;</code></pre><h4>CSS</h4><pre><code>body { min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 system-ui; margin: 0; }
+.trigger { anchor-name: --trigger; padding: 1rem; }
+.tip { padding: 1rem; border: 2px solid #7a38ff; }
+@supports (position-area: block-end) {
+  .tip { position-anchor: --trigger; position-area: block-end; margin: .5rem 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tip:popover-open { animation: reveal .25s ease-out; }
+  @keyframes reveal { from { opacity: 0; translate: 0 -.5rem; } }
+}</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Try the original popover and close it with Escape.</li><li>Replace the base .tip rule. Check the border and line breaks.</li><li>Change only the placement inside @supports to block-start. Compare with the entire @supports block removed.</li><li>Restore the block and try the popover with reduced motion enabled.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The core task still works in a browser that ignores every enhancement.</p>
+        <p>The callout opens, its border is easy to see, and the text is readable with or without anchor positioning or animation.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-platform-3">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Add a fallback placement for a trigger near the edge of a page. Test it at 200% zoom and on a phone, with motion both enabled and reduced.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-platform-3">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-platform-3">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What belongs inside @supports?</legend>
-  <ol type="A"><li>The only version of essential content</li><li>An enhancement whose fallback already works</li><li>All design tokens</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: An enhancement whose fallback already works. Feature queries are ideal for enhancements layered over a complete baseline.</p></details>
+  <legend>Where should an optional anchor-positioning enhancement live?</legend>
+  <ol type="A"><li>As the only version of the callout</li><li>Inside @supports over a working fallback</li><li>Inside every selector on the page</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Inside @supports over a working fallback. A feature query lets supporting browsers receive the enhancement while other browsers keep the baseline.</p></details>
 </fieldset><fieldset>
-  <legend>In a browser without position-area support, what happens?</legend>
-  <ol type="A"><li>The rule is ignored and the fallback stays</li><li>The page fails to load</li><li>The browser downloads a polyfill</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: The rule is ignored and the fallback stays. Unsupported declarations are ignored, which is exactly what makes progressive enhancement work.</p></details>
+  <legend>How can you keep the tip available when someone prefers less motion?</legend>
+  <ol type="A"><li>Limit the animation to no-preference</li><li>Hide the trigger</li><li>Prevent the tip from opening</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Limit the animation to no-preference. The animation is optional. The popover and the information it contains should remain available.</p></details>
 </fieldset></div>
     </section>
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Build tokens, components, content rules, states, and escape hatches that support coherent work. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="description" content="A success banner can disappear. Should an error banner do the same? Write rules someone else can use. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ux/design-systems-with-judgment/">
     <meta property="og:title" content="Design systems with judgment — learn.web">
-    <meta property="og:description" content="Build tokens, components, content rules, states, and escape hatches that support coherent work. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta property="og:description" content="A success banner can disappear. Should an error banner do the same? Write rules someone else can use. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta property="og:image" content="https://learnweb.cc/og-ux.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Design systems with judgment — learn.web">
-    <meta name="twitter:description" content="Build tokens, components, content rules, states, and escape hatches that support coherent work. A free, project-based lesson from the UX &amp; Product Design path.">
+    <meta name="twitter:description" content="A success banner can disappear. Should an error banner do the same? Write rules someone else can use. A free, project-based lesson from the UX &amp; Product Design path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ux.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ux/design-systems-with-judgment/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff5c39; }</style>
     <title>Design systems with judgment — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Design systems with judgment","description":"Build tokens, components, content rules, states, and escape hatches that support coherent work.","url":"https://learnweb.cc/learn/ux/design-systems-with-judgment/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Distinguish tokens, components, and patterns","Document behavior and content rules","Design exceptions deliberately"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Design systems with judgment","description":"A success banner can disappear. Should an error banner do the same? Write rules someone else can use.","url":"https://learnweb.cc/learn/ux/design-systems-with-judgment/","image":"https://learnweb.cc/og-ux.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT75M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Recognize a reusable design token","Describe a component’s content and behavior","Choose a different pattern when needed"],"isPartOf":{"@type":"Course","name":"UX & Product Design","url":"https://learnweb.cc/learn/ux/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Research / Structure / Validation / 05</p>
     <h1>Design systems with judgment</h1>
-    <p class="lesson-dek">Build tokens, components, content rules, states, and escape hatches that support coherent work.</p>
+    <p class="lesson-dek">A success banner can disappear. Should an error banner do the same? Write rules someone else can use.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>75 min</dd></div>
@@ -61,37 +61,46 @@
     <section class="static-section" aria-labelledby="objectives-ux-5">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ux-5">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Distinguish tokens, components, and patterns</li><li>Document behavior and content rules</li><li>Design exceptions deliberately</li></ul>
+      <ul class="static-objectives"><li>Recognize a reusable design token</li><li>Describe a component’s content and behavior</li><li>Choose a different pattern when needed</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ux-5">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ux-5">A system is shared reasoning</h2>
-      <p>A component library stores reusable interface pieces. A design system also stores principles, tokens, content guidance, accessibility behavior, contribution rules, and decisions. Its value is faster coherent judgment, not identical screens.</p><p>Tokens give names to repeated choices such as color, spacing, type, and motion. Components combine those choices with structure and states. Patterns explain how components work together to solve recurring tasks.</p>
+      <h2 id="understand-ux-5">What should every notice share?</h2>
+      <p>A component is a reusable piece of the interface. A notice might have a title, a short message, and an optional action. A pattern describes how to use those pieces together. A design system documents the decisions so another person can make a consistent choice.</p><p>A token gives a shared value a name. For example, space-4 could mean 1rem of padding. Reusing that name gives notices the same spacing even if the value changes later. A token for color can help too, as long as the text still explains the status.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>A design system succeeds when it improves decisions, not when it maximizes reuse.</strong>
+      <strong>A screenshot shows one moment. A useful component guide also explains what happens next.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ux-5">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ux-5">Document the invisible parts</h2>
-      <p>Show anatomy, required and optional content, states, responsive behavior, keyboard interaction, accessible names, and examples of misuse. A screenshot documents appearance but not behavior.</p><p>Create an escape hatch for valid exceptions and a path for improvements to return to the system. Teams bypass systems that cannot represent real needs.</p>
+      <h2 id="apply-ux-5">When should the message stay?</h2>
+      <p>A short success notice might let someone dismiss it. A failed payment needs a clear recovery step, so keep the error available until they can act on it. If a notice includes a close button, name it and make it keyboard accessible.</p><p>Some messages don’t fit a banner. For a long policy update, put a brief summary and a link in the notice. Give the full document its own page so someone can take time to read it.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ux-5">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ux-5">Try it yourself</h2>
-      <p class="static-make">Document one component’s anatomy, content rules, states, tokens, and escape hatch.</p>
-      <ol class="static-steps"><li>Select one repeated component.</li><li>Document anatomy, tokens, content rules, states, and keyboard behavior.</li><li>Add one misuse example and one valid exception.</li><li>Ask another maker to use the documentation without your help.</li></ol>
+      <p class="static-make">Describe how one notice should work in success, error, and unusually long messages.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>One banner, three situations</h3>
+        <p>Compare the messages. Which one would you keep on screen until the problem is fixed?</p>
+        <ul><li>A scheduling app uses a title, body, and optional action.</li><li>The shared padding value space-4 is 1rem.</li></ul>
+        <details><summary>Booking confirmed</summary><p>“Room reserved. Room 4 on Tuesday at 10 a.m.” A Dismiss button closes the notice.</p></details><details><summary>Booking failed</summary><p>“Room unavailable. Choose another time.” The notice disappears after two seconds, taking the only recovery link with it.</p></details><details><summary>Policy changed</summary><p>The notice holds a 900-word policy. On a phone the booking form is several screens below it.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Component contract</strong> What job does this component do? Which words and controls must be present, and which are optional?</li><li><strong>States and tokens</strong> Which spacing or color choices can be shared? Describe the error and how someone uses its action with a keyboard.</li><li><strong>Escape hatch</strong> When would this component get in the way? Name a better place or pattern for that content.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>List the parts the notices share.</li><li>Choose which parts are required and which can be omitted.</li><li>Describe what should happen to the error and its action over time.</li><li>Choose where the long policy belongs and what the notice should say instead.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Another maker can use it correctly without copying a screenshot.</p>
+        <p>Name the required parts, the behavior for each state, and an example that needs a different component.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ux-5">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Document a component you already use. Include a small-screen example, keyboard behavior, tokens, content limits, and one exception. Ask another person to apply your rules.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ux-5">
@@ -100,11 +109,11 @@
       <div class="static-quiz"><fieldset>
   <legend>Which item is a design token?</legend>
   <ol type="A"><li>A checkout flow</li><li>The named spacing value space-4</li><li>A modal dialog component</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: The named spacing value space-4. A token names a reusable design decision; components and patterns consume tokens.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The named spacing value space-4. A token names a reusable design decision. Components and patterns consume tokens.</p></details>
 </fieldset><fieldset>
-  <legend>What is an escape hatch for?</legend>
-  <ol type="A"><li>Allowing a sanctioned exception when the component cannot represent the need</li><li>Letting anyone write any CSS</li><li>Hiding documentation</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Allowing a sanctioned exception when the component cannot represent the need. Escape hatches keep the system honest by representing valid exceptions explicitly.</p></details>
+  <legend>A policy is too long to read inside the notice. What would you document?</legend>
+  <ol type="A"><li>When to link from a summary to a full page</li><li>How to make the entire policy fit in 8px type</li><li>How to hide the policy from phone users</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: When to link from a summary to a full page. An explicit exception helps other designers choose a pattern that fits the task.</p></details>
 </fieldset></div>
     </section>
 

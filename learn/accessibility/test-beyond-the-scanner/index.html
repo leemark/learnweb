@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Combine axe-style automation, keyboard checks, screen readers, browser zoom, and user testing. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="A checkout page passes one scan. Can someone using a keyboard actually place an order? A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/test-beyond-the-scanner/">
     <meta property="og:title" content="Test beyond the scanner — learn.web">
-    <meta property="og:description" content="Combine axe-style automation, keyboard checks, screen readers, browser zoom, and user testing. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="A checkout page passes one scan. Can someone using a keyboard actually place an order? A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Test beyond the scanner — learn.web">
-    <meta name="twitter:description" content="Combine axe-style automation, keyboard checks, screen readers, browser zoom, and user testing. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="A checkout page passes one scan. Can someone using a keyboard actually place an order? A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/test-beyond-the-scanner/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>Test beyond the scanner — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Test beyond the scanner","description":"Combine axe-style automation, keyboard checks, screen readers, browser zoom, and user testing.","url":"https://learnweb.cc/learn/accessibility/test-beyond-the-scanner/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Combine automated and manual testing","Prioritize barriers by user impact","Write reproducible accessibility findings"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Test beyond the scanner","description":"A checkout page passes one scan. Can someone using a keyboard actually place an order?","url":"https://learnweb.cc/learn/accessibility/test-beyond-the-scanner/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT95M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Identify what an automated check can verify","Reproduce a task someone can’t finish","Rank findings by their impact"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 06</p>
     <h1>Test beyond the scanner</h1>
-    <p class="lesson-dek">Combine axe-style automation, keyboard checks, screen readers, browser zoom, and user testing.</p>
+    <p class="lesson-dek">A checkout page passes one scan. Can someone using a keyboard actually place an order?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>95 min</dd></div>
@@ -61,37 +61,46 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-6">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-6">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Combine automated and manual testing</li><li>Prioritize barriers by user impact</li><li>Write reproducible accessibility findings</li></ul>
+      <ul class="static-objectives"><li>Identify what an automated check can verify</li><li>Reproduce a task someone can’t finish</li><li>Rank findings by their impact</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-6">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-6">Automation is a fast first pass</h2>
-      <p>Automated tools are excellent at deterministic checks such as missing names, invalid relationships, and some contrast failures. They cannot decide whether alternative text is useful, focus order makes sense, or a workflow is understandable.</p><p>A credible audit records scope, browser, assistive technology, viewport, tasks, and known limits. Retest fixes instead of treating the report as the end.</p>
+      <h2 id="understand-accessibility-6">What did the scan miss?</h2>
+      <p>A scanner can flag an input with no accessible name and detect some contrast failures. It can’t tell you whether the text alternative for a chart conveys its message or whether someone can reasonably finish a purchase.</p><p>Choose one task and follow it with a keyboard. Repeat with a screen reader and check reflow under zoom. Read the labels, instructions, and errors in context. Record which methods you actually tried so the next person knows what’s still unknown.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>A scanner reports code patterns; an accessibility test evaluates whether people can complete tasks.</strong>
+      <strong>A useful finding lets another person reproduce the barrier and verify the repair.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-6">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-6">Write findings people can reproduce</h2>
-      <p>Include the barrier, affected users, steps, actual result, expected result, standard reference, severity, and a focused recommendation. Separate confirmed failures from risks that need more testing.</p><p>Prioritize blockers in core tasks, then widespread and severe barriers. Cosmetic rule violations with little impact should not outrank an unlabeled payment control.</p>
+      <h2 id="apply-accessibility-6">Write a finding someone can retest</h2>
+      <p>“Keyboard problem” gives the developer little to go on. Try “At checkout, Tab moves from Delivery straight to Help. Place order never receives focus, so I can’t finish without a pointer.” Add the browser and steps you used.</p><p>A clickable div can look like a button while keyboard users can’t reach it. Try a native submit button. Retest with Tab, then Enter and Space. Verify the order is submitted only once using a test checkout.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-6">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-6">Try it yourself</h2>
-      <p class="static-make">Create an audit report with automated results and four manual test passes.</p>
-      <ol class="static-steps"><li>Define three representative tasks and the test environment.</li><li>Run automation, keyboard, zoom, and one screen-reader pass.</li><li>Write each confirmed finding with reproduction and impact.</li><li>Fix the highest-severity issue and retest the original task.</li></ol>
+      <p class="static-make">Read three checkout test reports. Decide what needs fixing before the next release.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Can the order be placed?</h3>
+        <p>Read all three reports. Which result would make you stop a release, and which needs a closer look?</p>
+        <ul><li>The team tested checkout with a fictional order.</li><li>Screen reader testing is still scheduled.</li></ul>
+        <details><summary>Scanner report</summary><p>A discount-code field has no accessible name. The scanner also flags possible low contrast on a patterned background.</p></details><details><summary>Keyboard report</summary><p>Tab goes from Delivery to Help. Place order is skipped in both directions. The tester can’t complete checkout.</p></details><details><summary>Zoom and content</summary><p>At 400% zoom the delivery options wrap and remain readable. The error “Check field” doesn’t say which field needs attention.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Test coverage</strong> What did the scanner, keyboard, zoom, and content reviews cover? Which checks are still missing?</li><li><strong>Issue register</strong> Which barrier is confirmed? Name a warning that needs human judgment and a remaining risk.</li><li><strong>Release decision</strong> Would you release this version? Explain the impact, who could fix it, and how you would verify the change.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>List the checks that were actually performed.</li><li>Separate confirmed barriers from warnings and missing coverage.</li><li>Choose the most serious task failure and give steps to reproduce it.</li><li>Suggest a repair, who should own it, and how to verify it before release.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The report separates confirmed barriers, tool warnings, false positives, and untested risk.</p>
+        <p>Distinguish a confirmed barrier from a warning and an untested risk. Give a reproducible fix and a way to check it.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-6">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Run an automated scan plus keyboard, screen reader, zoom and content checks on your own project. Include reproduction steps, expected and actual outcomes, affected users and any relevant WCAG criterion. Mark warnings and untested areas separately.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-6">
@@ -99,10 +108,10 @@
       <h2 id="check-accessibility-6">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
   <legend>Which problem is an automated scanner least able to judge?</legend>
-  <ol type="A"><li>A form control has no programmatic label</li><li>Alternative text accurately communicates the image’s purpose</li><li>An ID is duplicated</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Alternative text accurately communicates the image’s purpose. The usefulness of alternative text depends on content and context, which requires human judgment.</p></details>
+  <ol type="A"><li>A form control has no programmatic label</li><li>Alternative text accurately communicates the image's purpose</li><li>An ID is duplicated</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Alternative text accurately communicates the image's purpose. The usefulness of alternative text depends on content and context, which requires human judgment.</p></details>
 </fieldset><fieldset>
-  <legend>A reproducible finding includes…</legend>
+  <legend>A reproducible finding includes</legend>
   <ol type="A"><li>Steps to reproduce and the impact on users</li><li>Only a screenshot</li><li>Only the automated tool name</li></ol>
   <details><summary>Reveal answer</summary><p>The correct answer is A: Steps to reproduce and the impact on users. Reproduction and impact let others verify severity and prioritization.</p></details>
 </fieldset></div>

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Choose work where ambiguity is useful, review is possible, and the model improves an existing outcome. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="Support staff spend time reading, drafting, and approving refunds. Which step would benefit from AI assistance? A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/find-the-right-product-seam/">
     <meta property="og:title" content="Find the right product seam — learn.web">
-    <meta property="og:description" content="Choose work where ambiguity is useful, review is possible, and the model improves an existing outcome. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="Support staff spend time reading, drafting, and approving refunds. Which step would benefit from AI assistance? A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Find the right product seam — learn.web">
-    <meta name="twitter:description" content="Choose work where ambiguity is useful, review is possible, and the model improves an existing outcome. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="Support staff spend time reading, drafting, and approving refunds. Which step would benefit from AI assistance? A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/find-the-right-product-seam/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Find the right product seam — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Find the right product seam","description":"Choose work where ambiguity is useful, review is possible, and the model improves an existing outcome.","url":"https://learnweb.cc/learn/ai/find-the-right-product-seam/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT60M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Identify tasks that tolerate uncertainty","Define human review and failure cost","Reject weak AI use cases"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Find the right product seam","description":"Support staff spend time reading, drafting, and approving refunds. Which step would benefit from AI assistance?","url":"https://learnweb.cc/learn/ai/find-the-right-product-seam/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT60M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Find one task worth assisting","Identify a mistake a reviewer could miss","Choose a measure of improvement"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 01</p>
     <h1>Find the right product seam</h1>
-    <p class="lesson-dek">Choose work where ambiguity is useful, review is possible, and the model improves an existing outcome.</p>
+    <p class="lesson-dek">Support staff spend time reading, drafting, and approving refunds. Which step would benefit from AI assistance?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>60 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ai-1">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-1">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Identify tasks that tolerate uncertainty</li><li>Define human review and failure cost</li><li>Reject weak AI use cases</li></ul>
+      <ul class="static-objectives"><li>Find one task worth assisting</li><li>Identify a mistake a reviewer could miss</li><li>Choose a measure of improvement</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-1">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-1">Start with the workflow, not the model</h2>
-      <p>AI is useful where interpretation, generation, classification, or transformation creates value and a person or system can evaluate the result. It is weaker where exactness is mandatory and errors are hard to detect.</p><p>Map the existing workflow, frequency, pain, available context, review point, and cost of failure. Compare the AI concept against a simpler search, rule, template, or interface improvement.</p>
+      <h2 id="understand-ai-1">Where would help make a difference?</h2>
+      <p>Follow the task one step at a time. A support agent reads a long conversation, checks the policy, writes a reply, and sometimes authorizes a refund. Each step has a different cost if the answer is wrong.</p><p>The useful place to add assistance is sometimes called a product seam. Try describing it as an action. “Draft a reply with links to the policy for the agent to check” tells you who will review it and when.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Use AI where uncertainty is tolerable and review is possible—not where the word AI makes a roadmap sound modern.</strong>
+      <strong>Choose a task where the benefit is measurable and a mistake can be caught before it matters.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-1">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-1">Write a value and risk contract</h2>
-      <p>Define the user outcome, baseline, success measure, unacceptable failure, escalation path, and authority boundary. The model should not quietly gain more power than the user intended.</p><p>Prototype the workflow with human-generated outputs before integrating a model. If the interaction is not useful with good outputs, better model quality will not rescue it.</p>
+      <h2 id="apply-ai-1">What might a reviewer miss?</h2>
+      <p>A summary could save reading time, yet omit a customer’s request for a replacement. A polished draft might promise a refund the policy doesn’t allow. Put the original request and the relevant evidence beside the suggestion so a reviewer can check them.</p><p>Compare a few tasks completed with and without assistance. Measure review time, corrections and missed conditions. If checking a draft takes longer than writing one, the team has a reason to reconsider.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-1">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-1">Try it yourself</h2>
-      <p class="static-make">Evaluate three candidate AI features and reject at least one.</p>
-      <ol class="static-steps"><li>List three candidate AI features in an existing workflow.</li><li>Score value, uncertainty tolerance, reviewability, and failure cost.</li><li>Compare the strongest idea with a non-AI alternative.</li><li>Prototype the workflow and reject at least one candidate explicitly.</li></ol>
+      <p class="static-make">Compare three ways to help a support agent and rule out at least one.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Where could an assistant help?</h3>
+        <p>Compare three proposals for the same ticket. Decide which one you’d try first and which you’d reject.</p>
+        <ul><li>The customer wants a replacement for a broken lamp.</li><li>An agent currently checks the ticket and policy before replying.</li></ul>
+        <details><summary>Summarize the ticket</summary><p>The summary reads “Lamp arrived broken.” It omits the requested replacement. The agent can compare the summary with the original.</p></details><details><summary>Draft a reply</summary><p>A draft asks for the missing order date and links to the relevant policy. The agent can edit or discard it before sending.</p></details><details><summary>Approve automatically</summary><p>The system issues a refund without review. The customer still has no replacement, and an agent has to resolve the mistaken payment.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Candidate seams</strong> Where could assistance fit? Compare three moments in this support task or your own workflow.</li><li><strong>Reject one</strong> Which idea would you reject first? Explain how a mistake might be missed or hard to reverse.</li><li><strong>Selected outcome</strong> Which idea would you try? Describe the review step and how you’d compare it with the current process.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>List what the support agent does today.</li><li>For each proposal, name a likely error and who could catch it.</li><li>Rule out one proposal and explain why.</li><li>Choose one small test and a result worth measuring.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>The selected use case tolerates uncertainty, supports review, and improves a measurable outcome.</p>
+        <p>Show where a person can catch an error, what a missed error would cost, and how you would measure the benefit.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-1">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Observe one real workflow. Record the current time, error rate, and review process. Prototype the smallest helpful step and set a condition for abandoning it.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-1">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-1">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which task is the strongest AI candidate?</legend>
-  <ol type="A"><li>Calculating an exact tax total with no verification</li><li>Drafting a support reply that an agent reviews before sending</li><li>Silently approving medical treatment</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Drafting a support reply that an agent reviews before sending. Drafting supports judgment while preserving human review before a consequential action.</p></details>
+  <legend>Which support task has a clear review step before the customer is affected?</legend>
+  <ol type="A"><li>Automatically approve a refund</li><li>Draft a reply for an agent to check</li><li>Send every suggested reply immediately</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Draft a reply for an agent to check. A draft leaves room to compare, edit or discard it before anything reaches the customer.</p></details>
 </fieldset><fieldset>
-  <legend>Which AI failure is hardest for a user to detect?</legend>
-  <ol type="A"><li>A fluent but wrong answer in an expert domain</li><li>A blank screen</li><li>An obvious grammar error</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: A fluent but wrong answer in an expert domain. Plausible errors in expert domains are exactly why review and grounding matter.</p></details>
+  <legend>How could a faster summary make support worse?</legend>
+  <ol type="A"><li>It omits the customer’s request and the agent misses it</li><li>It takes less time to read</li><li>It links to the original conversation</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: It omits the customer’s request and the agent misses it. A shorter summary may leave out an important condition. Check task outcomes as well as time saved.</p></details>
 </fieldset></div>
     </section>
 

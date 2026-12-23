@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Understand disability, assistive technology, situational constraints, and the limits of conformance. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="Try moving a file to Thursday without dragging. Can everyone finish the same task? A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/people-before-criteria/">
     <meta property="og:title" content="People before criteria — learn.web">
-    <meta property="og:description" content="Understand disability, assistive technology, situational constraints, and the limits of conformance. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="Try moving a file to Thursday without dragging. Can everyone finish the same task? A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="People before criteria — learn.web">
-    <meta name="twitter:description" content="Understand disability, assistive technology, situational constraints, and the limits of conformance. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="Try moving a file to Thursday without dragging. Can everyone finish the same task? A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/people-before-criteria/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>People before criteria — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"People before criteria","description":"Understand disability, assistive technology, situational constraints, and the limits of conformance.","url":"https://learnweb.cc/learn/accessibility/people-before-criteria/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT55M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Describe disability as an interaction with barriers","Distinguish conformance from lived usability","Include disabled people in evaluation"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"People before criteria","description":"Try moving a file to Thursday without dragging. Can everyone finish the same task?","url":"https://learnweb.cc/learn/accessibility/people-before-criteria/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT55M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Describe a barrier in a specific task","Offer a simple alternative to dragging","Identify what a checklist can’t tell you"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 01</p>
     <h1>People before criteria</h1>
-    <p class="lesson-dek">Understand disability, assistive technology, situational constraints, and the limits of conformance.</p>
+    <p class="lesson-dek">Try moving a file to Thursday without dragging. Can everyone finish the same task?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>55 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-1">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-1">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Describe disability as an interaction with barriers</li><li>Distinguish conformance from lived usability</li><li>Include disabled people in evaluation</li></ul>
+      <ul class="static-objectives"><li>Describe a barrier in a specific task</li><li>Offer a simple alternative to dragging</li><li>Identify what a checklist can’t tell you</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-1">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-1">Accessibility is a quality of the interaction</h2>
-      <p>A person is not the edge case. Barriers emerge when a product assumes one way of seeing, hearing, moving, understanding, or communicating. The same barrier may affect permanent disability, a temporary injury, or someone using a phone in glare.</p><p>WCAG gives testable requirements and a shared baseline. Conformance is valuable, but it cannot guarantee that every person can use a product. Automated tools find only a subset of problems; human testing supplies context and strategies.</p>
+      <h2 id="understand-accessibility-1">What makes this file hard to move?</h2>
+      <p>A calendar asks you to drag a file from Monday to Thursday. That takes precise movement while holding a pointer down. Someone using a keyboard, a switch, or a phone on a bumpy bus may need another way to move it.</p><p>The Web Content Accessibility Guidelines (WCAG) give teams testable requirements. They cover things like keyboard operation and alternatives to dragging. A passing check alone can’t tell you whether someone can find the right control or tell which day now has the file.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Design for human variation from the beginning; do not bolt accessibility onto finished screens.</strong>
+      <strong>Describe the task, the barrier in the interface, and the result someone needs.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-1">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-1">Use standards and lived evidence together</h2>
-      <p>Organize checks around perceivable, operable, understandable, and robust. Then test real tasks with keyboard, screen readers, zoom, voice input, and people whose access needs differ from yours.</p><p>Describe barriers precisely: the control has no accessible name; focus moves behind the dialog; the error is conveyed by color only. Precision makes repair possible.</p>
+      <h2 id="apply-accessibility-1">Offer the same result another way</h2>
+      <p>Give each file a Move to day control with a list of days and a Move button. A person can tap each control without holding and dragging. With native controls they can also move through the choices with a keyboard.</p><p>After the move, show the file under Thursday and confirm it in text. If you’re using a live region to announce the change, verify the message with a screen reader. Ask someone who uses that input method how the task worked for them.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-1">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-1">Try it yourself</h2>
-      <p class="static-make">Interview or learn from one person whose access needs differ from yours.</p>
-      <ol class="static-steps"><li>Choose one important task.</li><li>List the sensory, motor, cognitive, and situational assumptions it makes.</li><li>Test the task with two different access methods.</li><li>Document barriers as observable cause and impact.</li></ol>
+      <p class="static-make">Find a way to move an item without dragging it.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Move the meeting agenda</h3>
+        <p>Compare these three versions. Which one lets someone choose a day and check the result?</p>
+        <ul><li>Move agenda.pdf from Monday to Thursday.</li><li>The person can tap a button but can’t hold it down while moving.</li></ul>
+        <details><summary>Drag only</summary><p>The file moves while held. Releasing it early drops it back on Monday.</p></details><details><summary>Choose a day</summary><p>The person picks Thursday and activates Move. The file leaves Monday. There’s no confirmation and Thursday is off screen.</p></details><details><summary>Confirm the move</summary><p>“Moved agenda.pdf to Thursday.” The file appears under Thursday and the status is available to a screen reader.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Perspective and context</strong> Who is trying to finish the task and under what conditions? Name the practice case or a source from your own work.</li><li><strong>Barrier and strategy</strong> Where did the interaction break down? Which control or strategy made the task easier?</li><li><strong>Design implication</strong> What would you change, and what would you ask someone who uses this method to try?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Name the task and the action the first version assumes someone can do.</li><li>Compare the two alternatives to dragging.</li><li>Explain what confirms the move and what remains untested.</li><li>Write one question for someone who uses the alternative.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Your notes describe barriers and strategies without reducing the person to a persona stereotype.</p>
+        <p>Describe who faces a barrier, how the alternative works, and what you’d still want to check with someone who uses it.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-1">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Learn from a first-person account or invite someone with different access needs to try a task with their usual tools. Ask permission before recording. Compare the experience with your WCAG checks.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-1">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-accessibility-1">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>What does WCAG conformance guarantee?</legend>
-  <ol type="A"><li>Perfect usability for every disabled person</li><li>Meeting a defined set of testable accessibility requirements</li><li>Passing every automated scanner</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Meeting a defined set of testable accessibility requirements. Conformance is a valuable baseline, but human needs and usability extend beyond any checklist.</p></details>
+  <legend>What does meeting a set of WCAG criteria establish?</legend>
+  <ol type="A"><li>Every person finds the task easy</li><li>The page meets those testable requirements</li><li>Every automated scan will be clean</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The page meets those testable requirements. Criteria address specific barriers. Observing people use the interface can reveal other difficulties.</p></details>
 </fieldset><fieldset>
-  <legend>Which situation is an example of a situational barrier?</legend>
-  <ol type="A"><li>Using a phone in bright sunlight</li><li>Being unable to speak</li><li>Living without internet</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Using a phone in bright sunlight. Barriers are interactions between people and conditions; glare on a phone is a classic situational case.</p></details>
+  <legend>Which alternative helps someone who can tap but can’t drag?</legend>
+  <ol type="A"><li>A list of destinations and a Move button</li><li>A brighter outline around the file</li><li>A longer animation after dragging</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: A list of destinations and a Move button. Choosing a destination and activating a button avoids the need to hold the pointer down while moving.</p></details>
 </fieldset></div>
     </section>
 

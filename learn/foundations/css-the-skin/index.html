@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Control layout, color, and typography with the cascade, the box model, and flexbox. A free, project-based lesson from the Web Foundations path.">
+    <meta name="description" content="Give your profile links room to breathe, then see how they fit when the page gets narrow. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/css-the-skin/">
     <meta property="og:title" content="CSS: the skin — learn.web">
-    <meta property="og:description" content="Control layout, color, and typography with the cascade, the box model, and flexbox. A free, project-based lesson from the Web Foundations path.">
+    <meta property="og:description" content="Give your profile links room to breathe, then see how they fit when the page gets narrow. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CSS: the skin — learn.web">
-    <meta name="twitter:description" content="Control layout, color, and typography with the cascade, the box model, and flexbox. A free, project-based lesson from the Web Foundations path.">
+    <meta name="twitter:description" content="Give your profile links room to breathe, then see how they fit when the page gets narrow. A free, project-based lesson from the Web Foundations path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/css-the-skin/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>CSS: the skin — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"CSS: the skin","description":"Control layout, color, and typography with the cascade, the box model, and flexbox.","url":"https://learnweb.cc/learn/foundations/css-the-skin/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Use the box model to control spacing","Write selectors with the cascade in mind","Build a simple responsive layout with flexbox"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"CSS: the skin","description":"Give your profile links room to breathe, then see how they fit when the page gets narrow.","url":"https://learnweb.cc/learn/foundations/css-the-skin/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT80M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Use padding and margin in different places","Arrange links with flexbox","Change a layout when space runs out"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">First steps on the web / 04</p>
     <h1>CSS: the skin</h1>
-    <p class="lesson-dek">Control layout, color, and typography with the cascade, the box model, and flexbox.</p>
+    <p class="lesson-dek">Give your profile links room to breathe, then see how they fit when the page gets narrow.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>80 min</dd></div>
@@ -61,36 +61,38 @@
     <section class="static-section" aria-labelledby="objectives-foundations-4">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-foundations-4">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Use the box model to control spacing</li><li>Write selectors with the cascade in mind</li><li>Build a simple responsive layout with flexbox</li></ul>
+      <ul class="static-objectives"><li>Use padding and margin in different places</li><li>Arrange links with flexbox</li><li>Change a layout when space runs out</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-foundations-4">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-foundations-4">CSS is the presentation layer</h2>
-      <p>CSS turns the skeleton into a designed page. Every element is a box with content, padding, border, and margin—the box model. Spacing, alignment, and rhythm come from controlling these boxes, not from guessing pixels.</p><p>The cascade resolves conflicting rules: later rules and more specific selectors win. A simple way to keep it calm: style elements directly, use classes for repeated components, and keep one source of truth in your own stylesheet.</p>
+      <h2 id="understand-foundations-4">Where does the space go?</h2>
+      <p>Every link sits in a box. Its text is the content. Padding adds room around that text, inside the border. Margin adds space outside the border. Try padding on a link to make its clickable area larger.</p><p>A CSS rule starts with a selector. The selector nav picks the whole group. The selector nav a picks the links inside it. If two ordinary rules in the same stylesheet and layer set the same property, the more specific selector wins. If specificity ties, the later rule wins.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>Style follows structure: CSS changes appearance, never meaning.</strong>
+      <strong>Put spacing inside a link with padding. Put space between links with gap on their container.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-foundations-4">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-foundations-4">Give your profile a calm, readable design</h2>
-      <p>Start with a type scale: one size for headings, one for body text, comfortable line height. Choose two or three colors and use them deliberately. Add padding and margin consistently so spacing feels intentional.</p><p>Use flexbox to lay out navigation and simple rows. Add one media query so the layout still works on a narrow phone. Check it at 200% zoom—text should reflow, not break.</p>
+      <h2 id="apply-foundations-4">What if the links don’t fit?</h2>
+      <p>Set display to flex on nav to arrange its links in a row. A gap of 1rem is one root font size. The value scales with the page’s base type size. Set flex-wrap to wrap so a long link can move to another line.</p><p>A media query applies a rule when a condition is true. In this example the links stack when the preview is at most 30rem wide. Above that width, they sit side by side if there’s room.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>.profile-card {
+        <pre tabindex="0" role="region" aria-label="Working example"><code>nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
-  padding: 1.25rem;
-  border: 1px solid #ddd;
-  border-radius: .75rem;
 }
-@media (max-width: 40rem) {
-  .profile-card { flex-direction: column; }
+nav a {
+  padding: .5rem .75rem;
+  margin: 0;
+}
+@media (max-width: 30rem) {
+  nav { flex-direction: column; }
 }</code></pre>
       </div>
     </section>
@@ -98,26 +100,45 @@
     <section class="static-section" aria-labelledby="make-foundations-4">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-foundations-4">Try it yourself</h2>
-      <p class="static-make">Style your profile page into a calm, readable layout.</p>
-      <ol class="static-steps"><li>Establish a type scale and a two- or three-color palette.</li><li>Add padding, margin, and borders until spacing feels deliberate.</li><li>Lay out one section with flexbox.</li><li>Add one media query and test at 200% zoom.</li></ol>
+      <p class="static-make">Space out your navigation links and make them stack on a narrow page.</p>
+      <div class="static-practice">
+        <h3>First edit in CSS</h3>
+        <p>Add the example below the existing CSS. It sets the link spacing and a narrow layout.</p>
+        <p>Run preview. At 30rem or less, Projects sits below About.</p>
+        <details><summary>View the starter code</summary><h4>HTML</h4><pre><code>&lt;header&gt;&lt;h1&gt;Your name&lt;/h1&gt;&lt;/header&gt;
+&lt;nav aria-label=&quot;Primary&quot;&gt;
+  &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;&lt;a href=&quot;#projects&quot;&gt;Projects&lt;/a&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+  &lt;section id=&quot;about&quot;&gt;&lt;h2&gt;About&lt;/h2&gt;&lt;p&gt;A short paragraph about you, written in your own words.&lt;/p&gt;&lt;/section&gt;
+  &lt;section id=&quot;projects&quot;&gt;&lt;h2&gt;Projects&lt;/h2&gt;
+    &lt;ul&gt;&lt;li&gt;One thing you made&lt;/li&gt;&lt;li&gt;One thing you're learning&lt;/li&gt;&lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;p&gt;Made with learn.web&lt;/p&gt;&lt;/footer&gt;</code></pre><h4>CSS</h4><pre><code>body { font: 16px/1.6 system-ui; margin: 0; padding: 2rem; }
+nav a { margin-right: 1rem; }
+h1 { font-size: 1.8rem; }</code></pre></details>
+      </div>
+      <ol class="static-steps"><li>Inspect the original gap between About and Projects.</li><li>Add the nav and nav a rules. Run preview to check the spacing.</li><li>Add the media query and compare a narrow page with a wide one. On a phone, change 30rem to 10rem to see the row.</li><li>Try longer link text and 200% zoom. Check that every word remains readable.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>It uses the box model deliberately, one flex or grid layout, a visible spacing rhythm, and a responsive rule.</p>
+        <p>The links are easy to distinguish and stay visible at narrow widths. The page has a clear spacing pattern.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-foundations-4">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Apply the spacing pattern to the rest of your profile. Pick a pair of readable colors and use the keyboard to check that the focused link stays easy to spot.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-foundations-4">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-foundations-4">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which parts make up the box model?</legend>
+  <legend>Which set describes the CSS box model?</legend>
   <ol type="A"><li>Content, padding, border, and margin</li><li>Header, body, and footer</li><li>HTML, CSS, and JavaScript</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Content, padding, border, and margin. Every element renders as content surrounded by padding, border, and margin.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Content, padding, border, and margin. The box model describes content surrounded by padding, border, and margin.</p></details>
 </fieldset><fieldset>
-  <legend>Two rules target the same element; which one wins?</legend>
-  <ol type="A"><li>The first rule in the file</li><li>The more specific selector</li><li>The shortest selector</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: The more specific selector. More specific selectors win in the cascade, then source order decides ties.</p></details>
+  <legend>In the same stylesheet, both a and nav a set the link color. Which ordinary rule wins for a link inside nav?</legend>
+  <ol type="A"><li>The shorter selector</li><li>The more specific nav a selector</li><li>Whichever appears first</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: The more specific nav a selector. With the same origin, importance and layer, nav a is more specific because it names two elements. Source order settles a tie.</p></details>
 </fieldset></div>
     </section>
 

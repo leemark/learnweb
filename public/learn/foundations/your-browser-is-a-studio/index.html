@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Make live edits, read errors, and measure any page with the tools already in your browser. A free, project-based lesson from the Web Foundations path.">
+    <meta name="description" content="Change a heading, see it update, and find out why your edit disappears when you reload. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/foundations/your-browser-is-a-studio/">
     <meta property="og:title" content="Your browser is a studio — learn.web">
-    <meta property="og:description" content="Make live edits, read errors, and measure any page with the tools already in your browser. A free, project-based lesson from the Web Foundations path.">
+    <meta property="og:description" content="Change a heading, see it update, and find out why your edit disappears when you reload. A free, project-based lesson from the Web Foundations path.">
     <meta property="og:image" content="https://learnweb.cc/og-foundations.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Your browser is a studio — learn.web">
-    <meta name="twitter:description" content="Make live edits, read errors, and measure any page with the tools already in your browser. A free, project-based lesson from the Web Foundations path.">
+    <meta name="twitter:description" content="Change a heading, see it update, and find out why your edit disappears when you reload. A free, project-based lesson from the Web Foundations path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-foundations.png">
     <link rel="canonical" href="https://learnweb.cc/learn/foundations/your-browser-is-a-studio/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ffb020; }</style>
     <title>Your browser is a studio — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Your browser is a studio","description":"Make live edits, read errors, and measure any page with the tools already in your browser.","url":"https://learnweb.cc/learn/foundations/your-browser-is-a-studio/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT55M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Inspect and edit any page's HTML and CSS live","Read errors and messages in the console","Measure a page with Lighthouse"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Your browser is a studio","description":"Change a heading, see it update, and find out why your edit disappears when you reload.","url":"https://learnweb.cc/learn/foundations/your-browser-is-a-studio/","image":"https://learnweb.cc/og-foundations.png","learningResourceType":"lesson","educationalLevel":"beginner","timeRequired":"PT55M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Find an element in the live page","Edit its text and color temporarily","Explain a result from the Console"],"isPartOf":{"@type":"Course","name":"Web Foundations","url":"https://learnweb.cc/learn/foundations/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">First steps on the web / 02</p>
     <h1>Your browser is a studio</h1>
-    <p class="lesson-dek">Make live edits, read errors, and measure any page with the tools already in your browser.</p>
+    <p class="lesson-dek">Change a heading, see it update, and find out why your edit disappears when you reload.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>55 min</dd></div>
@@ -61,54 +61,63 @@
     <section class="static-section" aria-labelledby="objectives-foundations-2">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-foundations-2">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Inspect and edit any page's HTML and CSS live</li><li>Read errors and messages in the console</li><li>Measure a page with Lighthouse</li></ul>
+      <ul class="static-objectives"><li>Find an element in the live page</li><li>Edit its text and color temporarily</li><li>Explain a result from the Console</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-foundations-2">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-foundations-2">DevTools are the maker's workbench</h2>
-      <p>Every modern browser includes professional tools. The Elements panel shows the live DOM: you can edit text, move elements, and restyle anything, and the change is instantly visible. Nothing you do there is saved—it is a safe sandbox for learning.</p><p>The Console shows errors, warnings, and messages from the page, and accepts JavaScript commands you type. The Network panel shows every request. Lighthouse audits performance, accessibility, and best practices in one click.</p>
+      <h2 id="understand-foundations-2">Which copy did you edit?</h2>
+      <p>When your browser reads the HTML, it builds a working copy of the page called the Document Object Model, or DOM. Each heading, link, and paragraph is an element you can inspect.</p><p>On a computer, right-click a heading and choose Inspect. The Elements panel, called Inspector in Firefox, highlights the heading in the DOM. Double-click its text to edit it. In the Styles or Rules panel, try changing its color.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>The browser is the fastest feedback loop you will ever have.</strong>
+      <strong>A live edit changes the page in your tab. Reloading normally rebuilds it from the original files.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-foundations-2">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-foundations-2">Practice on a page you like</h2>
-      <p>Open DevTools on any site, select an element, and change its text and color. Refresh to prove the original is untouched. Break something on purpose, then find the error in the console.</p><p>Then run Lighthouse on your own page and read the results as a to-do list, not a verdict. Each failing audit names the file, the rule, and usually the fix.</p>
+      <h2 id="apply-foundations-2">Find the heading again</h2>
+      <p>The Console shows messages from the page and lets you run small checks. The line below asks for the first element with the class “title”. The dot means you’re looking for a class.</p><p>In this exercise, the sample heading sits inside the lesson, so it uses a level-four heading. A match looks like &lt;h4 class=&quot;title&quot;&gt;My projects&lt;/h4&gt;. If you get null, there’s no match. Check the spelling and whether you’re looking at the right part of the page. For a broader check, Chrome’s Lighthouse tool can flag performance and accessibility issues.</p>
       
       <div class="static-example">
         <div class="static-example-bar"><span>Working example</span></div>
-        <pre tabindex="0" role="region" aria-label="Working example"><code>document.querySelector(&quot;h1&quot;).textContent = &quot;I edited this live&quot;; // try it in the Console</code></pre>
+        <pre tabindex="0" role="region" aria-label="Working example"><code>document.querySelector(&quot;.title&quot;)</code></pre>
       </div>
     </section>
 
     <section class="static-section" aria-labelledby="make-foundations-2">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-foundations-2">Try it yourself</h2>
-      <p class="static-make">Audit one real page with the browser's own tools.</p>
-      <ol class="static-steps"><li>Open a site you admire and change one element's text and one style.</li><li>Type a one-line script into the console and run it.</li><li>Find and read one error or warning on a real page.</li><li>Run Lighthouse and write down the three lowest-scoring audits.</li></ol>
+      <p class="static-make">Edit a heading and its color. Then check what the browser can find.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Inspect a sample heading</h3>
+        <p>Change the text or color, then try each selector. Which one finds the heading?</p>
+        <ul><li>The page starts with a heading that reads “My projects” in blue.</li><li>Its HTML is &lt;h4 class=&quot;title&quot;&gt;My projects&lt;/h4&gt;.</li></ul>
+        <details><summary>Check .title</summary><p>The browser finds &lt;h4 class=&quot;title&quot;&gt;My projects&lt;/h4&gt;. Its text changes when you edit the heading.</p></details><details><summary>Check .subtitle</summary><p>The result is null. No element has the class “subtitle”.</p></details><details><summary>Restore original</summary><p>The original blue “My projects” heading returns. The source file never changed.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Live edits</strong> Which heading did you inspect? What did you change in its text and style?</li><li><strong>What you changed</strong> Describe the before and after. What happened when you restored the example or reloaded your page?</li><li><strong>Console findings</strong> What did the selector or console return? Explain what that tells you about the page.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Change the heading text and pick another color.</li><li>Check .title, then .subtitle. Which one finds the heading?</li><li>Choose Restore original and see which changes disappear.</li><li>Describe the result below. You can also use an edit you made in your browser’s developer tools.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Your notes capture one live edit, one console finding, and three measurable improvement candidates.</p>
+        <p>Record what changed, what came back when you restored the page, and what the selector found.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-foundations-2">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>On a computer, inspect a heading on your own site, change it, and reload. Check the Console for messages. In Chrome, run a Lighthouse audit in DevTools and pick three findings to investigate.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-foundations-2">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-foundations-2">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which panel lets you edit a page's HTML and CSS live?</legend>
-  <ol type="A"><li>Network</li><li>Elements</li><li>Application</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: Elements. The Elements panel shows the live DOM and computed styles you can edit in place.</p></details>
+  <legend>Which panel lets you edit the text of a heading on the live page?</legend>
+  <ol type="A"><li>Network</li><li>Elements or Inspector</li><li>Application</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Elements or Inspector. Elements shows the live DOM. You can edit a heading there without publishing a change.</p></details>
 </fieldset><fieldset>
-  <legend>What is Lighthouse best for?</legend>
-  <ol type="A"><li>Measuring performance, accessibility, and best practices in one pass</li><li>Editing images</li><li>Managing browser extensions</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Measuring performance, accessibility, and best practices in one pass. Lighthouse runs a battery of audits and scores the page against them.</p></details>
+  <legend>What would you use Lighthouse for?</legend>
+  <ol type="A"><li>Checking a page for performance and accessibility issues</li><li>Changing a heading’s text</li><li>Managing browser extensions</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Checking a page for performance and accessibility issues. Lighthouse runs automated checks and suggests things to investigate. Try the page yourself to see how those issues affect people.</p></details>
 </fieldset></div>
     </section>
 

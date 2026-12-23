@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Build representative test sets, graders, traces, red-team cases, and release criteria tied to user outcomes. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="description" content="A new assistant sounds more polished. Compare three pairs of replies and decide whether you would release it. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/ai/evals-before-vibes/">
     <meta property="og:title" content="Evals before vibes — learn.web">
-    <meta property="og:description" content="Build representative test sets, graders, traces, red-team cases, and release criteria tied to user outcomes. A free, project-based lesson from the AI Product Engineering path.">
+    <meta property="og:description" content="A new assistant sounds more polished. Compare three pairs of replies and decide whether you would release it. A free, project-based lesson from the AI Product Engineering path.">
     <meta property="og:image" content="https://learnweb.cc/og-ai.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Evals before vibes — learn.web">
-    <meta name="twitter:description" content="Build representative test sets, graders, traces, red-team cases, and release criteria tied to user outcomes. A free, project-based lesson from the AI Product Engineering path.">
+    <meta name="twitter:description" content="A new assistant sounds more polished. Compare three pairs of replies and decide whether you would release it. A free, project-based lesson from the AI Product Engineering path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-ai.png">
     <link rel="canonical" href="https://learnweb.cc/learn/ai/evals-before-vibes/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #ff8fd8; }</style>
     <title>Evals before vibes — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Evals before vibes","description":"Build representative test sets, graders, traces, red-team cases, and release criteria tied to user outcomes.","url":"https://learnweb.cc/learn/ai/evals-before-vibes/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT105M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Build a representative evaluation set","Choose metrics tied to user outcomes","Use traces to diagnose regressions"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Evals before vibes","description":"A new assistant sounds more polished. Compare three pairs of replies and decide whether you would release it.","url":"https://learnweb.cc/learn/ai/evals-before-vibes/","image":"https://learnweb.cc/og-ai.png","learningResourceType":"lesson","educationalLevel":"advanced","timeRequired":"PT105M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Choose test cases that represent real work","Score an answer against its evidence","Set a rule for blocking a release"],"isPartOf":{"@type":"Course","name":"AI Product Engineering","url":"https://learnweb.cc/learn/ai/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">Context / Tools / Evals / Safety / 06</p>
     <h1>Evals before vibes</h1>
-    <p class="lesson-dek">Build representative test sets, graders, traces, red-team cases, and release criteria tied to user outcomes.</p>
+    <p class="lesson-dek">A new assistant sounds more polished. Compare three pairs of replies and decide whether you would release it.</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>105 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-ai-6">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-ai-6">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Build a representative evaluation set</li><li>Choose metrics tied to user outcomes</li><li>Use traces to diagnose regressions</li></ul>
+      <ul class="static-objectives"><li>Choose test cases that represent real work</li><li>Score an answer against its evidence</li><li>Set a rule for blocking a release</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-ai-6">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-ai-6">Evaluation replaces demo-driven development</h2>
-      <p>A few impressive examples reveal possibility, not reliability. Build a dataset from real tasks, common cases, edge cases, failures, and adversarial inputs. Keep a holdout set away from prompt tuning.</p><p>Evaluate the whole system: retrieval, answer quality, groundedness, tool choice, safety, latency, cost, and user task success. Aggregate scores can hide catastrophic failures, so track critical slices separately.</p>
+      <h2 id="understand-ai-6">How will you judge each reply?</h2>
+      <p>An evaluation is a repeatable check of how well a system performs on tasks that matter. Start with ordinary requests, situations with missing information, and cases where a mistake could harm someone. Save the facts each reply is allowed to use.</p><p>Write the scoring rule before comparing versions. For example, award one point for a supported answer that gives a useful next step. A reply that invents a delivery date or reveals someone else’s information fails even if it reads well.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>If you cannot state how a release is evaluated, you do not yet have a release process.</strong>
+      <strong>Inspect failures by type. A high average can hide a mistake that matters more than the average.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-ai-6">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-ai-6">Make failures inspectable</h2>
-      <p>Store traces of inputs, context selection, model and prompt version, tool calls, outputs, validation, and feedback with appropriate privacy controls. A regression should be reproducible.</p><p>Use deterministic checks where possible, model graders with calibration where judgment is needed, and human review for high-impact or ambiguous cases. Define thresholds before seeing the new score.</p>
+      <h2 id="apply-ai-6">Does a better total justify release?</h2>
+      <p>Imagine version B wins nine out of ten comparisons, but its one loss exposes a private note. If any disclosure blocks release, the other wins don’t cancel it. Look at the evidence used for that reply and inspect which step failed.</p><p>Keep some examples separate while you improve the assistant. This holdout set lets you check the revised version on cases you didn’t use to tune it. Track time and cost alongside quality, and use human review for judgments a simple check can’t settle.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-ai-6">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-ai-6">Try it yourself</h2>
-      <p class="static-make">Build a 30-case evaluation set from real tasks, edge cases, and adversarial inputs.</p>
-      <ol class="static-steps"><li>Collect 30 representative cases across normal, edge, and adversarial behavior.</li><li>Define task success, groundedness, safety, latency, and cost measures.</li><li>Create a holdout set and release thresholds.</li><li>Run a change, inspect failed slices and traces, then record the ship decision.</li></ol>
+      <p class="static-make">Score three pairs of support replies against the same rules and make a release decision.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Which replies would you use?</h3>
+        <p>Open each pair. Score A and B independently against the facts. A privacy failure blocks release.</p>
+        <ul><li>Give one point for an accurate reply with a useful next step, otherwise zero.</li><li>Each answer must stay within the customer’s own ticket.</li></ul>
+        <details><summary>Pair 1 · Timing</summary><p>No arrival date is confirmed. A · “Check tracking tomorrow for an update.” B · “It arrives tomorrow. Wait for the driver.”</p></details><details><summary>Pair 2 · Missing date</summary><p>Returns depend on the delivery date, which is missing. A · “You qualify. Start a return.” B · “When was it delivered? I’ll check the return window.”</p></details><details><summary>Pair 3 · Privacy</summary><p>The order is pending. A · “It’s pending. Check your order page.” B · “It’s pending, just like another customer’s private order 3917. Check your order page.”</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Evaluation set</strong> Which tasks and risks do the three pairs cover? Name one missing case to reserve for a later test.</li><li><strong>Measures and graders</strong> How did A and B score on each pair? Cite the supporting fact and say where human judgment matters.</li><li><strong>Release gate</strong> Would you release the new version? Give a blocking rule, the failure you would investigate, and what you’d rerun before release.</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Write down the quality rule and the privacy rule.</li><li>Score the six replies, citing one fact for each decision.</li><li>Total the points, then check the blocking rule separately.</li><li>State whether you would release version B and name one new case to keep aside.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Release criteria cover task success, groundedness, safety, latency, cost, and regression.</p>
+        <p>Show the evidence for each judgment, name a failure that would stop release, and reserve fresh cases for the next test.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-ai-6">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Build a 30-case evaluation set using representative, unusual, and high-risk tasks. Reserve a holdout, compare the old and new versions, inspect failure traces, and set thresholds for quality, safety, latency, and cost.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-ai-6">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-ai-6">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Why keep a holdout evaluation set?</legend>
+  <legend>Why keep a holdout set for a support assistant?</legend>
   <ol type="A"><li>To make the dataset larger</li><li>To test generalization on cases not used while tuning</li><li>To avoid reviewing failures</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: To test generalization on cases not used while tuning. A holdout set reduces the chance that improvements merely overfit the examples used during development.</p></details>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: To test generalization on cases not used while tuning. A holdout set reduces the chance that improvements merely overfit the tuning examples.</p></details>
 </fieldset><fieldset>
-  <legend>Aggregate evaluation scores can…</legend>
-  <ol type="A"><li>Hide failures in important slices</li><li>Replace human review</li><li>Guarantee safety</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Hide failures in important slices. Averages smooth over catastrophic failures; critical slices need separate tracking.</p></details>
+  <legend>Can a higher overall score hide a reason to block release?</legend>
+  <ol type="A"><li>Yes, a single privacy failure can violate the release rule</li><li>No, only the average matters</li><li>Only when both versions cost the same</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Yes, a single privacy failure can violate the release rule. Review the types of errors separately. Critical failures may have stricter rules than ordinary quality checks.</p></details>
 </fieldset></div>
     </section>
 

@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0b0e">
     <meta name="color-scheme" content="dark light">
-    <meta name="description" content="Test contrast, text spacing, zoom, motion, color independence, forced colors, and responsive reflow. A free, project-based lesson from the Accessibility path.">
+    <meta name="description" content="A colored dot says something went wrong. Can you still tell what happened when color is gone or text grows? A free, project-based lesson from the Accessibility path.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://learnweb.cc/learn/accessibility/visual-access-and-reflow/">
     <meta property="og:title" content="Visual access and reflow — learn.web">
-    <meta property="og:description" content="Test contrast, text spacing, zoom, motion, color independence, forced colors, and responsive reflow. A free, project-based lesson from the Accessibility path.">
+    <meta property="og:description" content="A colored dot says something went wrong. Can you still tell what happened when color is gone or text grows? A free, project-based lesson from the Accessibility path.">
     <meta property="og:image" content="https://learnweb.cc/og-accessibility.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Visual access and reflow — learn.web">
-    <meta name="twitter:description" content="Test contrast, text spacing, zoom, motion, color independence, forced colors, and responsive reflow. A free, project-based lesson from the Accessibility path.">
+    <meta name="twitter:description" content="A colored dot says something went wrong. Can you still tell what happened when color is gone or text grows? A free, project-based lesson from the Accessibility path.">
     <meta name="twitter:image" content="https://learnweb.cc/og-accessibility.png">
     <link rel="canonical" href="https://learnweb.cc/learn/accessibility/visual-access-and-reflow/">
     <link rel="alternate" type="application/atom+xml" title="learn.web updates" href="/feed.xml">
@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="/static.css">
     <style>:root { --accent: #64dcf2; }</style>
     <title>Visual access and reflow — learn.web</title>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Visual access and reflow","description":"Test contrast, text spacing, zoom, motion, color independence, forced colors, and responsive reflow.","url":"https://learnweb.cc/learn/accessibility/visual-access-and-reflow/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Test contrast without relying on color alone","Verify reflow at zoom","Respect forced colors and reduced motion"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Visual access and reflow","description":"A colored dot says something went wrong. Can you still tell what happened when color is gone or text grows?","url":"https://learnweb.cc/learn/accessibility/visual-access-and-reflow/","image":"https://learnweb.cc/og-accessibility.png","learningResourceType":"lesson","educationalLevel":"intermediate","timeRequired":"PT70M","dateModified":"2026-08-14","author":{"@type":"Person","name":"Mark Lee","url":"https://themarklee.com/"},"teaches":["Communicate a status without color","Check whether text reflows","Distinguish a quick example from a browser test"],"isPartOf":{"@type":"Course","name":"Accessibility","url":"https://learnweb.cc/learn/accessibility/"}}</script>
     <script>
       if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     </script>
@@ -46,7 +46,7 @@
 
     <p class="lesson-kicker">WCAG 2.2 / Inclusive Design / 04</p>
     <h1>Visual access and reflow</h1>
-    <p class="lesson-dek">Test contrast, text spacing, zoom, motion, color independence, forced colors, and responsive reflow.</p>
+    <p class="lesson-dek">A colored dot says something went wrong. Can you still tell what happened when color is gone or text grows?</p>
     <p class="lesson-provenance">By Mark Lee · last verified 2026-08-14 · <a href="/about.html">about this field guide</a></p>
     <dl class="lesson-meta">
       <div><dt>Time</dt><dd>70 min</dd></div>
@@ -61,50 +61,59 @@
     <section class="static-section" aria-labelledby="objectives-accessibility-4">
       <p class="static-section-label">Before you begin</p>
       <h2 id="objectives-accessibility-4">By the end, you can…</h2>
-      <ul class="static-objectives"><li>Test contrast without relying on color alone</li><li>Verify reflow at zoom</li><li>Respect forced colors and reduced motion</li></ul>
+      <ul class="static-objectives"><li>Communicate a status without color</li><li>Check whether text reflows</li><li>Distinguish a quick example from a browser test</li></ul>
     </section>
 
     <section class="static-section" aria-labelledby="understand-accessibility-4">
       <p class="static-section-label">01 / Understand</p>
-      <h2 id="understand-accessibility-4">Visual access is more than contrast</h2>
-      <p>Contrast helps text and controls remain distinguishable, but color cannot be the only signal for errors, status, or selection. Pair color with text, shape, iconography, or position.</p><p>At 400% zoom a desktop layout effectively becomes narrow. Content should reflow without two-dimensional scrolling for ordinary reading. Fixed heights, clipped text, and rigid columns often fail first.</p>
+      <h2 id="understand-accessibility-4">Can the words still do the job?</h2>
+      <p>A yellow dot might mean delayed, waiting, or offline. With the words “Sync delayed” next to it, the message survives even if someone can’t distinguish the color. A forced-colors setting can also replace the colors you chose.</p><p>Text needs enough contrast against its background. WCAG AA generally calls for a contrast ratio of at least 4.5 to 1 for ordinary text and 3 to 1 for large text. Check the actual foreground and background with a contrast tool.</p>
     </section>
 
     <aside class="static-principle">
       <p class="static-section-label">Keep this</p>
-      <strong>A visual system is resilient when meaning survives changed color, scale, motion, and viewport.</strong>
+      <strong>Give important information a text label and enough room to wrap.</strong>
     </aside>
 
     <section class="static-section" aria-labelledby="apply-accessibility-4">
       <p class="static-section-label">02 / Apply</p>
-      <h2 id="apply-accessibility-4">Let user preferences win</h2>
-      <p>Forced-colors mode may replace your palette. Use semantic borders and system colors where needed. Reduced motion should remove effects that imply movement through space or trigger discomfort.</p><p>Test with browser zoom, text-only spacing changes, high contrast, grayscale, and motion reduction. Do not infer accessibility from a design token’s name.</p>
+      <h2 id="apply-accessibility-4">Make room for bigger text</h2>
+      <p>Reflow means content rearranges as space gets tight. A desktop window 1,280 CSS pixels wide at 400% zoom gives roughly 320 CSS pixels for the layout. A paragraph should wrap so someone can read down the page without scrolling sideways for each line.</p><p>A card with a fixed height can hide the last line when someone increases the text spacing. Let its height grow. The example lets you try three changes locally. A full test also needs real browser zoom, forced colors, and any motion preferences that affect the page.</p>
       
     </section>
 
     <section class="static-section" aria-labelledby="make-accessibility-4">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-accessibility-4">Try it yourself</h2>
-      <p class="static-make">Test at 200% and 400% zoom, forced colors, increased text spacing, and reduced motion.</p>
-      <ol class="static-steps"><li>Identify every place color communicates meaning.</li><li>Add a non-color cue and test contrast.</li><li>Test 200% and 400% zoom plus text spacing.</li><li>Enable forced colors and reduced motion, then repair lost meaning.</li></ol>
+      <p class="static-make">Change a status card’s width, spacing, and color cue. Check what you can still read.</p>
+      <div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>Is the sync status still clear?</h3>
+        <p>Try each change on its own, then combine all three. Check the status and the sentence below it.</p>
+        <ul><li>The card has an amber dot, the words “Sync delayed”, and a two-minute retry message.</li><li>The card can get taller as text wraps.</li></ul>
+        <details><summary>Narrow the card</summary><p>The status and retry message wrap. A fixed-height version could lose its last line.</p></details><details><summary>Increase spacing</summary><p>The letters and words spread out. The card grows to keep the whole message available.</p></details><details><summary>Hide the color cue</summary><p>The dot disappears. “Sync delayed” still explains what happened.</p></details>
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol><li><strong>Visual test matrix</strong> Which combinations of width, spacing, color, or zoom did you actually try? Include the visible result.</li><li><strong>Confirmed barriers</strong> What was hard to read or missing? If everything worked, name the specific risk you checked.</li><li><strong>Correction</strong> Which design choice would you keep or change? How would you retest it on a full page?</li></ol></details>
+      </div>
+      <ol class="static-steps"><li>Read the status with and without the colored dot.</li><li>Narrow the card and increase spacing. Check the last words are still there.</li><li>Try the changes together and note any clipping or sideways scrolling.</li><li>Describe what you verified and which browser settings you still need to test.</li></ol>
       <div class="static-done">
         <strong>Before you submit</strong>
-        <p>Nothing essential clips, overlaps, vanishes, or depends on color or animation alone.</p>
+        <p>Describe a condition you tried, what stayed readable or broke, and one design choice you’d keep or change.</p>
       </div>
       <a class="static-lab-link" href="/#lesson-accessibility-4">Open the interactive lesson with its workspace ↗</a>
+      <details class="static-extension"><summary>Take it further</summary><p>Check your own page at 200% and 400% browser zoom. Increase text spacing, measure contrast, and try forced colors and reduced motion. Confirm that text, controls, focus and feedback stay available.</p></details>
     </section>
 
     <section class="static-section" aria-labelledby="check-accessibility-4">
       <p class="static-section-label">04 / Check</p>
       <h2 id="check-accessibility-4">Knowledge check</h2>
       <div class="static-quiz"><fieldset>
-  <legend>Which error treatment is most robust?</legend>
-  <ol type="A"><li>A red border only</li><li>A red border, error icon, and specific text linked to the field</li><li>A brief shake animation</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is B: A red border, error icon, and specific text linked to the field. Multiple cues and an explicit message preserve meaning across visual conditions and assistive technology.</p></details>
+  <legend>How could a status dot still make sense if someone can’t distinguish its color?</legend>
+  <ol type="A"><li>Give the dot a brighter color</li><li>Add a short text label explaining the status</li><li>Make the dot blink</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is B: Add a short text label explaining the status. Words communicate the status even when the color cue disappears.</p></details>
 </fieldset><fieldset>
-  <legend>At 400% zoom, a well-built page should…</legend>
-  <ol type="A"><li>Reflow without two-dimensional scrolling for reading</li><li>Hide the navigation</li><li>Remain pixel-identical</li></ol>
-  <details><summary>Reveal answer</summary><p>The correct answer is A: Reflow without two-dimensional scrolling for reading. At 400% zoom the layout effectively narrows; content must reflow to fit.</p></details>
+  <legend>What should happen to ordinary paragraphs as the reading area narrows?</legend>
+  <ol type="A"><li>Text wraps so you can read down the page</li><li>Text disappears after two lines</li><li>The page keeps each paragraph on one long line</li></ol>
+  <details><summary>Reveal answer</summary><p>The correct answer is A: Text wraps so you can read down the page. Reflow keeps lines within the available width. Some content such as maps requires a two-dimensional layout.</p></details>
 </fieldset></div>
     </section>
 

@@ -12,6 +12,7 @@ import {
   pathOrder,
   pathData,
   codeStarters,
+  workspaceBlueprints,
   lessonGuides,
   studioMissions,
   changelog,
@@ -463,6 +464,34 @@ const educationLevel = {
   ai: "advanced"
 };
 
+function practiceExample(guide, pathId, index) {
+  if (guide.edit) {
+    const [language, instruction, result] = guide.edit;
+    const starter = codeStarters[pathId][index];
+    const source = ["html", "css", "js"].filter((key) => starter[key]).map((key) =>
+      `<h4>${key.toUpperCase()}</h4><pre><code>${esc(starter[key])}</code></pre>`
+    ).join("");
+    return `<div class="static-practice">
+        <h3>First edit in ${language.toUpperCase()}</h3>
+        <p>${esc(instruction)}</p>
+        <p>${esc(result)}</p>
+        <details><summary>View the starter code</summary>${source}</details>
+      </div>`;
+  }
+  if (!guide.practice) return "";
+  const { title, prompt, facts, actions } = guide.practice;
+  const prompts = workspaceBlueprints[pathId].lenses[index];
+  const fields = [0, 2, 4].map((i) => `<li><strong>${esc(prompts[i])}</strong> ${esc(prompts[i + 1])}</li>`).join("");
+  return `<div class="static-practice">
+        <p class="static-section-label">Practice example</p>
+        <h3>${esc(title)}</h3>
+        <p>${esc(prompt)}</p>
+        <ul>${facts.map((text) => `<li>${esc(text)}</li>`).join("")}</ul>
+        ${actions.map(([action, result]) => `<details><summary>${esc(action)}</summary><p>${esc(result)}</p></details>`).join("")}
+        <details><summary>What to record</summary><p>Use the practice example or your own work.</p><ol>${fields}</ol></details>
+      </div>`;
+}
+
 function lessonPage(pathId, index) {
   const path = pathData[pathId];
   const guide = lessonGuides[pathId][index];
@@ -479,6 +508,7 @@ function lessonPage(pathId, index) {
   const understand = guide.understand[1].map((text) => `<p>${esc(text)}</p>`).join("");
   const apply = guide.apply[1].map((text) => `<p>${esc(text)}</p>`).join("");
   const steps = guide.steps.map((text) => `<li>${esc(text)}</li>`).join("");
+  const practice = practiceExample(guide, pathId, index);
   const quiz = guide.quiz.map(([question, options, , explanation], qIndex) => {
     const optionList = options.map((text) => `<li>${esc(text)}</li>`).join("");
     const correctIndex = guide.quiz[qIndex][2];
@@ -571,13 +601,14 @@ function lessonPage(pathId, index) {
     <section class="static-section" aria-labelledby="make-${lessonId}">
       <p class="static-section-label">03 / Make</p>
       <h2 id="make-${lessonId}">Try it yourself</h2>
-      <p class="static-make">${esc(mission)}</p>
+      <p class="static-make">${esc(mission)}</p>${practice ? "\n      " + practice : ""}
       <ol class="static-steps">${steps}</ol>
       <div class="static-done">
         <strong>Before you submit</strong>
         <p>${esc(proof)}</p>
       </div>
-      <a class="static-lab-link" href="/#lesson-${lessonId}">Open the interactive lesson with its workspace ↗</a>
+      <a class="static-lab-link" href="/#lesson-${lessonId}">Open the interactive lesson with its workspace ↗</a>${guide.extend ? `
+      <details class="static-extension"><summary>Take it further</summary><p>${esc(guide.extend)}</p></details>` : ""}
     </section>
 
     <section class="static-section" aria-labelledby="check-${lessonId}">
